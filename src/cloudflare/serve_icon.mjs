@@ -1,7 +1,8 @@
-// navplace.com/icon/<domain>: a site's icon for navplace's own pages, kept in
-// Cloudflare's cache. Another site gets 403, and its browser refuses the
-// picture too (Cross-Origin-Resource-Policy): the route is not a free icon
-// service. A request can fake its headers; this keeps honest pages out.
+// navplace.com/icon/<domain>?path=<path>: a link's icon, its page's or its
+// site's (lib/icon_find.js), for navplace's own pages, kept in Cloudflare's
+// cache. Another site gets 403, and its browser refuses the picture too
+// (Cross-Origin-Resource-Policy): the route is not a free icon service. A
+// request can fake its headers; this keeps honest pages out.
 
 import icon_find from '../../lib/icon_find.js';
 import icon_library_file from '../../lib/icon_library_file.js';
@@ -19,7 +20,7 @@ const ICON_HEADERS = {
 };
 
 // `cache` is caches.default in the Worker; `fetch_fn` is fetch, a fake in the tests
-// GET /icon/<domain> (header:sec-fetch-site, header:referer)
+// GET /icon/<domain>?path=<path> (header:sec-fetch-site, header:referer)
 async function serve_icon(request, {cache = null, fetch_fn = fetch, assets = null} = {})
 {
     const url = new URL(request.url);
@@ -28,13 +29,17 @@ async function serve_icon(request, {cache = null, fetch_fn = fetch, assets = nul
     }
 
     const domain = domain_from_pathname(url.pathname);
+    // The link's page on that host (lib/parse.js); none for a link to the home page
+    const path = url.searchParams.get('path') ?? '/';
     if (!is_public_domain(domain)) {
         // localhost, an address, a port, a private name, a broken path: nothing to look up.
         // icon_find would ask such a host itself: that is for the desktop app, never from here
         return make_icon_response(render_tile_svg(domain), 'image/svg+xml', DAY);
     }
 
-    const key = new Request(`${url.origin}/icon/${domain}?v=${CACHE_VERSION}`);
+    // A page is kept apart from its site, which keeps the key it had
+    const key_params = new URLSearchParams((path === '/') ? {v: CACHE_VERSION} : {path, v: CACHE_VERSION});
+    const key = new Request(`${url.origin}/icon/${domain}?${key_params}`);
     const kept = cache ? await cache.match(key) : null;
     if (kept) {
         return kept;
@@ -42,7 +47,7 @@ async function serve_icon(request, {cache = null, fetch_fn = fetch, assets = nul
 
     let icon = null;
     try {
-        icon = await icon_find(domain, fetch_fn, assets ? library_from_assets(assets, url.origin) : null);
+        icon = await icon_find(domain, fetch_fn, assets ? library_from_assets(assets, url.origin) : null, {path});
     }
     catch {
         // An error no one foresaw is a miss as well: a tile, never a 500

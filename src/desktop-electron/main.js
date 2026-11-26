@@ -17,6 +17,7 @@ const design_from_name = require('../../lib/design_from_name');
 const desktop_exec_args_from_entry = require('./helpers/desktop_exec_args_from_entry');
 const electron = require('electron');
 const env_from_text = require('./helpers/env_from_text');
+const favicon_file_from_link = require('./helpers/favicon_file_from_link');
 const file_from_href = require('./helpers/file_from_href');
 const file_hrefs_from_collection = require('./helpers/file_hrefs_from_collection');
 const file_is_inside = require('./helpers/file_is_inside');
@@ -57,7 +58,6 @@ const os = require('os');
 const parse = require('../../lib/parse');
 const pid_from_lock_target = require('./helpers/pid_from_lock_target');
 const private_paths_from_url = require('./helpers/private_paths_from_url');
-const sanitize_filename = require('@vbarbarosh/node-helpers/src/sanitize_filename');
 const settings_from_raw = require('./helpers/settings_from_raw');
 const start_failure_text = require('./helpers/start_failure_text');
 const text_design_set = require('./helpers/text_design_set');
@@ -310,25 +310,26 @@ async function main()
         if (!request.url.startsWith('app://favicon/')) {
             return new Response('Not found', {status: 404});
         }
-        // app://favicon/<domain>?letter=<the link's first letter>
+        // app://favicon/<domain>?letter=<the link's first letter>&path=<the link's page on that host>
         const url = new URL(request.url);
         const domain = decodeURIComponent(url.pathname.slice(1));
-        // favicons-v3/: navplace's own icons first, then the site's; favicons/ and favicons-v2/ held older ones
-        const file = fs_path_resolve(electron.app.getPath('userData'), `favicons-v3/${sanitize_filename(domain)}.json`);
-        // The site has no icon anywhere: kept a day, so a summon does not ask again
+        const path = url.searchParams.get('path') ?? '/';
+        // navplace's own icons first, then the page's, then the site's; a page is kept apart from its site
+        const file = fs_path_resolve(electron.app.getPath('userData'), favicon_file_from_link(domain, path));
+        // The link has no icon anywhere: kept a day, so a summon does not ask again
         const missing_file = `${file}.missing`;
         await fs_mkdirp(fs_path_dirname(file));
         if (await file_is_younger(missing_file, 24*60*60*1000)) {
             return make_tile_response();
         }
-        // {type, base64}: the site's own icon (lib/icon_find.js, as on navplace.com), or null
+        // {type, base64}: the link's icon (lib/icon_find.js, as on navplace.com), or null
         let icon;
         try {
             icon = await cache_read({
                 get: async () => JSON.parse(await fs_read_utf8(file)),
                 put: v => fs_write(file, JSON.stringify(v)),
                 refresh: async function () {
-                    const found = await icon_find(domain, fetch, icon_library_read);
+                    const found = await icon_find(domain, fetch, icon_library_read, {path});
                     if (!found) {
                         // Offline, nothing is found either: only a miss while online is kept
                         if (await is_online()) {

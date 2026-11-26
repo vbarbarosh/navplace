@@ -125,7 +125,7 @@ So `%` is for document-wide directives; `#` and `@` are always per-item or per-s
 
 ### Icons
 
-- `item.icon_url` is always set. Inside Electron, it's `app://favicon/<host>?letter=<L>` (served by the desktop app's protocol handler with a disk cache; a letter tile when no icon is found for the site). On navplace.com it's `/icon/<host>`, answered by the site's Worker for navplace pages only; anywhere else it's `https://icon.horse/icon/<host>`, or, for a host that is not public (an IP address, a port, `localhost`, a private name such as `wiki.corp.internal`), an inline `data:image/svg+xml` letter tile.
+- `item.icon_url` is always set. Inside Electron, it's `app://favicon/<host>?letter=<L>` (served by the desktop app's protocol handler with a disk cache; a letter tile when no icon is found for the link). On navplace.com it's `/icon/<host>`, answered by the site's Worker for navplace pages only; in both, a link to a page that is not the home page adds `path=<path>`, and the icon that page links comes before its site's; anywhere else it's `https://icon.horse/icon/<host>`, or, for a host that is not public (an IP address, a port, `localhost`, a private name such as `wiki.corp.internal`), an inline `data:image/svg+xml` letter tile.
 - Use it directly as `<img src="…">`. Don't construct your own favicon URL — you'd break the desktop favicon cache.
 
 ### Images

@@ -155,6 +155,33 @@ describe('serve_icon', function () {
         assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
         assert.equal(await response.text(), '<svg/>');
     });
+    it("looks at the link's own page first, its path given in ?path=", async function () {
+        const fetch_fn = make_fetch({
+            'https://a.com/p/': make_html_route('<link rel="icon" href="p.svg">'),
+            'https://a.com/p/p.svg': make_png_route('image/svg+xml'),
+            'https://a.com/favicon.ico': make_png_route('image/x-icon'),
+        });
+        const page = await serve_icon(make_request('a.com?path=%2Fp%2F'), {fetch_fn});
+        assert.equal(page.headers.get('Content-Type'), 'image/svg+xml');
+        assert.equal(page.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=2592000');
+        const site = await serve_icon(make_request('a.com'), {fetch_fn});
+        assert.equal(site.headers.get('Content-Type'), 'image/x-icon');
+        const other = await serve_icon(make_request('a.com?path=%2Fq'), {fetch_fn});
+        assert.equal(other.headers.get('Content-Type'), 'image/x-icon');
+    });
+    it('keeps a page apart from its site, and the site under the key it had', async function () {
+        const cache = make_cache();
+        const fetch_fn = make_fetch({'https://a.com/favicon.ico': make_png_route('image/x-icon')});
+        for (const search of ['', '?path=%2F', '?path=%2Fp%2F', '?path=%2Fq', '?path=%2Fq']) {
+            await serve_icon(make_request(`a.com${search}`), {cache, fetch_fn});
+        }
+        const keys = cache.urls().map(v => v.replace(/v=\d+$/, 'v=N'));
+        assert.deepStrictEqual(keys, ['https://navplace.com/icon/a.com?v=N', 'https://navplace.com/icon/a.com?path=%2Fp%2F&v=N', 'https://navplace.com/icon/a.com?path=%2Fq&v=N']);
+    });
+    it('asks no page of a host that is not public either', async function () {
+        const response = await serve_icon(make_request('wiki.corp.internal?path=%2Fteam%2F'), {fetch_fn: fail_fetch});
+        assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
+    });
 });
 
 function make_request(domain, headers = {'Sec-Fetch-Site': 'same-origin'})
@@ -202,5 +229,6 @@ function make_cache()
         match: async v => kept.get(v.url)?.clone() ?? null,
         put: async (request, response) => void kept.set(request.url, response),
         size: () => kept.size,
+        urls: () => [...kept.keys()],
     };
 }
