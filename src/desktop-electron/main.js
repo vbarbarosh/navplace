@@ -316,40 +316,59 @@ async function main()
         const path = url.searchParams.get('path') ?? '/';
         // navplace's own icons first, then the page's, then the site's; a page is kept apart from its site
         const file = fs_path_resolve(electron.app.getPath('userData'), favicon_file_from_link(domain, path));
-        // The link has no icon anywhere: kept a day, so a summon does not ask again
+        // A found icon and a miss alike are kept a day, as on navplace.com: a site's new icon shows
+        // the next day, and a summon within the day asks nothing
+        const day_ms = 24*60*60*1000;
+        // The link has no icon anywhere
         const missing_file = `${file}.missing`;
         await fs_mkdirp(fs_path_dirname(file));
-        if (await file_is_younger(missing_file, 24*60*60*1000)) {
+        if (await file_is_younger(missing_file, day_ms)) {
             return make_tile_response();
         }
-        // {type, base64}: the link's icon (lib/icon_find.js, as on navplace.com), or null
-        let icon;
+        // {type, base64}: the link's icon (lib/icon_find.js, as on navplace.com) found before, or null
+        let kept = null;
         try {
-            icon = await cache_read({
-                get: async () => JSON.parse(await fs_read_utf8(file)),
-                put: v => fs_write(file, JSON.stringify(v)),
-                refresh: async function () {
-                    const found = await icon_find(domain, fetch, icon_library_read, {path});
-                    if (!found) {
-                        // Offline, nothing is found either: only a miss while online is kept
-                        if (await is_online()) {
-                            await fs_write(missing_file, `${new Date().toISOString()}\n`);
-                        }
-                        throw new Error('no icon');
-                    }
-                    return {type: found.type, base64: Buffer.from(found.bytes).toString('base64')};
+            kept = JSON.parse(await fs_read_utf8(file));
+        }
+        catch {
+        }
+        if (kept && await file_is_younger(file, day_ms)) {
+            return make_icon_response(kept);
+        }
+        let found = null;
+        try {
+            found = await icon_find(domain, fetch, icon_library_read, {path});
+        }
+        catch {
+        }
+        if (found) {
+            const icon = {type: found.type, base64: Buffer.from(found.bytes).toString('base64')};
+            await fs_write(file, JSON.stringify(icon));
+            return make_icon_response(icon);
+        }
+        // Nothing found: offline, or the site down or without an icon now. The icon kept before stays,
+        // another day when online; a link with none gets its tile. Offline, nothing is kept: it is asked
+        // again once the network is back
+        const is_network_up = await is_online();
+        if (kept) {
+            if (is_network_up) {
+                await fs_write(file, JSON.stringify(kept));
+            }
+            return make_icon_response(kept);
+        }
+        if (is_network_up) {
+            await fs_write(missing_file, `${new Date().toISOString()}\n`);
+        }
+        return make_tile_response();
+
+        function make_icon_response(icon) {
+            return new Response(Buffer.from(icon.base64, 'base64'), {
+                headers: {
+                    'Content-Type': icon.type,
+                    'Cache-Control': 'max-age=86400',
                 },
             });
         }
-        catch {
-            return make_tile_response();
-        }
-        return new Response(Buffer.from(icon.base64, 'base64'), {
-            headers: {
-                'Content-Type': icon.type,
-                'Cache-Control': 'max-age=86400',
-            },
-        });
 
         // The link's letter on a tile: what a site with no icon gets
         function make_tile_response() {
@@ -1319,17 +1338,4 @@ async function file_is_younger(file, ms)
     catch {
         return false;
     }
-}
-
-async function cache_read({get, put, refresh})
-{
-    try {
-        return await get();
-    }
-    catch {
-    }
-
-    const value = await refresh();
-    await put(value);
-    return value;
 }

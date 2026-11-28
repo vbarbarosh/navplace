@@ -51,7 +51,7 @@ describe('serve_icon', function () {
         const response = await serve_icon(make_request('www.a.com'), {fetch_fn});
         assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
         assert.match(await response.text(), />A<\/text>/);
-        assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=86400');
+        assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400');
     });
     it('looks nothing up for localhost or an address', async function () {
         for (const domain of ['localhost:3000', '127.0.0.1', '192.168.1.1']) {
@@ -65,7 +65,7 @@ describe('serve_icon', function () {
             const response = await serve_icon(make_request(domain), {cache, fetch_fn: fail_fetch, assets: {fetch: fail_fetch}});
             assert.equal(response.status, 200, domain);
             assert.equal(response.headers.get('Content-Type'), 'image/svg+xml', domain);
-            assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=86400', domain);
+            assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400', domain);
         }
         assert.equal(cache.size(), 0);
     });
@@ -117,22 +117,22 @@ describe('serve_icon', function () {
         const response = await serve_icon(make_request('a.com'), {cache, fetch_fn: fail_fetch, assets});
         assert.equal(response.status, 200);
         assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
-        assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=86400');
+        assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400');
         assert.equal(cache.size(), 1);
     });
-    it("keeps the site's icon and navplace's own a month, Google's a day", async function () {
+    it("keeps every icon a day: the site's, navplace's own and Google's", async function () {
         const site = await serve_icon(make_request('a.com'), {fetch_fn: make_fetch({'https://a.com/favicon.ico': make_png_route()})});
-        assert.equal(site.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=2592000');
+        assert.equal(site.headers.get('Cache-Control'), 'public, max-age=86400');
         const files = {
             'https://navplace.com/lib/icons/index.json': new Response(JSON.stringify({'a.com': 'a.com.svg'})),
             'https://navplace.com/lib/icons/a.com.svg': new Response('<svg/>'),
         };
         const assets = {fetch: async v => files[v.url]};
         const own = await serve_icon(make_request('a.com'), {fetch_fn: fail_fetch, assets});
-        assert.equal(own.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=2592000');
+        assert.equal(own.headers.get('Cache-Control'), 'public, max-age=86400');
         const google = await serve_icon(make_request('a.com'), {fetch_fn: make_fetch({'https://www.google.com/s2/favicons?domain=a.com&sz=64': make_png_route()})});
         assert.equal(google.headers.get('Content-Type'), 'image/png');
-        assert.equal(google.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=86400');
+        assert.equal(google.headers.get('Cache-Control'), 'public, max-age=86400');
     });
     it('answers from the cache without a lookup', async function () {
         const cache = make_cache();
@@ -163,7 +163,7 @@ describe('serve_icon', function () {
         });
         const page = await serve_icon(make_request('a.com?path=%2Fp%2F'), {fetch_fn});
         assert.equal(page.headers.get('Content-Type'), 'image/svg+xml');
-        assert.equal(page.headers.get('Cache-Control'), 'public, max-age=86400, s-maxage=2592000');
+        assert.equal(page.headers.get('Cache-Control'), 'public, max-age=86400');
         const site = await serve_icon(make_request('a.com'), {fetch_fn});
         assert.equal(site.headers.get('Content-Type'), 'image/x-icon');
         const other = await serve_icon(make_request('a.com?path=%2Fq'), {fetch_fn});

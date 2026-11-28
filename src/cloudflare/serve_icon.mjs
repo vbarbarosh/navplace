@@ -1,6 +1,6 @@
 // navplace.com/icon/<domain>?path=<path>: a link's icon, its page's or its
-// site's (lib/icon_find.js), for navplace's own pages, kept in Cloudflare's
-// cache. Another site gets 403, and its browser refuses the picture too
+// site's (lib/icon_find.js), for navplace's own pages, kept a day in
+// Cloudflare's cache and in the browser. Another site gets 403, and its browser refuses the picture too
 // (Cross-Origin-Resource-Policy): the route is not a free icon service. A
 // request can fake its headers; this keeps honest pages out.
 
@@ -10,7 +10,7 @@ import is_public_domain from '../../lib/is_public_domain.js';
 
 const DAY = 86400;
 // A new value drops every icon kept at the edge: what it keeps under the old one is never asked again
-const CACHE_VERSION = 6;
+const CACHE_VERSION = 7;
 
 // What any icon answer carries: same-origin only, and an SVG opened as a page runs nothing
 const ICON_HEADERS = {
@@ -34,7 +34,7 @@ async function serve_icon(request, {cache = null, fetch_fn = fetch, assets = nul
     if (!is_public_domain(domain)) {
         // localhost, an address, a port, a private name, a broken path: nothing to look up.
         // icon_find would ask such a host itself: that is for the desktop app, never from here
-        return make_icon_response(render_tile_svg(domain), 'image/svg+xml', DAY);
+        return make_icon_response(render_tile_svg(domain), 'image/svg+xml');
     }
 
     // A page is kept apart from its site, which keeps the key it had
@@ -52,10 +52,10 @@ async function serve_icon(request, {cache = null, fetch_fn = fetch, assets = nul
     catch {
         // An error no one foresaw is a miss as well: a tile, never a 500
     }
-    // Google's is the last resort and a tile is a miss: both are asked again after a day
+    // A found icon and a miss alike are looked up again after a day: a site's new icon shows the next day
     const response = icon
-        ? make_icon_response(icon.bytes, icon.type, (icon.source === 'google') ? DAY : 30*DAY)
-        : make_icon_response(render_tile_svg(domain), 'image/svg+xml', DAY);
+        ? make_icon_response(icon.bytes, icon.type)
+        : make_icon_response(render_tile_svg(domain), 'image/svg+xml');
     if (cache) {
         await cache.put(key, response.clone());
     }
@@ -89,14 +89,13 @@ function domain_from_pathname(pathname)
     }
 }
 
-function make_icon_response(body, type, max_age)
+function make_icon_response(body, type)
 {
     return new Response(body, {
         headers: {
             ...ICON_HEADERS,
             'Content-Type': type,
-            // A browser asks again after a day; the edge keeps it for max_age
-            'Cache-Control': `public, max-age=${Math.min(max_age, DAY)}, s-maxage=${max_age}`,
+            'Cache-Control': `public, max-age=${DAY}`,
         },
     });
 }
