@@ -1100,6 +1100,21 @@
                 font-size: 12px;
             }
         }
+
+        /* A phone: the bar has room for two links */
+        @media (max-width: 440px) {
+            .topbar-row {
+                gap: 8px;
+            }
+
+            .topbar nav {
+                gap: 12px;
+            }
+
+            .topbar nav .mid {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1114,7 +1129,8 @@
             <nav aria-label="Main navigation">
                 <a class="wide" href="index.html#how">How it works</a>
                 <a href="docs.html">Docs</a>
-                <a href="playground.html" aria-current="page">Playground</a>
+                <a href="designs.html">Designs</a>
+                <a class="mid" href="playground.html" aria-current="page">Playground</a>
             </nav>
             <div class="ends">
                 <a class="icon-link" href="https://github.com/vbarbarosh/navplace" title="NavPlace on GitHub" aria-label="NavPlace on GitHub">

@@ -751,8 +751,16 @@ footer a {
     }
 }
 
-/* The narrowest phones: the bar has room for one link */
-@media (max-width: 350px) {
+/* A phone: the bar has room for two links */
+@media (max-width: 440px) {
+    .topbar-row {
+        gap: 8px;
+    }
+
+    .topbar nav {
+        gap: 12px;
+    }
+
     .topbar nav .mid {
         display: none;
     }
