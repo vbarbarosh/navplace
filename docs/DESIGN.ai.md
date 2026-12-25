@@ -282,7 +282,7 @@ When designing, decide which family the brief belongs to. Each has a different r
   - Other examples: `palette` (a command palette), `google-chrome` (the look of Chrome's New Tab page, the file's `% title` as its wordmark, New Tab when it has none), `terminal` (a prompt and a listing, a section as a folder), `board` (a departures board), and the less polished `classic`.
 - **Presentation style** — themed page with personality, items as a styled grid or wall, search is secondary. Best for hosted pages and embeds. Optimize for visual identity.
   - **Canonical reference: `designs/showcase/`.** Imitate this for presentation briefs.
-  - Other examples: `cards` (index cards with square corners, a colour for each section), `kids` (big stickers for children's sites), `recipes` (picture cards, tabs for the sections), `newspaper` (a column for each section), `bookshelf` (a shelf for each section).
+  - Other examples: `tiles` (letters and a colour for each link, `#social` links beside the title), `profile` (a developer's profile: `#social` links and the owner's picture at the side, `#pin` links as cards), `cards` (index cards with square corners, a colour for each section), `kids` (big stickers for children's sites), `recipes` (picture cards, tabs for the sections), `newspaper` (a column for each section), `bookshelf` (a shelf for each section).
 
 ## Common patterns
 

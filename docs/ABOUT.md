@@ -99,7 +99,7 @@ A **design** is a swappable visual theme applied to a collection. The same links
 Designs that ship in this repo, grouped by intent:
 
 - **Launchers** — `github`, `palette`, `classic`, `google-chrome`, `terminal`, `board`.
-- **Showcases / portfolios** — `showcase`, `cards`.
+- **Showcases / portfolios** — `showcase`, `tiles`, `profile`, `cards`.
 - **Themed pages** — `kids`, `recipes`, `newspaper`, `bookshelf`.
 
 Each design is a folder under `designs/<name>/` with its own `index.html`; the parser hands it a list of items and the design decides how to draw them.
@@ -148,6 +148,8 @@ A design is an HTML folder under `designs/<name>/` that consumes the parsed item
 
 - `classic`, `github`, `google-chrome`, `palette` — minimal, search-first launchers with an input at the top and a list/grid of links below.
 - `showcase` — a personal page: name header, email link, grid of items under the headings of the links file. (This is what `vbarbarosh.com` uses.)
+- `tiles` — a personal page in calm tiles: letters and a colour for each link, its own icon when it has one, `#social` links beside the title.
+- `profile` — a developer's profile: your picture and `#social` links at the side, `#pin` links as cards on top, the rest a list.
 - `cards` — index cards with square corners, a colour for each section.
 - `kids` — big bright stickers under a sky, for children's sites.
 - `recipes` — a recipe box: a card with a picture for each link, tabs for the sections.

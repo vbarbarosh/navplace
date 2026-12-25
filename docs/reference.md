@@ -205,6 +205,13 @@ Both live inside a link line, before or after the label, and both drop out of th
 
 Names accept `a..z`, `A..Z`, `0..9`, `_` and `-`. Both start a word: a `#` inside a word, as in `F#minor`, stays in the label. A value runs to the next space, so it can hold a `#`, as in `#color=#fff`; `#key=` is a key with an empty value.
 
+Two tags give a link its place in the designs that know them, and are plain tags to the others. `#social`, in `tiles` and `profile`, puts it beside the page's title. `#pin`, in `profile`, makes it a card on top. As many links as you like may have one; they stand in the file's order.
+
+```text
+authwall   #pin     https://vbarbarosh.github.io/authwall/
+CodePen    #social  https://codepen.io/vbarbarosh
+```
+
 <a id="name-images"></a>
 ### `@name` — images
 
@@ -331,7 +338,7 @@ A design is a folder under `designs/` with its own `index.html`; the parser give
 | Kind | Designs |
 |---|---|
 | Launchers: a search box on top, a dense list below; best in the desktop app | `github` (the desktop default), `palette` (a command palette for the hotkey), `classic` (the embed default: the very first page, from a CodePen, with its own links), `google-chrome`, `terminal` (a command line), `board` (a departures board) |
-| Presentation: themed pages, content first | `showcase`, `cards` (sections as categories), `kids` (big stickers for children's sites), `recipes` (picture cards), `newspaper` (a front page), `bookshelf` (books on shelves) |
+| Presentation: themed pages, content first | `showcase`, `tiles` (letters and a colour for each link), `profile` (a developer's profile, with pinned links), `cards` (sections as categories), `kids` (big stickers for children's sites), `recipes` (picture cards), `newspaper` (a front page), `bookshelf` (books on shelves) |
 
 ### Writing a design
 
