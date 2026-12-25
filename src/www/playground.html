@@ -1238,6 +1238,15 @@ const PICTURE_PRESETS = [
 ];
 // A picture shrunk takes the smaller format only when it saves this part of its size at least
 const PICTURE_SHRINK_MIN = 0.05;
+// The samples the site had before browsers kept note of the ones they were given, each by
+// sample_hash_from_text(): a draft that is one of them is a sample nobody has touched
+const SAMPLES_OLD = [
+    '435:413763880', '663:3485014632', '498:1869856367', '198643:3395912211', '543:1637800671', '333:108752716',
+    '1696:2220663800', '472:4231200017', '456:1647553475', '982:3741732048', '1692:707168316', '325:3876421630',
+    '437:3937076880', '948:1212591957', '907:2423611510', '559:1281565', '461:3853582683', '315:280413524',
+    '528:79197868', '522:3835270139', '585:868791805', '303:1635489301', '619:1736401541', '347:2139827316',
+    '173102:3108157490', '173091:1605221006', '618:4182229740', '427:3039145454', '367:244287488',
+];
 // Runs first in the preview: its errors, failed loads and console.error go to the Playground
 const PREVIEW_ERRORS_HOOK = `(function () {
     function send(message, source, line, load) {
@@ -1299,8 +1308,8 @@ async function main()
     let design_request = null;
     let design_timer;
     let text_design = 'classic';
-    // The sample put into the editor; the text is a sample while it is still this
-    let sample_text = null;
+    // The samples put into this editor, by hash; the browser keeps them too, unless it refuses
+    const samples_put = new Set();
     // The design this tab was opened for, `?design=<name>` in its address: the tab shows the
     // browser's draft in that design, whichever design the draft itself names. null: none, or the
     // visitor has since chosen another design here
@@ -1556,8 +1565,7 @@ async function main()
     document.querySelector('[data-action="reset"]').addEventListener('click', async function () {
         const sample = await sample_load(frame_design ?? 'showcase');
         if (typeof sample === 'string') {
-            sample_text = sample;
-            text_replace(sample);
+            sample_put(sample, true);
         }
     });
     copy_button.addEventListener('click', embed_copy);
@@ -1729,19 +1737,20 @@ async function main()
     // The first preview waits for the list: a saved draft may name a design that is gone
     const designs_loaded = refresh_designs();
     const draft = text_ended(draft_load());
-    editor.value = draft ?? await sample_load('showcase') ?? '';
-    sample_text = (draft === null) ? editor.value : null;
+    // A draft may be a sample nobody has touched, a design picked and left: the design's sample is
+    // loaded anew, the site's own may have changed since
+    const is_draft_sample = (draft !== null) && text_is_sample(draft);
+    const sample_first = ((draft === null) || is_draft_sample) ? await sample_load(is_draft_sample ? (parse(draft).meta.design || 'classic') : 'showcase') : null;
+    editor.value = sample_first ?? draft ?? '';
+    if (sample_first) {
+        sample_keep(sample_first);
+    }
+    if (is_draft_sample && sample_first && (sample_first !== draft)) {
+        editor_draft_save();
+    }
     refresh_tab();
     await designs_loaded;
     refresh_text();
-    // A draft may be a sample nobody has touched, a design picked and left: it says so too
-    if (draft !== null) {
-        const sample = await sample_load(text_design);
-        if ((typeof sample === 'string') && (editor.value === sample)) {
-            sample_text = sample;
-            refresh_status();
-        }
-    }
     // A link here with ?design=<name>, the home page's designs: the tab shows the draft in that
     // design, picked as the list picks it but not saved, and keeps it: several such tabs, opened
     // side by side, each show their own. The address keeps the name while the tab keeps the
@@ -1766,17 +1775,35 @@ async function main()
     // the browser's draft from now on; a design the address asked for is shown and nothing more
     async function design_pick(design_name, is_saved) {
         const text = editor.value;
-        const sample_shown = text.trim() ? await sample_load(text_design) : '';
-        if (sample_shown === undefined) {
-            return;
-        }
-        const sample = (!text.trim() || (text === sample_shown)) ? await sample_load(design_name) : null;
+        const sample = (!text.trim() || text_is_sample(text)) ? await sample_load(design_name) : null;
         if (sample === undefined) {
             return;
         }
-        // What was typed while the samples loaded is kept too
-        sample_text = ((editor.value === text) && sample) || null;
-        text_replace(sample_text || text_design_set(editor.value, design_name), is_saved);
+        // What was typed while the sample loaded is kept too
+        if (sample && (editor.value === text)) {
+            sample_put(sample, is_saved);
+        }
+        else {
+            text_replace(text_design_set(editor.value, design_name), is_saved);
+        }
+    }
+
+    function sample_put(sample, is_saved) {
+        sample_keep(sample);
+        text_replace(sample, is_saved);
+    }
+
+    // Kept note of, a sample is known again: in another tab, in another design, on another day
+    function sample_keep(sample) {
+        const hash = sample_hash_from_text(sample);
+        samples_put.add(hash);
+        samples_kept_save([...new Set([...samples_kept_load(), hash])]);
+    }
+
+    // Whether the text is a sample nobody has touched, in whichever design
+    function text_is_sample(text) {
+        const hash = sample_hash_from_text(text);
+        return SAMPLES_OLD.includes(hash) || samples_put.has(hash) || samples_kept_load().includes(hash);
     }
 
     // The tab is no longer one design's: its address says so too, and a reload loads the draft
@@ -2033,7 +2060,7 @@ async function main()
             return;
         }
         const edited = !!design && design_is_edited(design) && ((tab === 'design') || (design.name === text_design));
-        const sample_part = (!!sample_text && (editor.value === sample_text)) ? 'A sample: change a line, the preview follows' : '';
+        const sample_part = text_is_sample(editor.value) ? 'A sample: change a line, the preview follows' : '';
         const links_part = plural(links_count, '# link', '# links');
         const left_out_part = left_out_count ? `${left_out_count} left out by % ns` : '';
         const skipped_part = parse_warnings.length ? plural(parse_warnings.length, '# line skipped, see Warnings', '# lines skipped, see Warnings') : '';
@@ -2829,8 +2856,8 @@ async function main()
     // edit here. A tab whose own text could not be saved keeps it, no other place has it, and says
     // what a reload would load now. A tab opened for a design takes the draft in that design, and
     // only a draft changed since it last looked: the design it shows was never saved, so the draft
-    // differs from its text all along
-    function draft_follow() {
+    // differs from its text all along. A sample saved there is that design's: this tab has its own
+    async function draft_follow() {
         // Keys still waiting are saved first: what was typed here last is not lost to an older draft
         editor_draft_save_waiting();
         const saved = draft_load();
@@ -2838,8 +2865,18 @@ async function main()
             return;
         }
         draft_seen = saved;
-        const text = ((saved !== null) && (design_pinned !== null)) ? text_design_set(saved, design_pinned) : saved;
-        if ((text === null) || (text === editor.value)) {
+        const shown = editor.value;
+        const is_sample_due = (saved !== null) && (design_pinned !== null) && text_is_sample(saved);
+        if (is_sample_due && text_is_sample(shown)) {
+            return;
+        }
+        const sample = is_sample_due ? await sample_load(design_pinned) : null;
+        // A later pick, or what was typed while the sample loaded, stays
+        if ((sample === undefined) || (editor.value !== shown)) {
+            return;
+        }
+        const text = sample ?? (((saved !== null) && (design_pinned !== null)) ? text_design_set(saved, design_pinned) : saved);
+        if ((text === null) || (text === shown)) {
             return;
         }
         if (draft_refusal) {
@@ -2847,12 +2884,15 @@ async function main()
             refresh_draft_note();
             return;
         }
+        if (sample) {
+            sample_keep(sample);
+        }
         editor.value = text;
         editor.setSelectionRange(0, 0);
         editor.scrollTop = 0;
         picture_rename = null;
         picture_line_entry = null;
-        draft_note = (design_pinned === null) ? 'the draft was changed in another tab: this is its text now' : 'the draft was changed in another tab: this is its text now, in the design of this tab';
+        draft_note = sample ? '' : (design_pinned === null) ? 'the draft was changed in another tab: this is its text now' : 'the draft was changed in another tab: this is its text now, in the design of this tab';
         clearTimeout(text_refresh_timer);
         refresh_text();
         refresh_cursor_line();
@@ -3481,6 +3521,12 @@ function hash_from_text(text)
     return `${text.length}:${hash >>> 0}`;
 }
 
+// A sample is the same one in any design: its `% design:` lines aside
+function sample_hash_from_text(text)
+{
+    return hash_from_text(text.split('\n').filter(v => !/^\s*%\s*design\s*:/.test(v)).join('\n').trim());
+}
+
 // What % ns leaves out of items: {note_by_line, item_by_line, count, sections}, or null when nothing is.
 // note_by_line: a Map of the 1-based lines to their note, '' on a link, a note on a # line ns does not
 // name; item_by_line: the left-out items by line; sections: the namespaces of the left-out links
@@ -3820,6 +3866,27 @@ function draft_load()
     }
     catch {
         return null;
+    }
+}
+
+// The samples this browser was given, by hash
+function samples_kept_load()
+{
+    try {
+        const hashes = JSON.parse(localStorage.getItem('navplace.playground.samples'));
+        return Array.isArray(hashes) ? hashes : [];
+    }
+    catch {
+        return [];
+    }
+}
+
+function samples_kept_save(hashes)
+{
+    try {
+        localStorage.setItem('navplace.playground.samples', JSON.stringify(hashes));
+    }
+    catch {
     }
 }
 
