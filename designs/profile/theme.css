@@ -1,0 +1,430 @@
+/* Profile: a developer's profile page. A column that says who it is, thin lines, blue links, square and quiet. */
+
+/* -------- COLOURS: light on :root, dark on :root[data-theme="dark"] (/lib/theme_switch.js) -------- */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #1f2328;
+    --soft: #59636e;
+    --line: #d8dee4;
+    --face: #f3f5f8;
+    --link: #0a63cf;
+    --on: #e3f1ff;
+    --plate: transparent;
+    --np-switch-bg: transparent;
+    --np-switch-fg: var(--soft);
+    --np-switch-border: var(--line);
+    --np-scrollbar-thumb: #c5ccd4;
+    --np-scrollbar-track: var(--bg);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1319;
+    --text: #edf1f6;
+    --soft: #97a0ab;
+    --line: #2f3640;
+    --face: #1a2029;
+    --link: #62a6fb;
+    --on: #14294a;
+    /* A dark icon with nothing behind it would go under on the dark page */
+    --plate: #dfe3ea;
+    --np-scrollbar-thumb: #39414d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 40px;
+    max-width: 1330px;
+    margin: 0 auto;
+    padding: 0 32px 48px;
+}
+
+/* -------- WHO: stays in view while the links pass beside it -------- */
+aside {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-width: 0;
+    padding-top: 30px;
+}
+
+/* The initials, and over them the file's own picture, `% picture avatar: <address>` (lib/navplace.js) */
+.avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 264px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--face);
+    color: var(--soft);
+    font-size: 92px;
+    font-weight: 300;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--picture-avatar, none) center / cover;
+}
+
+h1 {
+    margin: 18px 0 0;
+    font-size: 26px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.who p {
+    margin: 3px 0 0;
+    color: var(--soft);
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.email {
+    display: block;
+    margin-top: 12px;
+    color: var(--soft);
+    overflow-wrap: anywhere;
+}
+
+.email:empty {
+    display: none;
+}
+
+.email:hover {
+    color: var(--link);
+}
+
+nav {
+    display: grid;
+    margin-top: 10px;
+}
+
+/* -------- THE BAR: the search, where Enter leads, and the theme switch -------- */
+.bar {
+    /* A link ↑ stops at stands clear of it: its height */
+    --bar: 84px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--bar);
+    margin: 0 -8px;
+    padding: 0 8px;
+    background: var(--bg);
+}
+
+.field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--soft);
+    cursor: text;
+}
+
+.field:focus-within {
+    border-color: var(--link);
+}
+
+.field svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+}
+
+.field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+}
+
+.field input::placeholder {
+    color: var(--soft);
+    opacity: 1;
+}
+
+/* The browser's own cross is blue in both themes */
+.field input::-webkit-search-cancel-button {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--soft);
+    clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%);
+    cursor: pointer;
+}
+
+.address {
+    flex: 0 1 auto;
+    max-width: 50%;
+    overflow: hidden;
+    font-size: 13.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.address:not(:empty)::after {
+    content: "↵";
+    margin-left: .6em;
+}
+
+.np-theme-switch {
+    width: 38px;
+    height: 38px;
+}
+
+/* -------- THE LINKS -------- */
+h2 {
+    margin: 0 0 9px;
+    font-size: 16px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.count {
+    margin-left: 7px;
+    color: var(--soft);
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    scroll-margin-top: 90px;
+}
+
+/* The link ↑ and ↓ chose, or the mouse is on (lib/navplace.js); Enter opens it */
+.link.np-current {
+    outline: 0;
+    background: var(--on);
+}
+
+.link:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+.name {
+    min-width: 0;
+    color: var(--link);
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.mark {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--soft);
+}
+
+.mark svg,
+.mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* An icon lies over the book: while it loads, and where there is none, the book shows */
+.mark img {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: var(--plate);
+    object-fit: contain;
+    opacity: 0;
+}
+
+.mark.is-icon img {
+    opacity: 1;
+}
+
+.mark.is-icon svg {
+    visibility: hidden;
+}
+
+/* Beside the name */
+nav .link {
+    gap: 10px;
+    margin: 0 -8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+nav .name {
+    color: inherit;
+    font-weight: 400;
+}
+
+/* The pinned ones: the name, and under it where it leads */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.cards .link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 7px 9px;
+    padding: 14px 15px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.cards .link.np-current {
+    border-color: var(--link);
+}
+
+.where {
+    grid-column: 1 / 3;
+    overflow: hidden;
+    color: var(--soft);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The rest */
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    column-gap: 24px;
+    margin-bottom: 28px;
+    border-top: 1px solid var(--line);
+}
+
+.list .link {
+    min-height: 37px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* The mark reaches a little out of its column, and nothing in it moves */
+.list .link.np-current {
+    box-shadow: -8px 0 var(--on), 8px 0 var(--on);
+}
+
+.empty {
+    margin: 0;
+    color: var(--soft);
+    font-size: 16px;
+}
+
+/* -------- A PHONE: who it is stands above -------- */
+@media (max-width: 860px) {
+    .page {
+        display: block;
+        padding: 0 16px 32px;
+    }
+
+    aside {
+        position: static;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+        padding-top: 20px;
+    }
+
+    .avatar {
+        width: 72px;
+        font-size: 27px;
+        font-weight: 400;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 23px;
+    }
+
+    .who p {
+        font-size: 15.5px;
+    }
+
+    .email,
+    nav {
+        grid-column: 1 / 3;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 18px;
+        margin-top: 4px;
+    }
+
+    .bar {
+        --bar: 64px;
+    }
+
+    .address {
+        display: none;
+    }
+
+    .cards,
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 14px;
+    }
+
+    .list .link {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        gap: 10px;
+    }
+
+    .cards .link {
+        padding: 11px 12px;
+    }
+
+    /* It would be cut before the part that tells one from another */
+    .where {
+        display: none;
+    }
+}

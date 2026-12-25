@@ -1,0 +1,25 @@
+% design: profile
+% title: Jane Doe
+% subtitle: Small tools for the command line
+% email: hello@example.com
+
+# Tools
+ripgrep        #pin     https://github.com/BurntSushi/ripgrep
+jq             #pin     https://jqlang.org/
+fzf            #pin     https://github.com/junegunn/fzf
+bat                     https://github.com/sharkdp/bat
+fd                      https://github.com/sharkdp/fd
+hyperfine               https://github.com/sharkdp/hyperfine
+curl                    https://curl.se/
+tmux                    https://github.com/tmux/tmux
+htop                    https://htop.dev/
+zoxide                  https://github.com/ajeetdsouza/zoxide
+
+# Notes
+The Art of Command Line https://github.com/jlevy/the-art-of-command-line
+Julia Evans             https://jvns.ca/
+
+# Elsewhere
+GitHub         #social  https://github.com/
+Mastodon       #social  https://mastodon.social/
+LinkedIn       #social  https://www.linkedin.com/

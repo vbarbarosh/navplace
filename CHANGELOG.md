@@ -5,6 +5,8 @@ change is in `git log`.
 
 ## Unreleased
 
+* A new design, `profile`: your picture, `% picture avatar:`, and `#social`
+  links at the side, links tagged `#pin` as cards on top.
 * A new version started while 1.4.2 ran on GNOME closed without a word. It takes
   the old one's place now.
 * When the running version does not close for the new one, the new one says so,

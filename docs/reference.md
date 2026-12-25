@@ -220,6 +220,7 @@ Grafana @board  https://grafana.com/
 
 - The desktop app fetches a picture from the web once and keeps it: the design shows the kept copy, with no network too. It asks over `https`, a public host only, and keeps a picture of 5 MB at most (PNG, JPEG, GIF, WebP, AVIF, ICO, or an SVG with no script). Anything else leaves the link without its picture; the log says why. A picture that failed is asked again at a later press of the hotkey, a minute apart at least. To fetch a kept one again, change its url.
 - `% picture background:` is the picture behind the links. The design with a photo of its own, `classic`, shows yours in its place, and keeps its own when yours does not load; the others have no picture behind their links and stay as they are. A link written `@background` gets the same picture on its tile. In a file pulled by `% include:`, it is a picture for that file's own `@background` links only.
+- `% picture avatar:` is your own picture, in the designs with a place for it: `profile` shows it in the circle, and your initials without it.
 - The same name twice: the last one wins. A line with no name before the colon, or with a value that is not one of the three kinds of url, is skipped with a warning, and `@name` stays a file under `~/.navplace/`.
 
 <a id="what-a-link-becomes"></a>

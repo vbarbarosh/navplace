@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- Profile: a personal page laid out as a developer's profile. Who it is stays at the left with the links tagged
+     #social; at the right the links tagged #pin are cards, and the rest a list -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | NavPlace</title>
+    <script src="/lib/theme_switch.js"></script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+    <aside>
+        <div id="avatar" class="avatar" aria-hidden="true"></div>
+        <div class="who">
+            <h1>My links</h1>
+            <p id="subtitle"></p>
+        </div>
+        <a id="email" class="email"></a>
+        <nav id="social" aria-label="Elsewhere"></nav>
+    </aside>
+
+    <div class="content">
+        <div class="bar">
+            <label class="field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search">
+                <span id="address" class="address" aria-hidden="true"></span>
+            </label>
+            <span data-theme-switch></span>
+        </div>
+        <main id="main"></main>
+    </div>
+</div>
+
+<!-- What stands before a link with no icon of its own: a book -->
+<template id="book"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.6V3.2C3 2.3 3.7 1.7 4.6 1.7H13v9.4H4.6c-.9 0-1.6.6-1.6 1.5s.7 1.6 1.6 1.6H13v-3.1"/></svg></template>
+
+<script src="/lib/navplace.js"></script>
+<script>
+main();
+
+function main()
+{
+    const input = document.getElementById('search');
+    const main_element = document.getElementById('main');
+    const title = document.querySelector('h1');
+    const avatar = document.getElementById('avatar');
+    const social = document.getElementById('social');
+    const address = document.getElementById('address');
+    const book = document.getElementById('book').content.firstElementChild;
+
+    // How many links of the whole file are on a site, whatever is searched
+    let count_by_host = new Map();
+
+    // The links drawn now, in the order ↑ and ↓ walk them, the element of each, and those beside the name
+    let drawn = [];
+    let links = [];
+    let social_links = [];
+
+    // With no picture the initials of the title: the title changes with the file
+    new MutationObserver(refresh_avatar).observe(title, {childList: true, characterData: true, subtree: true});
+    refresh_avatar();
+
+    navplace({
+        input: input,
+        meta: {title: 'h1', subtitle: '#subtitle', email: '#email'},
+        update: (v, {item = null} = {}) => refresh(v, item),
+    });
+
+    // The link under the mouse is the one Enter opens: one mark on the page, not two
+    document.addEventListener('pointermove', function (event) {
+        const link = event.target.closest('.link');
+        if (link && (event.pointerType === 'mouse')) {
+            navplace.current_set?.(links.indexOf(link));
+        }
+    });
+
+    function refresh_avatar() {
+        avatar.textContent = title.textContent.trim().split(/\s+/).slice(0, 2).map(v => Array.from(v)[0] ?? '').join('').toUpperCase();
+    }
+
+    // `item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    function refresh(items, item) {
+        const is_search = !!input.value.trim();
+
+        // At rest the pinned links are cards, and those beside the name are not in the list. A search shows
+        // all it finds in one list
+        const pinned = is_search ? [] : items.filter(v => is_pinned(v) && !is_social(v));
+        const listed = is_search ? items : items.filter(v => !is_pinned(v) && !is_social(v));
+        const beside = is_search ? [] : items.filter(is_social);
+        const groups = Array.from(Map.groupBy(listed, heading_from_item));
+        const walked = [...pinned, ...groups.flatMap(v => v[1]), ...beside];
+
+        // The same links as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        if (walked.length && (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i])) {
+            refresh_mark(item);
+            return;
+        }
+
+        if (!is_search) {
+            count_by_host = count_by(items.map(host_from_item));
+            social_links = beside.map(make_link);
+            social.replaceChildren(...social_links);
+        }
+        const link_by_item = new Map([...pinned.map(v => [v, make_card(v)]), ...groups.flatMap(v => v[1].map(vv => [vv, make_link(vv)]))]);
+        main_element.replaceChildren();
+        if (pinned.length) {
+            main_element.append(...make_section('Pinned', '', 'cards', pinned.map(v => link_by_item.get(v))));
+        }
+        for (const [heading, heading_items] of groups) {
+            // The count is of the whole section, the pinned links of it too
+            const count = heading_items.length + pinned.filter(v => heading_from_item(v) === heading).length;
+            main_element.append(...make_section(heading, String(count), 'list', heading_items.map(v => link_by_item.get(v))));
+        }
+
+        // No link to show: a search that finds nothing is told apart from a file with no links by the search box
+        if (!items.length) {
+            main_element.append(make_text('p', 'empty', is_search ? 'Nothing found' : 'No links yet'));
+        }
+        drawn = walked;
+        links = Array.from(link_by_item.values()).concat(is_search ? [] : social_links);
+        refresh_mark(item);
+
+        // ↑ ↓ and Enter walk the links in the order they stand on the page
+        navplace.order_set?.(walked);
+    }
+
+    // The link Enter opens, and in the search field where it leads
+    function refresh_mark(item) {
+        document.querySelector('.np-current')?.classList.remove('np-current');
+        links[drawn.indexOf(item)]?.classList.add('np-current');
+        address.textContent = item ? address_from_href(item.href) : '';
+    }
+
+    function make_section(heading, count, name, elements) {
+        const list = document.createElement('div');
+        list.className = name;
+        list.append(...elements);
+        if (!heading) {
+            return [list];
+        }
+        const head = make_text('h2', '', heading);
+        if (count) {
+            head.append(make_text('span', 'count', count));
+        }
+        return [head, list];
+    }
+
+    function make_card(item) {
+        const out = make_link(item);
+        out.append(make_text('span', 'where', address_from_href(item.href)));
+        return out;
+    }
+
+    // The links file is not trusted: its text enters as text or a set attribute, never as HTML
+    function make_link(item) {
+        const out = document.createElement('a');
+        out.className = 'link';
+        out.href = item.href;
+
+        // A name too long for its place is cut: its full text is in the title
+        out.title = item.label;
+        out.append(make_mark(item), make_text('span', 'name', item.label));
+        out.addEventListener('click', function (event) {
+            navplace.navigate(item, event);
+        });
+        return out;
+    }
+
+    // A book, and over it the link's icon when it has one that says more
+    function make_mark(item) {
+        const out = document.createElement('span');
+        const icon_url = item.image_url ?? icon_url_own(item);
+        out.className = 'mark';
+        out.append(book.cloneNode(true));
+        if (icon_url) {
+            const icon = document.createElement('img');
+            icon.alt = '';
+
+            // No icon of its own comes as an empty picture, 1 by 1
+            icon.addEventListener('load', () => out.classList.toggle('is-icon', icon.naturalWidth !== 1));
+            icon.src = icon_url;
+            out.append(icon);
+        }
+        return out;
+    }
+
+    // The address of an icon that tells this link from the others: its page's own, or its site's when no
+    // other link here is on that site. Where there is none the book stays. A link beside the name shows
+    // its site's: that is what it stands for
+    function icon_url_own(item) {
+        const is_alone = (count_by_host.get(host_from_item(item)) === 1);
+        if (is_social(item)) {
+            return item.icon_url;
+        }
+        if (item.icon_url.startsWith('/icon/') || item.icon_url.startsWith('app://favicon/')) {
+            return `${item.icon_url}${item.icon_url.includes('?') ? '&' : '?'}own=${is_alone ? 'site' : 'page'}`;
+        }
+        return (is_alone && item.icon_url.startsWith('https:')) ? item.icon_url : null;
+    }
+}
+
+function make_text(tag, name, text)
+{
+    const out = document.createElement(tag);
+    if (name) {
+        out.className = name;
+    }
+    out.textContent = text;
+    return out;
+}
+
+function is_pinned(item)
+{
+    return item.tags.includes('pin');
+}
+
+function is_social(item)
+{
+    return item.tags.includes('social');
+}
+
+function heading_from_item(item)
+{
+    return item.namespaces[0] ?? '';
+}
+
+function host_from_item(item)
+{
+    return new URL(item.href).host;
+}
+
+// The address without its scheme and its last slash, so its telling part comes first
+function address_from_href(href)
+{
+    return String(href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+}
+
+function count_by(values)
+{
+    const out = new Map();
+    for (const value of values) {
+        out.set(value, (out.get(value) ?? 0) + 1);
+    }
+    return out;
+}
+</script>
+</body>
+</html>
