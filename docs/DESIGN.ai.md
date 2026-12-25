@@ -389,7 +389,7 @@ A complete brief plus this spec is enough for an AI agent to produce a working `
 
 ## Appendix A: Reference design — `showcase` (presentation style)
 
-The canonical presentation-style design. Powers https://vbarbarosh.com. Vanilla JS, no framework, no build step. Uses the `meta` mapping, the shared light/dark switch in its topbar, and `navplace.navigate(item, e)` on click. Draws each `# Section` heading once, over its links, with their count, keeping a heading's links together when a search reorders them (`navplace.order_set`); a file with no headings is one plain grid under the page's own word, which is not shown over a heading. Its search bar sticks to the top of the view. Use this as the direct template for presentation-style design briefs.
+The canonical presentation-style design; https://vbarbarosh.com runs on it. Vanilla JS, no framework, no build step. Uses the `meta` mapping, the shared light/dark switch in its topbar, and `navplace.navigate(item, e)` on click. Draws each `# Section` heading once, over its links, with their count, keeping a heading's links together when a search reorders them (`navplace.order_set`); a file with no headings is one plain grid under the page's own word, which is not shown over a heading. Its search bar sticks to the top of the view. Use this as the direct template for presentation-style design briefs.
 
 ### `designs/showcase/index.html`
 
