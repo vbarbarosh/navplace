@@ -1,18 +1,16 @@
 // Designs drawn live in small frames of a page: the home page's six designs and its widget, and
-// every design on the docs page. Loaded by a page with <script src="designs-shown.js"></script>.
+// every design on the docs pages. Loaded by a page with <script src="designs-shown.js"></script>.
 //
-// designs_show(shown, focus_holder_find)
+// designs_show(shown)
 //
 // - `shown` is a list of {place, frame, design, text, fit}: the iframe `frame` in its element
 //   `place` shows the design named `design`. It is given the links `text`; with none, the design's
 //   own sample, designs/<design>/links.txt, and when that does not load the few links it starts with.
+//   The place is `inert`, so the design takes no focus from the page as it starts (lib/navplace.js).
 // - `fit()` gives the frame its size, with frame_fit() below; it is called again whenever the
 //   place changes its size.
 // - A design starts as the visitor comes near its place, so the page opens as fast as without them.
-// - A design takes the focus as it starts, and the keys with it. It goes back to where it was;
-//   `focus_holder_find()`, when given, names that element for a page that knows better than
-//   document.activeElement, a search box inside another frame for one.
-function designs_show(shown, focus_holder_find)
+function designs_show(shown)
 {
     const starting = new IntersectionObserver(function (entries) {
         for (const entry of entries.filter(v => v.isIntersecting)) {
@@ -38,13 +36,6 @@ function designs_show(shown, focus_holder_find)
 
     function design_start(item) {
         item.text ??= sample_load(item.design);
-        const holder = focus_holder_find?.() ?? document.activeElement;
-        item.frame.addEventListener('load', function () {
-            if (document.activeElement === item.frame) {
-                item.frame.blur();
-                holder?.focus({preventScroll: true});
-            }
-        });
         item.frame.src = `designs/${item.design}/index.html`;
     }
 

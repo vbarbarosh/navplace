@@ -1156,7 +1156,7 @@
                     <span class="window-controls" aria-hidden="true"><span></span><span></span><span></span></span>
                 </div>
                 <div class="window-view">
-                    <iframe title="NavPlace, the github design" tabindex="-1"></iframe>
+                    <iframe title="NavPlace, the github design" tabindex="-1" inert></iframe>
                 </div>
             </div>
             <div class="browser" aria-hidden="true">
@@ -1427,9 +1427,7 @@ function main()
         const text = /data-links="([^"]*)"/.exec(document.querySelector('pre[data-lang=embed]').textContent)[1];
         shown_designs.push({place, frame, design: /^%\s*design:\s*(\S+)/m.exec(text)[1], text, fit: () => frame_fit(place, frame, Math.round(place.clientWidth/0.65))});
     }
-    // The focus a design took as it started goes back to the page, or to the search of the demo
-    // the visitor is typing in
-    designs_show(shown_designs, () => (document.activeElement === iframe) ? search_input_find() : null);
+    designs_show(shown_designs);
 
     window.addEventListener('message', function (event) {
         if ((event.source !== iframe.contentWindow) || (event.data?.type !== 'navplace:ready')) {
@@ -1439,12 +1437,10 @@ function main()
     });
     iframe.addEventListener('load', function () {
         const doc = iframe.contentDocument;
-        // A design puts the focus into its search box as it starts, and the page's keys went there
-        // with it. The page takes the focus back, so Home, End and the page keys scroll it; the demo
-        // has it again once the visitor clicks or types into it
-        if (document.activeElement === iframe) {
-            iframe.blur();
-        }
+        // A design puts the focus into its search box as it starts, but not in an inert frame, as this
+        // one was until now: Home, End and the page keys scroll the page. The demo has the focus once
+        // the visitor clicks or types into it
+        iframe.inert = false;
         // The app opens a link in the browser; here it opens in a new tab and the page stays
         iframe.contentWindow.open = function (href) {
             window.open(href, '_blank', 'noopener,noreferrer');
