@@ -10,7 +10,7 @@ Two existing designs are the canonical, battle-tested references. When generatin
 
 - **`designs/showcase/`** — the canonical **presentation-style** reference. Powers https://vbarbarosh.com in production. Vanilla JS, no framework. Uses `meta` mapping to bind `% title:` / `% email:` / `% subtitle:` into the page chrome. Shows the shared light/dark switch (`/lib/theme_switch.js`) in its topbar. Uses `navplace.navigate(item, e)` on click so multi-open works.
 
-- **`designs/github/`** — the canonical **launcher-style** reference. Default fallback in `src/desktop-electron/main.js` when `% design:` is missing or unknown. Vanilla JS, no framework. Search input + dense table of rows (icon / label / href). Each row holds a real link, the label, that fills the row. Marks the current link (`np-current`) that the runtime's Up/Down move; opens via `navplace.navigate(item, event)` to preserve multi-open. Explicit "No matches." empty state.
+- **`designs/github/`** — the canonical **launcher-style** reference. Default fallback in `src/desktop-electron/main.js` when `% design:` is missing or unknown. Vanilla JS, no framework. Search input + dense table of rows (icon / label / section / href). Each row holds a real link, the label, that fills the row. Marks the current link (`np-current`) that the runtime's Up/Down move; opens via `navplace.navigate(item, event)` to preserve multi-open. Explicit "No matches." empty state.
 
 Both are single-HTML-file plus a single `theme.css`, with no build step and no external dependencies — match that shape for new designs.
 
@@ -906,8 +906,9 @@ The canonical launcher-style design. Default fallback in `src/desktop-electron/m
         <table>
             <thead>
             <tr>
-                <th class="col-icon">Icon</th>
+                <th class="col-icon" aria-label="Icon"></th>
                 <th>Label</th>
+                <th class="col-section">Section</th>
                 <th>Href</th>
             </tr>
             </thead>
@@ -923,6 +924,8 @@ The canonical launcher-style design. Default fallback in `src/desktop-electron/m
     let current_index = 0;
 
     const matches = [];
+    // The links whose rows are in the table now, in their order
+    let drawn = [];
 
     main();
 
@@ -963,8 +966,21 @@ The canonical launcher-style design. Default fallback in `src/desktop-electron/m
     {
         const tbody = document.getElementById('rows');
         const empty = document.getElementById('empty');
+        // The same links as are drawn, ↑ or ↓ moved the mark: the rows stay as they are, pictures
+        // and all, and only the mark moves
+        if (items.length && (items.length === drawn.length) && (tbody.childElementCount === items.length) && items.every((v, i) => v === drawn[i])) {
+            for (const [i, tr] of Array.from(tbody.children).entries()) {
+                tr.classList.toggle('np-current', i === current);
+            }
+            return;
+        }
+        drawn = items.slice();
         tbody.innerHTML = '';
+        // The Section column is there only while a link shown has a section
+        document.querySelector('.table').classList.toggle('sections', items.some(v => v.namespaces?.length));
         if (!items.length) {
+            // A search that finds nothing is told apart from a file with no links by the search box
+            empty.textContent = document.getElementById('q').value.trim() ? 'No matches.' : 'No links yet.';
             empty.style.display = 'block';
             return;
         }
@@ -1000,12 +1016,19 @@ The canonical launcher-style design. Default fallback in `src/desktop-electron/m
             });
             td_label.appendChild(link);
 
+            const td_section = document.createElement('td');
+            td_section.className = 'col-section';
+            td_section.textContent = (item.namespaces ?? []).join(' / ');
+
+            // The address without its scheme, so its telling part comes first: the whole is in the title
             const td_href = document.createElement('td');
             td_href.className = 'href';
-            td_href.textContent = item.href || '';
+            td_href.title = item.href || '';
+            td_href.textContent = String(item.href || '').replace(/^https?:\/\//, '').replace(/^([^/]+)\/$/, '$1');
 
             tr.appendChild(td_icon);
             tr.appendChild(td_label);
+            tr.appendChild(td_section);
             tr.appendChild(td_href);
 
             tbody.appendChild(tr);
@@ -1264,6 +1287,33 @@ tbody tr:focus-within { outline: 2px solid var(--row-outline); outline-offset: -
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 1px; /* helps ellipsis in table cells */
+}
+
+/* The section of a link, between its name and its address: only in a table whose links have
+   sections, and not on a narrow screen, where the name and the address need the room */
+.col-section {
+    display: none;
+    width: 22%;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 1px;
+}
+
+/* The cells alone: the header keeps the size of the other headers */
+td.col-section {
+    font-size: 13px;
+}
+
+.table.sections .col-section {
+    display: table-cell;
+}
+
+@media (max-width: 560px) {
+    .table.sections .col-section {
+        display: none;
+    }
 }
 
 /* The row's link: the label is its text, and its ::after lies over the whole row, so the row is

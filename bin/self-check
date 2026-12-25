@@ -123,4 +123,26 @@ function script_check(code, name)
     echo "every design marks the current link"
 ) 2>&1 | sed 's/^/[designs] /'
 
+# The design guide shows two designs whole: their files as they are now
+(
+    set -o nounset -o errexit -o pipefail
+    node -e '
+const fs = require("fs");
+
+const guide = fs.readFileSync("docs/DESIGN.ai.md", "utf8");
+const copies = Array.from(guide.matchAll(/^### `(designs\/[^`]+)`\n\n```\w+\n([\s\S]*?)\n```$/gm));
+const stale = copies.filter(v => v[2] !== fs.readFileSync(v[1], "utf8").trimEnd()).map(v => v[1]);
+if (!copies.length) {
+    console.log("docs/DESIGN.ai.md shows no file of the designs: its headings that name them are gone");
+    process.exit(1);
+}
+if (stale.length) {
+    console.log(stale.join("\n"));
+    console.log("docs/DESIGN.ai.md shows the files above as they were: put their text there as it is now");
+    process.exit(1);
+}
+console.log(`docs/DESIGN.ai.md shows ${copies.length} files of the designs as they are`);
+'
+) 2>&1 | sed 's/^/[docs] /'
+
 EXIT_MESSAGE="${GREEN}bin/self-check succeeded${RESET}"

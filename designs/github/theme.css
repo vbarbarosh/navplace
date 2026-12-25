@@ -233,11 +233,15 @@ tbody tr:focus-within { outline: 2px solid var(--row-outline); outline-offset: -
     display: none;
     width: 22%;
     color: var(--muted);
-    font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 1px;
+}
+
+/* The cells alone: the header keeps the size of the other headers */
+td.col-section {
+    font-size: 13px;
 }
 
 .table.sections .col-section {
