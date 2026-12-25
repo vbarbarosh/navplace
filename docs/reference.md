@@ -434,6 +434,7 @@ The links go to that page's origin and to no other. The rest of what a design ca
 | `{type: 'navplace:ready'}` | design → page | The design's runtime has loaded. |
 | `{type: 'navplace:items-text', text}` | page → design | The answer to ready: the `data-links` text. |
 | `{type: 'navplace:focus', key}` | page → design | A character typed on the host page while nothing there has the focus: the design focuses its search box and types the character. A field, a button or a link of the host page keeps its keys; so do Space and the shortcuts with Ctrl, Alt or Cmd. |
+| `{type: 'navplace:navigate', href}` | design → page | Several links open at once: the page goes to the last one itself, an `http://` or `https://` address, after the others have opened in new tabs. Firefox does not let a frame lead it there then. |
 
 The links text goes to the design's own origin only, and the design hears only the page around it. Links open in the top window. The widget shows only its own `data-links`: `% include:` does nothing here.
 

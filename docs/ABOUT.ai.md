@@ -143,6 +143,7 @@ File: `lib/embed.js`. Behavior:
 3. Creates an `<iframe>` pointing at `<script-src>/../designs/<name>/index.html`, or at the address `data-design` gave (override: `data-src`), with `width:100%; height:100%; border:0`.
 4. Listens for `postMessage({type:'navplace:ready'})` from the iframe and replies with `postMessage({type:'navplace:items-text', text: <data-links>})`, sent to the iframe's own origin only.
 5. Forwards a character typed while nothing on the host page has the focus to the iframe as `postMessage({type:'navplace:focus', key})`: the design focuses its search input and types the character. Space and keys with Ctrl, Alt or Cmd stay with the host page.
+6. Goes to the last of several links opened at once when the iframe asks with `postMessage({type:'navplace:navigate', href})`, sent by the iframe's own origin, an `http(s)` address only: Firefox does not let the iframe lead the page there after it opened other tabs.
 
 Designs respond to the same two message types via `lib/navplace.js`, and only when they come from the page around the iframe.
 
