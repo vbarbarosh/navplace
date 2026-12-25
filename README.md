@@ -1,5 +1,6 @@
 <picture>
-  <img alt="NavPlace — one file, many faces" src="img/cover.png">
+  <source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.png">
+  <img alt="Project cover" src="img/cover.png">
 </picture>
 
 # navplace
