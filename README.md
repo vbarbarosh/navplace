@@ -27,6 +27,7 @@ Full documentation: **[navplace.com/docs.html](https://navplace.com/docs.html)**
 * [About NavPlace](docs/ABOUT.md) — what it is for and who it is for
 * [Writing a design](docs/DESIGN.ai.md) — the guide for a new design
 * [Demos](demos/) — two pages that put a design on a page of their own, the way any site can
+* [Changelog](CHANGELOG.md) — what is new in each version of the desktop app
 
 ## License
 

@@ -1,0 +1,15 @@
+# Changelog
+
+What is new in the desktop app, a line for each change you may notice. Every
+change is in `git log`.
+
+## Unreleased
+
+* A new version started while 1.4.2 ran on GNOME closed without a word. It takes
+  the old one's place now.
+* When the running version does not close for the new one, the new one says so,
+  and what to do.
+* A link to a page shows that page's own icon, and its site's when the page has
+  none.
+* A site's new icon shows the next day. Before, the first icon found was kept
+  for good.

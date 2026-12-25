@@ -48,6 +48,12 @@ if test -n "`git -C "$repo" status -s`"; then
     exit 1
 fi
 
+# What is new stands in CHANGELOG.md under Unreleased, each line written with its change
+if test -z "`sed -n '/^## Unreleased$/,/^## [0-9]/p' "$repo/CHANGELOG.md" | grep '^[*-] '`"; then
+    echo error: CHANGELOG.md has no line under Unreleased >&2
+    exit 1
+fi
+
 # The tag of the version to come is looked for before anything is changed: a version increased
 # first and then found taken left a changed package.json behind
 next=$(node -e '
@@ -67,6 +73,10 @@ if test "$(node -e 'console.log(require("./package.json").version)')" != "$next"
     echo -e "${RED}error: the version is not $next${RESET}" >&2
     exit 1
 fi
+
+# The lines under Unreleased are this version's now, and Unreleased waits for the next ones
+sed -i "s|^## Unreleased\$|&\n\n## $next · `date +%Y/%m/%d`|" "$repo/CHANGELOG.md"
+git add "$repo/CHANGELOG.md"
 
 git add package.json
 if test -e package-lock.json; then
