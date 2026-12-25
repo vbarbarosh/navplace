@@ -1,0 +1,355 @@
+/* Tiles: a calm page for one person's links. White, one quiet accent for the link Enter opens, and the
+   colour left to the tiles. */
+
+/* -------- COLOURS: light on :root, dark on :root[data-theme="dark"] (/lib/theme_switch.js) -------- */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #1a1d23;
+    --soft: #636a79;
+    --line: #e4e6ec;
+    --field: #f6f7f9;
+    --on: #eef3ff;
+    --ring: #b4c9fa;
+    /* Behind an icon */
+    --plate: #f4f5f8;
+    /* A tile and its letters, lightness and chroma: the same for all, beside the link's own --hue (index.html) */
+    --tile: .945 .035;
+    --letters: .46 .115;
+    --np-switch-bg: transparent;
+    --np-switch-fg: var(--soft);
+    --np-switch-border: var(--line);
+    --np-scrollbar-thumb: #c9ccd5;
+    --np-scrollbar-track: var(--bg);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14161b;
+    --text: #eceef3;
+    --soft: #9aa1b1;
+    --line: #2b2f39;
+    --field: #1b1e25;
+    --on: #1d2740;
+    --ring: #3a5597;
+    /* Light here too: a dark icon would go under on a dark one */
+    --plate: #dfe2ea;
+    --tile: .33 .05;
+    --letters: .87 .085;
+    --np-scrollbar-thumb: #383d49;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page {
+    max-width: 1330px;
+    margin: 0 auto;
+    padding: 36px 32px 48px;
+}
+
+/* -------- WHO: the page's title, a line on it and an address to write to; at the right the links tagged
+   #social -------- */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin-bottom: 10px;
+}
+
+.who {
+    flex: 1;
+    min-width: 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: 34px;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.who p {
+    margin: 3px 0 0;
+    color: var(--soft);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.who span:not(:empty) + a:not(:empty)::before {
+    content: "·";
+    margin: 0 .45em;
+}
+
+.who a:hover {
+    color: var(--text);
+}
+
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-right: -10px;
+}
+
+/* -------- THE BAR: the search, where Enter leads, and the theme switch. It stays in reach while the links
+   pass under it -------- */
+.bar {
+    /* A link ↑ stops at stands clear of it: its height */
+    --bar: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: var(--bar);
+    background: var(--bg);
+}
+
+.field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--soft);
+    cursor: text;
+}
+
+.field:focus-within {
+    border-color: var(--ring);
+    background: var(--bg);
+}
+
+.field svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.field input::placeholder {
+    color: var(--soft);
+    opacity: 1;
+}
+
+/* The browser's own cross is blue in both themes */
+.field input::-webkit-search-cancel-button {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--soft);
+    clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%);
+    cursor: pointer;
+}
+
+.address {
+    flex: 0 1 auto;
+    max-width: 50%;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.address:not(:empty)::after {
+    content: "↵";
+    margin-left: .6em;
+}
+
+.np-theme-switch {
+    width: 40px;
+    height: 40px;
+}
+
+/* -------- THE LINKS -------- */
+h2 {
+    margin: 20px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.count {
+    margin-left: 7px;
+    color: var(--soft);
+    font-weight: 400;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2px 10px;
+    /* The letters stand in line with the title; the room around them reaches out of it */
+    margin: 0 -8px;
+}
+
+.grid:first-child {
+    margin-top: 8px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px;
+    border-radius: 11px;
+    scroll-margin-top: 80px;
+}
+
+/* The link ↑ and ↓ chose, or the mouse is on (lib/navplace.js); Enter opens it */
+.link.np-current {
+    outline: 1px solid var(--ring);
+    outline-offset: -1px;
+    background: var(--on);
+}
+
+.link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.mark {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: oklch(var(--tile) var(--hue));
+    color: oklch(var(--letters) var(--hue));
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* An icon lies over the letters: while it loads, and where there is none, they show */
+.mark img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    border-radius: 9px;
+    background: var(--plate);
+    object-fit: contain;
+    opacity: 0;
+}
+
+.mark.is-icon img {
+    opacity: 1;
+}
+
+/* Beside the name: the site's icon, small */
+.social .link {
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 9px;
+    color: var(--soft);
+}
+
+.social .link.np-current {
+    color: var(--text);
+}
+
+.social .mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.social .mark img {
+    padding: 0;
+    border-radius: 5px;
+    background: none;
+}
+
+.social .is-icon {
+    background: none;
+    color: transparent;
+}
+
+.empty {
+    margin: 28px 0;
+    color: var(--soft);
+    font-size: 16px;
+}
+
+/* -------- A PHONE -------- */
+@media (max-width: 640px) {
+    .page {
+        padding: 20px 16px 32px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .social {
+        margin: 0 -10px;
+    }
+
+    .bar {
+        --bar: 66px;
+        gap: 10px;
+    }
+
+    .address {
+        display: none;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 4px;
+    }
+
+    .grid .link {
+        gap: 10px;
+    }
+}

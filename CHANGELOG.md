@@ -13,3 +13,5 @@ change is in `git log`.
   none.
 * A site's new icon shows the next day. Before, the first icon found was kept
   for good.
+* A new design, `tiles`: letters and a colour for each link, its own icon when
+  it has one. Links tagged `#social` stand beside the title.

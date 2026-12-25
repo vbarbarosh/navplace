@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- Tiles: a personal page, each link with letters and a colour of its own. Links tagged #social stand beside the name -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiles | NavPlace</title>
+    <script src="/lib/theme_switch.js"></script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+    <header>
+        <div class="who">
+            <h1>My links</h1>
+            <p><span id="subtitle"></span><a id="email"></a></p>
+        </div>
+        <nav id="social" class="social" aria-label="Elsewhere"></nav>
+    </header>
+
+    <div class="bar">
+        <label class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search">
+            <span id="address" class="address" aria-hidden="true"></span>
+        </label>
+        <span data-theme-switch></span>
+    </div>
+
+    <main id="main"></main>
+</div>
+
+<script src="/lib/navplace.js"></script>
+<script>
+// The colours of the letters, as hues of oklch(): each as far from the next as it can be
+const HUES = [25, 60, 95, 140, 175, 210, 245, 275, 310, 345];
+
+main();
+
+function main()
+{
+    const input = document.getElementById('search');
+    const main_element = document.getElementById('main');
+    const social = document.getElementById('social');
+    const address = document.getElementById('address');
+
+    // What the whole file says, whatever is searched: how many of its links are on a site, how many
+    // names have a word
+    let count_by_host = new Map();
+    let count_by_word = new Map();
+
+    // The links drawn now, in the order ↑ and ↓ walk them, the element of each, and those beside the name
+    let drawn = [];
+    let links = [];
+    let social_links = [];
+
+    navplace({
+        input: input,
+        meta: {title: 'h1', subtitle: '#subtitle', email: '#email'},
+        update: (v, {item = null} = {}) => refresh(v, item),
+    });
+
+    // The link under the mouse is the one Enter opens: one mark on the page, not two
+    document.addEventListener('pointermove', function (event) {
+        const link = event.target.closest('.link');
+        if (link && (event.pointerType === 'mouse')) {
+            navplace.current_set?.(links.indexOf(link));
+        }
+    });
+
+    // `item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    function refresh(items, item) {
+        const is_search = !!input.value.trim();
+        const groups = Array.from(Map.groupBy(is_search ? items : items.filter(v => !is_social(v)), heading_from_item));
+        const shown = groups.flatMap(v => v[1]);
+
+        // At rest the links beside the name come last for ↑ and ↓. A search shows them with the rest it finds
+        const walked = is_search ? shown : [...shown, ...items.filter(is_social)];
+
+        // The same links as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        if (walked.length && (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i])) {
+            refresh_mark(item);
+            return;
+        }
+
+        if (!is_search) {
+            count_by_host = count_by(items.map(host_from_item));
+            count_by_word = count_by(items.flatMap(v => Array.from(new Set(words_from_label(v.label)))));
+            social_links = items.filter(is_social).map(make_link);
+            social.replaceChildren(...social_links);
+        }
+        const link_by_item = new Map(shown.map(v => [v, make_link(v)]));
+        main_element.replaceChildren(...groups.flatMap(v => make_section(v[0], v[1].map(vv => link_by_item.get(vv)))));
+
+        // No link to show: a search that finds nothing is told apart from a file with no links by the search box
+        if (!items.length) {
+            main_element.append(make_text('p', 'empty', is_search ? 'Nothing found' : 'No links yet'));
+        }
+        drawn = walked;
+        links = Array.from(link_by_item.values()).concat(is_search ? [] : social_links);
+        refresh_mark(item);
+
+        // ↑ ↓ and Enter walk the links in the order they stand on the page
+        navplace.order_set?.(walked);
+    }
+
+    // The link Enter opens, and in the search field where it leads
+    function refresh_mark(item) {
+        document.querySelector('.np-current')?.classList.remove('np-current');
+        links[drawn.indexOf(item)]?.classList.add('np-current');
+        address.textContent = item ? address_from_href(item.href) : '';
+    }
+
+    function make_section(heading, elements) {
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        grid.append(...elements);
+        if (!heading) {
+            return [grid];
+        }
+        const title = make_text('h2', '', heading);
+        title.append(make_text('span', 'count', String(elements.length)));
+        return [title, grid];
+    }
+
+    // The links file is not trusted: its text enters as text or a set attribute, never as HTML
+    function make_link(item) {
+        const out = document.createElement('a');
+        out.className = 'link';
+        out.href = item.href;
+
+        // A name too long for its tile is cut: its full text is in the title
+        out.title = item.label;
+        out.append(make_mark(item), make_text('span', 'name', item.label));
+        out.addEventListener('click', function (event) {
+            navplace.navigate(item, event);
+        });
+        return out;
+    }
+
+    // The letters of a name on its colour, and over them the link's icon when it has one that says more
+    function make_mark(item) {
+        const out = make_text('span', 'mark', letters_from_label(item.label));
+        const icon_url = item.image_url ?? icon_url_own(item);
+        out.style.setProperty('--hue', hue_from_text(family_from_label(item.label)));
+        if (icon_url) {
+            const icon = document.createElement('img');
+            icon.alt = '';
+
+            // No icon of its own comes as an empty picture, 1 by 1
+            icon.addEventListener('load', () => out.classList.toggle('is-icon', icon.naturalWidth !== 1));
+            icon.src = icon_url;
+            out.append(icon);
+        }
+        return out;
+    }
+
+    function make_text(tag, name, text) {
+        const out = document.createElement(tag);
+        if (name) {
+            out.className = name;
+        }
+        out.textContent = text;
+        return out;
+    }
+
+    // The address of an icon that tells this link from the others: its page's own, or its site's when no
+    // other link here is on that site. Where there is none the letters stay. A link beside the name shows
+    // its site's: that is what it stands for
+    function icon_url_own(item) {
+        const is_alone = (count_by_host.get(host_from_item(item)) === 1);
+        if (is_social(item)) {
+            return item.icon_url;
+        }
+        if (item.icon_url.startsWith('/icon/') || item.icon_url.startsWith('app://favicon/')) {
+            return `${item.icon_url}${item.icon_url.includes('?') ? '&' : '?'}own=${is_alone ? 'site' : 'page'}`;
+        }
+        return (is_alone && item.icon_url.startsWith('https:')) ? item.icon_url : null;
+    }
+
+    // Names with a word in common are a family and share a colour, `vue-modal` and `vue-pager`: the word
+    // most names have, the first of them when several do. A name with none is its own family
+    function family_from_label(label) {
+        const words = words_from_label(label);
+        const most = Math.max(...words.map(v => count_by_word.get(v) ?? 0));
+        return (most > 1) ? words.find(v => count_by_word.get(v) === most) : label.toLowerCase();
+    }
+}
+
+function is_social(item)
+{
+    return item.tags.includes('social');
+}
+
+function heading_from_item(item)
+{
+    return item.namespaces[0] ?? '';
+}
+
+function host_from_item(item)
+{
+    return new URL(item.href).host;
+}
+
+function words_from_label(label)
+{
+    return label.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+// The first letters of the first two words, `nh` for node-helpers; of a single word one, in capitals
+function letters_from_label(label)
+{
+    const letters = words_from_label(label).slice(0, 2).map(v => Array.from(v)[0]);
+    return (letters.length === 2) ? letters.join('') : (letters[0] ?? '?').toUpperCase();
+}
+
+// The same text has the same colour, on every page and on every day
+function hue_from_text(text)
+{
+    let sum = 2166136261;
+    for (const char of text) {
+        sum = Math.imul(sum ^ char.codePointAt(0), 16777619);
+    }
+    return HUES[((sum ^ (sum >>> 15)) >>> 0) % HUES.length];
+}
+
+// The address without its scheme and its last slash, so its telling part comes first
+function address_from_href(href)
+{
+    return String(href).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+}
+
+function count_by(values)
+{
+    const out = new Map();
+    for (const value of values) {
+        out.set(value, (out.get(value) ?? 0) + 1);
+    }
+    return out;
+}
+</script>
+</body>
+</html>

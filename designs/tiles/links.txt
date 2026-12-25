@@ -1,0 +1,26 @@
+% design: tiles
+% title: My links
+% subtitle: What I work with and what I read
+% email: hello@example.com
+
+# Work
+Node.js                 https://nodejs.org/
+Vite                    https://vite.dev/
+Playwright              https://playwright.dev/
+SQLite                  https://sqlite.org/
+vue-router              https://github.com/vuejs/router
+vue-devtools            https://github.com/vuejs/devtools
+vue-test-utils          https://github.com/vuejs/test-utils
+node-fetch              https://github.com/node-fetch/node-fetch
+node-cron               https://github.com/node-cron/node-cron
+
+# Reading
+Hacker News             https://news.ycombinator.com/
+Lobsters                https://lobste.rs/
+MDN                     https://developer.mozilla.org/
+Quanta                  https://www.quantamagazine.org/
+
+# Elsewhere
+GitHub         #social  https://github.com/
+CodePen        #social  https://codepen.io/
+StackOverflow  #social  https://stackoverflow.com/
