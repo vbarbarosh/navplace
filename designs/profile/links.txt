@@ -2,6 +2,7 @@
 % title: Jane Doe
 % subtitle: Small tools for the command line
 % email: hello@example.com
+% picture avatar: https://navplace.com/designs/profile/pictures/avatar.svg
 
 # Tools
 ripgrep        #pin     https://github.com/BurntSushi/ripgrep

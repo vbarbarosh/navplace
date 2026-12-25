@@ -3,7 +3,8 @@
 //
 //     /icon/<domain>          a site's icon (serve_icon.mjs)
 //     /                       index.html
-//     /docs, /playground      308 to /docs.html and /playground.html, with a slash at the end too
+//     /docs, /designs, /playground
+//                             308 to /docs.html and so on, with a slash at the end too
 //     /designs/<name>/        that design's index.html: its own files keep their short addresses
 //     /designs/<name>         308 to /designs/<name>/, where those addresses are right
 //     /designs/<gone>/...     308 to the same address under the design that name leads to now
@@ -29,6 +30,8 @@ const PAGE_HEADERS = {
 const REDIRECTS = {
     '/docs': '/docs.html',
     '/docs/': '/docs.html',
+    '/designs': '/designs.html',
+    '/designs/': '/designs.html',
     '/playground': '/playground.html',
     '/playground/': '/playground.html',
 };

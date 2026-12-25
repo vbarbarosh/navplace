@@ -1,0 +1,759 @@
+/* The docs pages: docs.html and designs.html */
+
+:root {
+    --bg: #fafaf9;
+    --panel: #ffffff;
+    --border: #e7e5e4;
+    --border-strong: #d6d3d1;
+    --text: #1c1917;
+    --text-soft: #57534e;
+    --text-mute: #78716c;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --code-bg: #f5f5f4;
+    --focus: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    /* The Playground's colours for code, light */
+    --c-tag: #15803d;
+    --c-image: #c2410c;
+    --c-url: #0369a1;
+    --c-key: #7c3aed;
+    --danger: #b91c1c;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0c0c0e;
+    --panel: #161618;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #f4f4f5;
+    --text-soft: #a1a1aa;
+    --text-mute: #8e8e99;
+    --accent: #2dd4bf;
+    --accent-soft: #0f2926;
+    --code-bg: #111113;
+    --focus: 0 0 0 3px rgba(45, 212, 191, 0.22);
+    /* The Playground's colours for code, dark */
+    --c-tag: #4ade80;
+    --c-image: #fb923c;
+    --c-url: #38bdf8;
+    --c-key: #c4b5fd;
+    --danger: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: light;
+    scroll-padding-top: 72px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+a {
+    transition: color 120ms ease;
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+code,
+pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    user-select: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+}
+
+.page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 56px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-weight: 720;
+    font-size: 18px;
+    letter-spacing: -0.6px;
+}
+
+.mark {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    color: #ffffff;
+    background: #286445;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 18px;
+    margin-left: auto;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.topbar nav [aria-current] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.icon-link {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-soft);
+}
+
+.icon-link:hover {
+    color: var(--text);
+}
+
+.icon-link svg {
+    width: 20px;
+    height: 20px;
+}
+
+.theme-switch .moon,
+:root[data-theme="dark"] .theme-switch .sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-switch .moon {
+    display: block;
+}
+
+.topbar .ends {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    padding: 16px 0 0;
+}
+
+/* The links stand 8px out to the left for their highlight; the scroll box makes room
+   for that, or it clips the highlight flush against the text */
+.toc {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100vh - 88px);
+    margin-left: -8px;
+    padding-left: 8px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.toc h2 {
+    margin: 0 0 6px;
+    color: var(--text-mute);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.toc ul {
+    margin: 0 0 0 -8px;
+    padding: 0;
+    list-style: none;
+}
+
+.toc ul + h2 {
+    margin-top: 20px;
+}
+
+.toc a {
+    transition: color 120ms ease, background-color 120ms ease;
+    display: block;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.toc a:hover {
+    color: var(--text);
+    background: var(--code-bg);
+}
+
+.toc a[aria-current] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+}
+
+/* ---------- Article ---------- */
+.docs {
+    max-width: 760px;
+    color: var(--text-soft);
+}
+
+.docs h1 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.docs h2 {
+    margin: 44px 0 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+}
+
+.docs h3 {
+    margin: 26px 0 6px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.docs p,
+.docs ul,
+.docs ol {
+    margin: 8px 0;
+}
+
+.docs ul,
+.docs ol {
+    padding-left: 20px;
+}
+
+.docs li {
+    margin: 3px 0;
+}
+
+.docs strong {
+    color: var(--text);
+}
+
+.docs a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.docs code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--text);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.docs pre {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: auto;
+    background: var(--code-bg);
+    line-height: 1.5;
+}
+
+.docs pre code {
+    padding: 0;
+    font-size: 12.5px;
+    overflow-wrap: normal;
+}
+
+/* Code in colour: the classes lib/colours.js writes, in the Playground's colours */
+.c-tag {
+    color: var(--c-tag);
+}
+
+.c-image {
+    color: var(--c-image);
+}
+
+.c-url {
+    color: var(--c-url);
+}
+
+.c-directive,
+.c-key {
+    color: var(--c-key);
+}
+
+.c-value {
+    color: var(--c-image);
+}
+
+.c-section {
+    font-weight: 650;
+}
+
+.c-ignored,
+.c-mark,
+.c-comment {
+    color: var(--text-mute);
+}
+
+.c-word,
+.c-number,
+.c-tagname {
+    color: var(--c-url);
+}
+
+.c-error {
+    color: var(--danger);
+}
+
+/* The legend: sample lines, each part underlined in its colour and named under it */
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 12px 0;
+    padding: 16px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--code-bg);
+}
+
+.legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 16px;
+}
+
+.legend-part {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.docs .legend-part code {
+    padding: 0;
+    background: none;
+    color: var(--text);
+    font-size: 13px;
+    white-space: pre;
+}
+
+.legend-bar {
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+}
+
+.legend-label {
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+/* What a link becomes: the text on one side, the items lib/parse.js makes of it on the other */
+/* The designs, each one live in a small frame: nothing in it takes a click or the focus */
+.docs .design-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs .design-grid li {
+    position: relative;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.design-view {
+    position: relative;
+    aspect-ratio: 16/10;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--code-bg);
+}
+
+.design-view iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+.docs .design-grid a {
+    display: block;
+    padding: 7px 10px;
+    overflow: hidden;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The whole card is the link */
+.docs .design-grid a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.docs .design-grid code {
+    padding: 0;
+    background: none;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.docs table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.docs th,
+.docs td {
+    padding: 7px 12px 7px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.docs th {
+    color: var(--text-mute);
+    font-weight: 600;
+}
+
+.docs td:first-child code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.lead {
+    font-size: 15px;
+}
+
+/* ---------- How to use each design ---------- */
+/* The page of the designs has no contents beside it: the table on top is the way to each */
+.docs-wide {
+    max-width: none;
+    padding-top: 16px;
+}
+
+.docs .knows td,
+.docs .knows th {
+    padding: 5px 16px 5px 0;
+    white-space: nowrap;
+}
+
+.docs .knows td:last-child {
+    width: 100%;
+    padding-right: 0;
+    white-space: normal;
+}
+
+.docs .knows code {
+    white-space: nowrap;
+}
+
+.docs .knows a code {
+    color: var(--accent);
+}
+
+.docs .knows .kind {
+    padding-top: 14px;
+    color: var(--text-soft);
+    font-weight: 400;
+}
+
+.docs .knows .yes {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.use-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.docs .use-head h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.docs .use > p {
+    margin: 4px 0 16px;
+}
+
+/* The design on one side, live, and the lines it reads on the other, tied by their numbers */
+.use-body {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(300px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.use-view {
+    position: relative;
+    aspect-ratio: 16/10;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--code-bg);
+}
+
+.use-view iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+.docs .use-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: use-line;
+}
+
+.docs .use-lines li {
+    position: relative;
+    margin: 0;
+    padding: 6px 8px 7px 36px;
+    border-radius: 8px;
+    counter-increment: use-line;
+}
+
+.docs .use-lines li:hover {
+    background: var(--accent-soft);
+}
+
+.docs .use-lines li > code {
+    display: block;
+    padding: 0;
+    background: none;
+    white-space: pre-wrap;
+}
+
+.docs .use-lines p {
+    margin: 0;
+}
+
+.use-lines li::before,
+.use-mark {
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--panel);
+    font: 700 11px/1 system-ui, sans-serif;
+}
+
+.use-lines li::before {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    content: counter(use-line);
+}
+
+.use-mark {
+    position: absolute;
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--panel);
+    translate: -50% -50%;
+}
+
+.use-mark[hidden] {
+    display: none;
+}
+
+.use-ring {
+    position: absolute;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+}
+
+.docs .use-more {
+    margin: 10px 0 0;
+    padding: 8px 8px 0 36px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 88px;
+    border-top: 1px solid var(--border);
+    color: var(--text-mute);
+    font-size: 13px;
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-top: 22px;
+    padding-bottom: 32px;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+footer a {
+    color: var(--text-mute);
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .toc {
+        position: static;
+        max-height: none;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .toc ul {
+        columns: 2;
+        column-gap: 8px;
+    }
+
+    .docs table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .docs .design-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* What a heading is and what a design reads besides stay; the rest is in each design's own part */
+    .docs .knows tr > :nth-child(n+2):nth-child(-n+4),
+    .docs .knows tr > :nth-child(6) {
+        display: none;
+    }
+
+    .use-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .docs .knows .kind,
+    .docs .knows td:nth-child(5) {
+        min-width: 80px;
+        white-space: normal;
+    }
+
+    /* A design has its narrow layout here, a tall one */
+    .use-view {
+        aspect-ratio: 1;
+    }
+
+    .topbar nav .wide {
+        display: none;
+    }
+
+    .topbar-row {
+        gap: 12px;
+    }
+
+    .topbar nav {
+        gap: 14px;
+    }
+}
+
+/* The narrowest phones: the bar has room for one link */
+@media (max-width: 350px) {
+    .topbar nav .mid {
+        display: none;
+    }
+}

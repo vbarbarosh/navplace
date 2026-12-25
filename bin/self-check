@@ -24,7 +24,7 @@ cd $scriptdir/..
 
 (
     set -o nounset -o errexit -o pipefail
-    for file in index.html docs.html playground.html lib/navplace.js lib/parse.js lib/filter1_from_spec.js lib/items_search.js designs/index.json; do
+    for file in index.html docs.html designs.html playground.html lib/navplace.js lib/parse.js lib/filter1_from_spec.js lib/items_search.js designs/index.json; do
         if [ ! -s build/www/$file ]; then
             echo "build/www/$file: missing, run bin/build"
             exit 1
@@ -142,6 +142,103 @@ if (stale.length) {
     process.exit(1);
 }
 console.log(`docs/DESIGN.ai.md shows ${copies.length} files of the designs as they are`);
+'
+) 2>&1 | sed 's/^/[docs] /'
+
+# The page of the designs says how to use each: what its code reads of the links file, no more and
+# no less, with lines of its own sample
+(
+    set -o nounset -o errexit -o pipefail
+    node -e '
+const fs = require("fs");
+
+const page = fs.readFileSync("src/www/designs.html", "utf8");
+const names = fs.readdirSync("designs").filter(v => fs.existsSync(`designs/${v}/index.html`));
+const faults = [];
+
+for (const name of names) {
+    const row = page.match(new RegExp(`<tr><td><a href="#${name}">.*</tr>`))?.[0];
+    const section = page.match(new RegExp(`<section class="use" id="${name}">[^]*?</section>`))?.[0];
+    if (!row || !section) {
+        faults.push(`${name}: ${row ? "no part of its own" : "not in the table"}`);
+        continue;
+    }
+    const read = what_code_reads(name);
+    const told = what_row_tells(row);
+    const lines = Array.from(section.matchAll(/<code data-lang="links">([^<]*)<\/code>/g)).flatMap(v => v[1].split("\n"));
+    for (const what of read) {
+        if (!told.includes(what)) {
+            faults.push(`${name}: its code reads ${what}, the table does not say so`);
+        }
+        if (!is_shown(what, section, lines)) {
+            faults.push(`${name}: its code reads ${what}, its part does not show it`);
+        }
+    }
+    for (const what of [...told, ...lines.map(v => v.match(/^% (?!picture )\w+:/)?.[0]).filter(Boolean)]) {
+        if (!read.includes(what)) {
+            faults.push(`${name}: the page says ${what}, its code does not read it`);
+        }
+    }
+    const sample = `designs/${name}/links.txt`;
+    const sample_lines = fs.existsSync(sample) ? fs.readFileSync(sample, "utf8").split("\n").map(spaces_join) : [];
+    for (const line of lines.map(spaces_join)) {
+        if (!sample_lines.some(v => line.endsWith("…") ? v.startsWith(line.slice(0, -1)) : (v === line))) {
+            faults.push(`${name}: "${line}" is no line of ${sample}`);
+        }
+    }
+}
+for (const match of page.matchAll(/<section class="use" id="([^"]+)">/g)) {
+    if (!names.includes(match[1])) {
+        faults.push(`${match[1]}: no such design`);
+    }
+}
+if (faults.length) {
+    console.log(faults.join("\n"));
+    console.log("src/www/designs.html says how to use each design: put it right there");
+    process.exit(1);
+}
+console.log(`src/www/designs.html says how to use each of the ${names.length} designs`);
+
+function what_code_reads(name)
+{
+    const html = fs.readFileSync(`designs/${name}/index.html`, "utf8");
+    const css = fs.existsSync(`designs/${name}/theme.css`) ? fs.readFileSync(`designs/${name}/theme.css`, "utf8") : "";
+    const settings = html.match(/\bmeta: \{([^}]*)\}/)?.[1] ?? "";
+    return [
+        ...Array.from(settings.matchAll(/(\w+):/g), v => `% ${v[1]}:`),
+        ...(html.includes("namespaces") ? ["# Heading"] : []),
+        ...(html.includes("image_url") ? ["@picture"] : []),
+        ...Array.from(html.matchAll(/\btags\.includes\(\x27([\w-]+)\x27\)/g), v => `#${v[1]}`),
+        ...Array.from(html.matchAll(/\bitem\.meta\.(\w+) === \x27([^\x27]+)\x27/g), v => `#${v[1]}=${v[2]}`),
+        ...Array.from((html + css).matchAll(/var\(--picture-([\w-]+)/g), v => `% picture ${v[1]}:`),
+    ];
+}
+
+function what_row_tells(row)
+{
+    const cells = row.split("<td").slice(1);
+    const marks = ["% title:", "% subtitle:", "% email:", "# Heading", "@picture"];
+    return [
+        ...marks.filter((v, i) => !/^>?<\/td>/.test(cells[i + 1])),
+        ...Array.from(cells[6].matchAll(/<code>([^<]*)<\/code>/g), v => v[1]),
+    ];
+}
+
+function is_shown(what, section, lines)
+{
+    switch (what) {
+    case "# Heading":
+        return lines.some(v => v.startsWith("# "));
+    case "@picture":
+        return section.includes("docs.html#name-images");
+    }
+    return section.includes(what);
+}
+
+function spaces_join(line)
+{
+    return line.trim().replace(/\s+/g, " ");
+}
 '
 ) 2>&1 | sed 's/^/[docs] /'
 

@@ -1187,7 +1187,7 @@
         </section>
         <div class="divider" data-divider="2" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the JSON and the preview" aria-valuemin="0" aria-valuemax="100" title="Drag to resize, double-click to reset"></div>
         <section class="pane pane-preview" aria-label="Preview">
-            <div class="pane-heading">Preview</div>
+            <div class="pane-heading">Preview<a data-design-use href="designs.html" target="_blank" title="The lines this design reads, and what each of them makes">How to use <span>it</span> <span aria-hidden="true">↗</span></a></div>
             <iframe title="Collection preview"></iframe>
         </section>
         <div class="divider divider-errors" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize the errors" title="Drag to resize, double-click to reset"></div>
@@ -1362,6 +1362,7 @@ async function main()
     const json_where = document.querySelector('[data-json-where]');
     const frame = document.querySelector('.pane-preview iframe');
     const design_select = document.querySelector('.toolbar select');
+    const design_use_link = document.querySelector('[data-design-use]');
     const status = document.querySelector('.status');
     const dividers = document.querySelectorAll('.divider[data-divider]');
     const divider_errors = document.querySelector('.divider-errors');
@@ -1936,6 +1937,8 @@ async function main()
         links_count = parsed.items.length;
         left_out_count = left_out_from_text(editor.value)?.count ?? 0;
         text_design = name;
+        design_use_link.href = `designs.html#${name}`;
+        design_use_link.querySelector('span').textContent = name;
         // Another design chosen in a tab opened for one, in the list or in the text
         if ((design_pinned !== null) && (name !== design_pinned)) {
             design_unpin();

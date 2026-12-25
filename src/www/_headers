@@ -16,6 +16,10 @@
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
 
+/designs.html
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+
 /playground.html
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'

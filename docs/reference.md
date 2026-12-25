@@ -201,7 +201,7 @@ The label is optional. Without one, the link is named by its url as you wrote it
 
 ### `#tag` and `#key=value`
 
-Both live inside a link line, before or after the label, and both drop out of the label. Tags join the label in the search text. `#key=value` pairs do not; they reach the design as `item.meta.key`. Designs in this repo read `padding`, `domain`, `description` and `category` this way.
+Both live inside a link line, before or after the label, and both drop out of the label. Tags join the label in the search text. `#key=value` pairs do not; they reach the design as `item.meta.key`. One design in this repo reads one: with `#padding=1`, `classic` shows the whole picture of the link, nothing of it cut, and with `#padding=2` the same with room at its sides, for a wide logo.
 
 Names accept `a..z`, `A..Z`, `0..9`, `_` and `-`. Both start a word: a `#` inside a word, as in `F#minor`, stays in the label. A value runs to the next space, so it can hold a `#`, as in `#color=#fff`; `#key=` is a key with an empty value.
 
@@ -333,7 +333,9 @@ Each part looks at the label, at each tag and at the url. A plain part may be fo
 
 ## Designs
 
-A design is a folder under `designs/` with its own `index.html`; the parser gives it the links and the design decides how to draw them. Most folders also carry a `links.txt`, the sample the Playground loads and the home page shows the design with; a few a `theme.css`.
+A design is a folder under `designs/` with its own `index.html`; the parser gives it the links and the design decides how to draw them. Each folder also carries a `links.txt`, the sample the Playground loads and the site shows the design with; a few a `theme.css`.
+
+How to use each one, the lines of the file it reads and the place on the design each of them makes, is a page of the site: https://navplace.com/designs.html
 
 | Kind | Designs |
 |---|---|
@@ -365,7 +367,7 @@ A design is a folder under `designs/` with its own `index.html`; the parser give
 - Clicks call `navplace.navigate(item, event)`, so a click opens the selection of several words too. A click on a link with Ctrl, Cmd, Shift or the middle button stays the browser's.
 - `/lib/theme_switch.js`, loaded in `<head>`, gives the design its light and dark theme: `data-theme` on `<html>` and the switch.
 - Fonts, scripts and images ship inside the folder or inline: the desktop app [blocks remote requests](#network-gate).
-- `bin/build` fails for a design without `/lib/theme_switch.js` or `np-current`, with a script that does not parse, or naming a file that is not there.
+- `bin/build` fails for a design without `/lib/theme_switch.js` or `np-current`, with a script that does not parse, or naming a file that is not there, and when `src/www/designs.html` does not say how to use it.
 
 The same file runs in the desktop app (links from `window.ElectronApp`), inside the embed widget and in the Playground (links by `postMessage`). The full guide for writing one: [docs/DESIGN.ai.md](https://github.com/vbarbarosh/navplace/blob/master/docs/DESIGN.ai.md).
 
@@ -478,7 +480,7 @@ In the desktop app, `window.ElectronApp` (from `src/desktop-electron/renderer.js
 | `designs/` | One folder per design. |
 | `src/desktop-electron/` | The desktop app. |
 | `src/cloudflare/` | The Worker on navplace.com: the site's files from `build/www/` and `/icon/`; anything else is a 404. |
-| `src/www/` | The site: the home page, the Playground, these docs. |
+| `src/www/` | The site: the home page, the docs, how to use each design, the Playground. |
 | `docs/` | The documentation in markdown: the product brief, the guide for writing designs, the desktop app, instant launch, Chrome on Wayland. |
 | `notes/` | Working notes: the prompts for new designs, similar projects, findings. |
 | `demos/` | Standalone pages that embed a design. |
@@ -494,7 +496,7 @@ In the desktop app, `window.ElectronApp` (from `src/desktop-electron/renderer.js
 
 ### The site
 
-- `bin/build` puts the site together in `build/www/`: `src/www/`, `lib/` without the tests, the CLI, `is_public_domain.js` and `is_icon_accepted.js`, `designs/`, and `designs/index.json`, the Playground's list of designs with the files of each. It ends with `bin/self-check`: every built script must parse, and every file a page names must be there.
+- `bin/build` puts the site together in `build/www/`: `src/www/`, `lib/` without the tests, the CLI, `is_public_domain.js` and `is_icon_accepted.js`, `designs/`, and `designs/index.json`, the Playground's list of designs with the files of each. It ends with `bin/self-check`: every built script must parse, every file a page names must be there, and `designs.html` must say of each design what its code reads of the links file, no more and no less.
 - The picture a chat shows for a link, `cover-1200x630.jpg`, is the home page photographed: `bin/cover` takes it again from the live site.
 
 ## Development

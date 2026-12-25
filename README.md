@@ -22,6 +22,7 @@ chmod +x NavPlace-*.AppImage
 
 Full documentation: **[navplace.com/docs.html](https://navplace.com/docs.html)**
 
+* [Designs](https://navplace.com/designs.html) — how to use each one: the lines of your file it reads
 * [The desktop app](docs/desktop-app.md) — the AppImage builds, the GNOME hotkey, Chrome links on Wayland
 * [The window never waits](docs/instant-launch.md) — why the app opens before its links load
 * [Chrome window selection on Wayland](docs/wayland-chrome-window.md) — which Chrome window gets a link, and a manual test

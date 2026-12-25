@@ -34,7 +34,7 @@ The NavPlace runtime (`lib/navplace.js`) handles all three transparently. A desi
 designs/<your-design-name>/
   index.html        # required, the entry point
   theme.css         # optional, scoped stylesheet
-  links.txt         # optional, the sample the Playground loads with the design
+  links.txt         # the sample: the Playground loads it, the site shows the design with it
   <assets…>         # optional, images/svgs you bundle with the design
 ```
 
@@ -370,6 +370,7 @@ function render(items) {
    ```
    A design kept on a site of your own, never in `designs/`, is given by its address: `data-design="https://your.app/my-design.html"`. It loads the runtime by its full address, `https://navplace.com/lib/navplace.js`, which brings its helpers from beside itself.
 5. Verify: typing in the input filters; Up and Down move the current link; clicking a link opens it; typing `gh mail` (or similar) and hitting Enter opens two items.
+6. For a design in this repo, say how to use it in `src/www/designs.html`: a row of the table, and a part of its own like the others. Each `<li>` there holds lines of the design's `links.txt` and, in `data-at`, the selector of the place they make in the design. Everything the design reads is there: its `meta` keys, `# Heading` when it uses `namespaces`, `@picture` when it uses `image_url`, its tags, its `% picture …:` names. `bin/self-check` fails the build otherwise.
 
 ## Briefing format for AI-generated designs
 

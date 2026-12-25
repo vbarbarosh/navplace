@@ -20,8 +20,15 @@ describe('serve_site', function () {
         assert.equal(response.headers.get('Content-Type'), 'text/html;charset=utf-8');
         assert.deepStrictEqual(headers_pick(response, [...Object.keys(SITE_HEADERS), ...Object.keys(PAGE_HEADERS)]), {...SITE_HEADERS, ...PAGE_HEADERS});
     });
-    it('redirects /docs and /playground to their files, with a slash at the end too', async function () {
-        const location_by_pathname = {'/docs': '/docs.html', '/docs/': '/docs.html', '/playground': '/playground.html', '/playground/': '/playground.html'};
+    it('redirects /docs, /designs and /playground to their files, with a slash at the end too', async function () {
+        const location_by_pathname = {
+            '/docs': '/docs.html',
+            '/docs/': '/docs.html',
+            '/designs': '/designs.html',
+            '/designs/': '/designs.html',
+            '/playground': '/playground.html',
+            '/playground/': '/playground.html',
+        };
         for (const [pathname, location] of Object.entries(location_by_pathname)) {
             const response = await serve_site(make_request(pathname), {assets: make_assets()});
             assert.equal(response.status, 308, pathname);
@@ -63,7 +70,7 @@ describe('serve_site', function () {
         assert.equal(response.headers.get('Location'), '/designs/classic/index.html?theme=dark');
     });
     it('answers 404 with a small page for anything else, a design that is not there too', async function () {
-        for (const pathname of ['/nothing', '/designs/nothing/', '/designs/nothing', '/designs/', '/designs/cards/more/', '/docs.html/', '/lib/nothing.js']) {
+        for (const pathname of ['/nothing', '/designs/nothing/', '/designs/nothing', '/designs/cards/more/', '/docs.html/', '/lib/nothing.js']) {
             const response = await serve_site(make_request(pathname), {assets: make_assets()});
             const html = await response.text();
             assert.equal(response.status, 404, pathname);
@@ -91,9 +98,9 @@ describe('serve_site', function () {
     // Cloudflare sends _headers with the files and the Worker sets its own: one site, the same headers
     it('sets what src/www/_headers sends with the files', async function () {
         const headers_by_path = headers_read(fs.readFileSync(new URL('../www/_headers', import.meta.url), 'utf8'));
-        assert.deepStrictEqual(Object.keys(headers_by_path), ['/*', '/index.html', '/docs.html', '/playground.html']);
+        assert.deepStrictEqual(Object.keys(headers_by_path), ['/*', '/index.html', '/docs.html', '/designs.html', '/playground.html']);
         assert.deepStrictEqual(headers_by_path['/*'], SITE_HEADERS);
-        for (const pathname of ['/index.html', '/docs.html', '/playground.html']) {
+        for (const pathname of ['/index.html', '/docs.html', '/designs.html', '/playground.html']) {
             assert.deepStrictEqual(headers_by_path[pathname], PAGE_HEADERS, pathname);
         }
     });
