@@ -1728,7 +1728,7 @@ async function main()
     refresh_sizes();
     // The first preview waits for the list: a saved draft may name a design that is gone
     const designs_loaded = refresh_designs();
-    const draft = draft_load();
+    const draft = text_ended(draft_load());
     editor.value = draft ?? await sample_load('showcase') ?? '';
     sample_text = (draft === null) ? editor.value : null;
     refresh_tab();
@@ -2400,7 +2400,7 @@ async function main()
         const request = sample_request = {};
         try {
             const response = await fetch(`designs/${encodeURIComponent(design_name)}/links.txt`);
-            const text = response.ok ? (await response.text()).trim() : null;
+            const text = response.ok ? text_ended(await response.text()) : null;
             return (request === sample_request) ? text : undefined;
         }
         catch {
@@ -2430,7 +2430,7 @@ async function main()
         const text = editor.value;
         const name = picture_name_from_file_name(file.name, picture_names_of_text(text));
         const glue = (text && !text.endsWith('\n')) ? '\n' : '';
-        const line = `% picture ${name}: ${best.url}`;
+        const line = `% picture ${name}: ${best.url}\n`;
         const n = line_from_offset(text, Math.min(at, text.length));
         const spans = item_spans_from_text(text, n);
         const shrunk = `, ${best.label} ${format_kb_fine(best.url.length)}${best.note ? `, ${best.note}` : ''}`;
@@ -3804,6 +3804,13 @@ function theme_save(theme)
     }
     catch {
     }
+}
+
+// Every line of the text ends with a new line, its last one too: the cursor can stand on the empty
+// line after it, and what is typed there is a line of its own. No text at all stays as it is
+function text_ended(text)
+{
+    return (text && !text.endsWith('\n')) ? `${text}\n` : text;
 }
 
 function draft_load()
