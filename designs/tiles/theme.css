@@ -310,6 +310,11 @@ h2 {
     background: none;
 }
 
+/* A black logo on a transparent picture is lost on the dark page without one */
+:root[data-theme="dark"] .social .mark img {
+    background: var(--plate);
+}
+
 .social .is-icon {
     background: none;
     color: transparent;
