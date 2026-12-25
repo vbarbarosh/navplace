@@ -822,6 +822,14 @@
   font-weight: normal;
 }
 
+.fw1 {
+  font-weight: 100;
+}
+
+.fw2 {
+  font-weight: 200;
+}
+
 .fw3 {
   font-weight: 300;
 }
@@ -844,6 +852,26 @@
 
 .fw8 {
   font-weight: 800;
+}
+
+.fw9 {
+  font-weight: 900;
+}
+
+.xff {
+  font-family: inherit;
+}
+
+.ff-sans {
+  font-family: sans-serif;
+}
+
+.ff-serif {
+  font-family: serif;
+}
+
+.ff-mono {
+  font-family: monospace;
 }
 
 .xborder {
@@ -1438,6 +1466,68 @@
           flex: none;
 }
 
+.hsplit-uniform {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+      -ms-flex-wrap: nowrap;
+          flex-wrap: nowrap;
+}
+.hsplit-uniform > * {
+  -webkit-flex: 1 1 0;
+      -ms-flex: 1 1 0px;
+          flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.hsplit-uniform:has(> .fluid) > * {
+  -webkit-flex: none;
+      -ms-flex: none;
+          flex: none;
+}
+.hsplit-uniform:has(> .fluid) > .fluid {
+  -webkit-flex: 1 1 0;
+      -ms-flex: 1 1 0px;
+          flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.vsplit-uniform {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: column;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-flex-wrap: nowrap;
+      -ms-flex-wrap: nowrap;
+          flex-wrap: nowrap;
+}
+.vsplit-uniform > * {
+  -webkit-flex: 1 1 0;
+      -ms-flex: 1 1 0px;
+          flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.vsplit-uniform:has(> .fluid) > * {
+  -webkit-flex: none;
+      -ms-flex: none;
+          flex: none;
+}
+.vsplit-uniform:has(> .fluid) > .fluid {
+  -webkit-flex: 1 1 0;
+      -ms-flex: 1 1 0px;
+          flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
 .shrink {
   -webkit-flex-shrink: 1;
       -ms-flex-negative: 1;
@@ -1476,6 +1566,12 @@
 
 .ww {
   width: 100%;
+}
+
+.max-content {
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
 }
 
 .ha {
@@ -21990,6 +22086,16 @@
   cursor: ew-resize;
 }
 
+.cur-grab {
+  cursor: -webkit-grab;
+  cursor: grab;
+}
+
+.cur-grabbing {
+  cursor: -webkit-grabbing;
+  cursor: grabbing;
+}
+
 .cur-help {
   cursor: help;
 }
@@ -22115,7 +22221,7 @@
           flex-direction: row;
 }
 
-.iflex-row-center {
+.iflex-row-c {
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -22142,7 +22248,7 @@
           flex-direction: column;
 }
 
-.iflex-col-center {
+.iflex-col-c {
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -22178,22 +22284,16 @@
           flex-direction: row-reverse;
 }
 
-.flex-row-center {
+.flex-row-wrap {
   display: -webkit-flex;
   display: -ms-flexbox;
   display: flex;
   -webkit-flex-direction: row;
       -ms-flex-direction: row;
           flex-direction: row;
-  -webkit-align-items: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-align-content: center;
-      -ms-flex-line-pack: center;
-          align-content: center;
-  -webkit-justify-content: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  -webkit-flex-wrap: wrap;
+      -ms-flex-wrap: wrap;
+          flex-wrap: wrap;
 }
 
 .flex-row-c {
@@ -22358,6 +22458,21 @@
           justify-content: flex-end;
 }
 
+.flex-row-uniform {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+.flex-row-uniform > * {
+  -webkit-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  min-width: 0;
+}
+
 .flex-col {
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -22374,24 +22489,6 @@
   -webkit-flex-direction: column-reverse;
       -ms-flex-direction: column-reverse;
           flex-direction: column-reverse;
-}
-
-.flex-col-center {
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: column;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-align-items: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-align-content: center;
-      -ms-flex-line-pack: center;
-          align-content: center;
-  -webkit-justify-content: center;
-      -ms-flex-pack: center;
-          justify-content: center;
 }
 
 .flex-col-c {
@@ -22556,6 +22653,21 @@
           justify-content: flex-end;
 }
 
+.flex-col-uniform {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: column;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+.flex-col-uniform > * {
+  -webkit-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  min-height: 0;
+}
+
 .flex-wrap {
   -webkit-flex-wrap: wrap;
       -ms-flex-wrap: wrap;
@@ -22629,6 +22741,36 @@
   -webkit-align-content: stretch;
       -ms-flex-line-pack: stretch;
           align-content: stretch;
+}
+
+.flex-self-start {
+  -webkit-align-self: flex-start;
+      -ms-flex-item-align: start;
+          align-self: flex-start;
+}
+
+.flex-self-end {
+  -webkit-align-self: flex-end;
+      -ms-flex-item-align: end;
+          align-self: flex-end;
+}
+
+.flex-self-center {
+  -webkit-align-self: center;
+      -ms-flex-item-align: center;
+          align-self: center;
+}
+
+.flex-self-baseline {
+  -webkit-align-self: baseline;
+      -ms-flex-item-align: baseline;
+          align-self: baseline;
+}
+
+.flex-self-stretch {
+  -webkit-align-self: stretch;
+      -ms-flex-item-align: stretch;
+          align-self: stretch;
 }
 
 .flex-justify-start {
@@ -22709,6 +22851,49 @@
   min-width: 0;
   min-height: 0;
   -ms-flex-preferred-size: 0;
+}
+
+.flex-static {
+  -webkit-flex-grow: 0;
+      -ms-flex-positive: 0;
+          flex-grow: 0;
+  -webkit-flex-shrink: 0;
+      -ms-flex-negative: 0;
+          flex-shrink: 0;
+}
+
+.grid-left-center-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  -webkit-align-items: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+}
+.grid-left-center-right > :first-child {
+  max-width: 100%;
+  justify-self: start;
+}
+.grid-left-center-right > :last-child {
+  max-width: 100%;
+  justify-self: end;
+}
+
+.grid-left-top-bottom {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  -webkit-align-items: start;
+      -ms-flex-align: start;
+          align-items: start;
+}
+.grid-left-top-bottom > :nth-child(1) {
+  grid-row: 1/span 2;
+  margin: auto;
+}
+.grid-left-top-bottom > :nth-child(2) {
+  -webkit-align-self: end;
+      -ms-flex-item-align: end;
+          align-self: end;
 }
 
 .expand-1-1 {
@@ -22848,6 +23033,26 @@
 
 .xls {
   list-style: none;
+}
+
+.fit-none {
+  object-fit: none;
+}
+
+.fit-fill {
+  object-fit: fill;
+}
+
+.fit-contain {
+  object-fit: contain;
+}
+
+.fit-cover {
+  object-fit: cover;
+}
+
+.fit-scale-down {
+  object-fit: scale-down;
 }
 
 .xo {
@@ -29138,6 +29343,410 @@
   margin-right: 100px;
 }
 
+.gap0 {
+  gap: 0;
+}
+
+.gap1 {
+  gap: 1px;
+}
+
+.gap2 {
+  gap: 2px;
+}
+
+.gap3 {
+  gap: 3px;
+}
+
+.gap4 {
+  gap: 4px;
+}
+
+.gap5 {
+  gap: 5px;
+}
+
+.gap6 {
+  gap: 6px;
+}
+
+.gap7 {
+  gap: 7px;
+}
+
+.gap8 {
+  gap: 8px;
+}
+
+.gap9 {
+  gap: 9px;
+}
+
+.gap10 {
+  gap: 10px;
+}
+
+.gap11 {
+  gap: 11px;
+}
+
+.gap12 {
+  gap: 12px;
+}
+
+.gap13 {
+  gap: 13px;
+}
+
+.gap14 {
+  gap: 14px;
+}
+
+.gap15 {
+  gap: 15px;
+}
+
+.gap16 {
+  gap: 16px;
+}
+
+.gap17 {
+  gap: 17px;
+}
+
+.gap18 {
+  gap: 18px;
+}
+
+.gap19 {
+  gap: 19px;
+}
+
+.gap20 {
+  gap: 20px;
+}
+
+.gap21 {
+  gap: 21px;
+}
+
+.gap22 {
+  gap: 22px;
+}
+
+.gap23 {
+  gap: 23px;
+}
+
+.gap24 {
+  gap: 24px;
+}
+
+.gap25 {
+  gap: 25px;
+}
+
+.gap26 {
+  gap: 26px;
+}
+
+.gap27 {
+  gap: 27px;
+}
+
+.gap28 {
+  gap: 28px;
+}
+
+.gap29 {
+  gap: 29px;
+}
+
+.gap30 {
+  gap: 30px;
+}
+
+.gap31 {
+  gap: 31px;
+}
+
+.gap32 {
+  gap: 32px;
+}
+
+.gap33 {
+  gap: 33px;
+}
+
+.gap34 {
+  gap: 34px;
+}
+
+.gap35 {
+  gap: 35px;
+}
+
+.gap36 {
+  gap: 36px;
+}
+
+.gap37 {
+  gap: 37px;
+}
+
+.gap38 {
+  gap: 38px;
+}
+
+.gap39 {
+  gap: 39px;
+}
+
+.gap40 {
+  gap: 40px;
+}
+
+.gap41 {
+  gap: 41px;
+}
+
+.gap42 {
+  gap: 42px;
+}
+
+.gap43 {
+  gap: 43px;
+}
+
+.gap44 {
+  gap: 44px;
+}
+
+.gap45 {
+  gap: 45px;
+}
+
+.gap46 {
+  gap: 46px;
+}
+
+.gap47 {
+  gap: 47px;
+}
+
+.gap48 {
+  gap: 48px;
+}
+
+.gap49 {
+  gap: 49px;
+}
+
+.gap50 {
+  gap: 50px;
+}
+
+.gap51 {
+  gap: 51px;
+}
+
+.gap52 {
+  gap: 52px;
+}
+
+.gap53 {
+  gap: 53px;
+}
+
+.gap54 {
+  gap: 54px;
+}
+
+.gap55 {
+  gap: 55px;
+}
+
+.gap56 {
+  gap: 56px;
+}
+
+.gap57 {
+  gap: 57px;
+}
+
+.gap58 {
+  gap: 58px;
+}
+
+.gap59 {
+  gap: 59px;
+}
+
+.gap60 {
+  gap: 60px;
+}
+
+.gap61 {
+  gap: 61px;
+}
+
+.gap62 {
+  gap: 62px;
+}
+
+.gap63 {
+  gap: 63px;
+}
+
+.gap64 {
+  gap: 64px;
+}
+
+.gap65 {
+  gap: 65px;
+}
+
+.gap66 {
+  gap: 66px;
+}
+
+.gap67 {
+  gap: 67px;
+}
+
+.gap68 {
+  gap: 68px;
+}
+
+.gap69 {
+  gap: 69px;
+}
+
+.gap70 {
+  gap: 70px;
+}
+
+.gap71 {
+  gap: 71px;
+}
+
+.gap72 {
+  gap: 72px;
+}
+
+.gap73 {
+  gap: 73px;
+}
+
+.gap74 {
+  gap: 74px;
+}
+
+.gap75 {
+  gap: 75px;
+}
+
+.gap76 {
+  gap: 76px;
+}
+
+.gap77 {
+  gap: 77px;
+}
+
+.gap78 {
+  gap: 78px;
+}
+
+.gap79 {
+  gap: 79px;
+}
+
+.gap80 {
+  gap: 80px;
+}
+
+.gap81 {
+  gap: 81px;
+}
+
+.gap82 {
+  gap: 82px;
+}
+
+.gap83 {
+  gap: 83px;
+}
+
+.gap84 {
+  gap: 84px;
+}
+
+.gap85 {
+  gap: 85px;
+}
+
+.gap86 {
+  gap: 86px;
+}
+
+.gap87 {
+  gap: 87px;
+}
+
+.gap88 {
+  gap: 88px;
+}
+
+.gap89 {
+  gap: 89px;
+}
+
+.gap90 {
+  gap: 90px;
+}
+
+.gap91 {
+  gap: 91px;
+}
+
+.gap92 {
+  gap: 92px;
+}
+
+.gap93 {
+  gap: 93px;
+}
+
+.gap94 {
+  gap: 94px;
+}
+
+.gap95 {
+  gap: 95px;
+}
+
+.gap96 {
+  gap: 96px;
+}
+
+.gap97 {
+  gap: 97px;
+}
+
+.gap98 {
+  gap: 98px;
+}
+
+.gap99 {
+  gap: 99px;
+}
+
+.gap100 {
+  gap: 100px;
+}
+
 .xp {
   padding: 0;
 }
@@ -32976,6 +33585,7 @@
   overflow: scroll;
   overflow: -moz-scrollbars-none;
   -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 .no-scrollbars::-webkit-scrollbar {
   display: none;

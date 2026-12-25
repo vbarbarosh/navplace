@@ -29,7 +29,7 @@ function main()
     <input ref="search" type="search" placeholder="Search…" class="search" aria-label="Search" />
     <span data-theme-switch></span>
 </div>
-<div class="fluid flex-row-center p10 oa">
+<div class="fluid flex-row-c p10 oa">
     <div class="flex-fluid ma container">
         <a v-for="(item, i) in items"
            v-on:click="click_bookmark(item, $event)"
@@ -43,7 +43,7 @@ function main()
                 <img v-else-if="(item.meta.padding === '2')" v-on:error="picture_mark_failed(item)" v-bind:src="item.image_url" style="padding: 0 10px 15px;" class="flex-fluid fit-contain" />
                 <img v-else v-on:error="picture_mark_failed(item)" v-bind:src="item.image_url" class="flex-fluid fit-cover" />
             </template>
-            <span v-else style="padding-bottom: 28px;" class="flex-fluid flex-row-center">
+            <span v-else style="padding-bottom: 28px;" class="flex-fluid flex-row-c">
                 <img v-if="is_icon_shown(item)" v-on:error="icon_mark_failed(item)" v-bind:src="item.icon_url" style="width: 48px; height: 48px;" class="fit-contain" />
                 <span v-else class="bookmark-letter">{{ letter_from_item(item) }}</span>
             </span>
