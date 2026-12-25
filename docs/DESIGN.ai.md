@@ -127,6 +127,7 @@ So `%` is for document-wide directives; `#` and `@` are always per-item or per-s
 
 - `item.icon_url` is always set. Inside Electron, it's `app://favicon/<host>?letter=<L>` (served by the desktop app's protocol handler with a disk cache; a letter tile when no icon is found for the link). On navplace.com it's `/icon/<host>`, answered by the site's Worker for navplace pages only; in both, a link to a page that is not the home page adds `path=<path>`, and the icon that page links comes before its site's; anywhere else it's `https://icon.horse/icon/<host>`, or, for a host that is not public (an IP address, a port, `localhost`, a private name such as `wiki.corp.internal`), an inline `data:image/svg+xml` letter tile.
 - Use it directly as `<img src="…">`. Don't construct your own favicon URL — you'd break the desktop favicon cache.
+- `own=page`, added to an `icon_url` that starts with `/icon/` or `app://favicon/` (after `&` when it has a `?` already, else after `?`), asks only for an icon that tells this link from the others: the one its own page links, or, for a link to the home page, the one found for its site; in place of anything else comes an empty picture, 1 by 1, so the `<img>` fires `load` with a `naturalWidth` of 1 and the design can show its own letters. `own=site` asks for any icon found, with the empty picture only in place of the letter tile.
 
 ### Images
 

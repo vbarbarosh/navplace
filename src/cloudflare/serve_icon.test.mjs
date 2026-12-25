@@ -2,6 +2,25 @@ import assert from 'assert';
 import icon_find from '../../lib/icon_find.js';
 import serve_icon from './serve_icon.mjs';
 
+const PAGE_ROUTES = {'https://a.com/p': make_html_route('<link rel="icon" href="/p.gif">'), 'https://a.com/p.gif': make_png_route('image/gif')};
+const SITE_ROUTES = {'https://a.com/favicon.ico': make_png_route('image/x-icon')};
+const GOOGLE_ROUTES = {'https://www.google.com/s2/favicons?domain=a.com&sz=64': make_png_route()};
+const LIBRARY = {'a.com': 'a.com.svg'};
+// Every source an icon has, for the home page and for a page of a.com, and whether own=page
+// (`is_own`) and own=site (`is_found`) give it; what they do not is an empty picture
+const OWN_CASES = [
+    {title: "the home page, navplace's own icon", path: null, library: LIBRARY, routes: SITE_ROUTES, type: 'image/svg+xml', is_own: true, is_found: true},
+    {title: "the home page, the site's icon", path: null, library: {}, routes: SITE_ROUTES, type: 'image/x-icon', is_own: true, is_found: true},
+    {title: "the home page given as /, the site's icon", path: '/', library: {}, routes: SITE_ROUTES, type: 'image/x-icon', is_own: true, is_found: true},
+    {title: "the home page, Google's icon", path: null, library: {}, routes: GOOGLE_ROUTES, type: 'image/png', is_own: true, is_found: true},
+    {title: 'the home page, no icon', path: null, library: {}, routes: {}, type: 'image/svg+xml', is_own: false, is_found: false},
+    {title: "a page, navplace's own icon", path: '/p', library: LIBRARY, routes: PAGE_ROUTES, type: 'image/svg+xml', is_own: false, is_found: true},
+    {title: 'a page, the icon it links', path: '/p', library: {}, routes: {...PAGE_ROUTES, ...SITE_ROUTES}, type: 'image/gif', is_own: true, is_found: true},
+    {title: "a page, the site's icon", path: '/p', library: {}, routes: SITE_ROUTES, type: 'image/x-icon', is_own: false, is_found: true},
+    {title: "a page, Google's icon", path: '/p', library: {}, routes: GOOGLE_ROUTES, type: 'image/png', is_own: false, is_found: true},
+    {title: 'a page, no icon', path: '/p', library: {}, routes: {}, type: 'image/svg+xml', is_own: false, is_found: false},
+];
+
 describe('serve_icon', function () {
     it('answers 403 to another site', async function () {
         const response = await serve_icon(make_request('github.com', {'Sec-Fetch-Site': 'cross-site'}), {fetch_fn: fail_fetch});
@@ -182,7 +201,118 @@ describe('serve_icon', function () {
         const response = await serve_icon(make_request('wiki.corp.internal?path=%2Fteam%2F'), {fetch_fn: fail_fetch});
         assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
     });
+
+    // Each icon of OWN_CASES, asked fresh, then of a cache a request with no `own` has filled
+    describe('own', function () {
+        for (const own_case of OWN_CASES) {
+            it(`own=page gives ${own_case.is_own ? 'the icon' : 'an empty picture'} and own=site ${own_case.is_found ? 'the icon' : 'an empty picture'} for ${own_case.title}`, async function () {
+                const cache = make_cache();
+                const plain = await serve_icon(make_own_request(own_case, null), {...make_own_sources(own_case), cache});
+                const plain_body = await plain.text();
+                assert.equal(plain.status, 200);
+                assert.equal(plain.headers.get('Content-Type'), own_case.type);
+                for (const [own, is_given] of [['page', own_case.is_own], ['site', own_case.is_found]]) {
+                    const fresh = await serve_icon(make_own_request(own_case, own), make_own_sources(own_case));
+                    const kept = await serve_icon(make_own_request(own_case, own), {cache, fetch_fn: fail_fetch, assets: {fetch: fail_fetch}});
+                    for (const response of [fresh, kept]) {
+                        if (is_given) {
+                            assert.equal(response.status, 200, own);
+                            assert.equal(response.headers.get('Content-Type'), own_case.type, own);
+                            assert.equal(await response.text(), plain_body, own);
+                        }
+                        else {
+                            await assert_empty_response(response);
+                        }
+                    }
+                }
+            });
+            it(`a value own does not know changes nothing for ${own_case.title}`, async function () {
+                const plain = await serve_icon(make_own_request(own_case, null), make_own_sources(own_case));
+                const plain_body = await plain.text();
+                for (const own of ['', 'Page', 'home', '1']) {
+                    const response = await serve_icon(make_own_request(own_case, own), make_own_sources(own_case));
+                    assert.equal(response.status, 200, own);
+                    assert.deepStrictEqual(Array.from(response.headers), Array.from(plain.headers), own);
+                    assert.equal(await response.text(), plain_body, own);
+                }
+            });
+        }
+        it('is an empty picture for a host that is not public, with nothing looked up and nothing kept', async function () {
+            const cache = make_cache();
+            for (const domain of ['localhost:3000', '192.168.1.1', 'wiki.corp.internal', '%E0%A4%A']) {
+                for (const search of ['?own=page', '?own=site', '?path=%2Fteam%2F&own=page', '?path=%2Fteam%2F&own=site']) {
+                    const response = await serve_icon(make_request(`${domain}${search}`), {cache, fetch_fn: fail_fetch, assets: {fetch: fail_fetch}});
+                    await assert_empty_response(response);
+                }
+                const unknown = await serve_icon(make_request(`${domain}?own=home`), {cache, fetch_fn: fail_fetch});
+                assert.equal(unknown.status, 200, domain);
+                assert.equal(unknown.headers.get('Content-Type'), 'image/svg+xml', domain);
+            }
+            assert.equal(cache.size(), 0);
+        });
+        it('is an empty picture when the lookup fails in a way no one foresaw', async function () {
+            for (const own of ['page', 'site']) {
+                await assert_empty_response(await serve_icon(make_request(`a.com?own=${own}`), {fetch_fn: fail_fetch, assets: {fetch: fail_fetch}}));
+            }
+        });
+        it('adds no key to the cache, and what it keeps is the icon or the tile, never the empty picture', async function () {
+            const cache = make_cache();
+            const fetch_fn = make_fetch({'https://a.com/favicon.ico': make_png_route('image/x-icon')});
+            for (const search of ['?path=%2Fp&own=page', '?path=%2Fp&own=site', '?path=%2Fp&own=home', '?path=%2Fp']) {
+                await serve_icon(make_request(`a.com${search}`), {cache, fetch_fn});
+            }
+            for (const search of ['?own=page', '?own=site', '']) {
+                await serve_icon(make_request(`b.com${search}`), {cache, fetch_fn});
+            }
+            const keys = cache.urls().map(v => v.replace(/v=\d+$/, 'v=N'));
+            assert.deepStrictEqual(keys, ['https://navplace.com/icon/a.com?path=%2Fp&v=N', 'https://navplace.com/icon/b.com?v=N']);
+            const icon = await serve_icon(make_request('a.com?path=%2Fp'), {cache, fetch_fn: fail_fetch});
+            assert.equal(icon.status, 200);
+            assert.equal(icon.headers.get('Content-Type'), 'image/x-icon');
+            const tile = await serve_icon(make_request('b.com'), {cache, fetch_fn: fail_fetch});
+            assert.equal(tile.status, 200);
+            assert.match(await tile.text(), />B<\/text>/);
+        });
+        it('is 403 to another site all the same', async function () {
+            const response = await serve_icon(make_request('a.com?own=page', {'Sec-Fetch-Site': 'cross-site'}), {fetch_fn: fail_fetch});
+            assert.equal(response.status, 403);
+        });
+    });
 });
+
+async function assert_empty_response(response)
+{
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
+    assert.equal(await response.text(), '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
+    assert.equal(response.headers.get('Cache-Control'), 'public, max-age=86400');
+    assert.equal(response.headers.get('Cross-Origin-Resource-Policy'), 'same-origin');
+    assert.match(response.headers.get('Content-Security-Policy'), /sandbox/);
+    assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+}
+
+// The request of one of OWN_CASES; with no `own` when it is null
+function make_own_request(own_case, own)
+{
+    const params = new URLSearchParams();
+    if (own_case.path) {
+        params.set('path', own_case.path);
+    }
+    if (own !== null) {
+        params.set('own', own);
+    }
+    return make_request(`a.com?${params}`);
+}
+
+// What serve_icon asks in one of OWN_CASES: the web and the site's own files
+function make_own_sources(own_case)
+{
+    const files = {
+        'https://navplace.com/lib/icons/index.json': new Response(JSON.stringify(own_case.library)),
+        'https://navplace.com/lib/icons/a.com.svg': new Response('<svg/>'),
+    };
+    return {fetch_fn: make_fetch(own_case.routes), assets: {fetch: async v => files[v.url].clone()}};
+}
 
 function make_request(domain, headers = {'Sec-Fetch-Site': 'same-origin'})
 {

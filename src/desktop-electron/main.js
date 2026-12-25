@@ -43,6 +43,7 @@ const icon_library_file = require('../../lib/icon_library_file');
 const instance_from_raw = require('./helpers/instance_from_raw');
 const is_app_process = require('./helpers/is_app_process');
 const is_appimage_move_offered = require('./helpers/is_appimage_move_offered');
+const is_icon_accepted = require('../../lib/is_icon_accepted');
 const is_instance_takeover = require('./helpers/is_instance_takeover');
 const is_pid_running = require('./helpers/is_pid_running');
 const is_program_file = require('./helpers/is_program_file');
@@ -310,10 +311,17 @@ async function main()
         if (!request.url.startsWith('app://favicon/')) {
             return new Response('Not found', {status: 404});
         }
-        // app://favicon/<domain>?letter=<the link's first letter>&path=<the link's page on that host>
+
+        // app://favicon/<domain>?letter=<the link's first letter>&path=<the link's page on that host>&own=<own>
+        // `own` asks for an icon or, when there is none to give, an empty picture, 1 by 1, never the letter
+        // tile: `own=site` for any icon found, `own=page` only for one that tells this link from the others
+        // (lib/is_icon_accepted.js); any other value is no `own`
         const url = new URL(request.url);
         const domain = decodeURIComponent(url.pathname.slice(1));
         const path = url.searchParams.get('path') ?? '/';
+        const own = url.searchParams.get('own');
+        const is_own_asked = !is_icon_accepted({own, source: null, path});
+
         // navplace's own icons first, then the page's, then the site's; a page is kept apart from its site
         const file = fs_path_resolve(electron.app.getPath('userData'), favicon_file_from_link(domain, path));
         // A found icon and a miss alike are kept a day, as on navplace.com: a site's new icon shows
@@ -325,14 +333,17 @@ async function main()
         if (await file_is_younger(missing_file, day_ms)) {
             return make_tile_response();
         }
-        // {type, base64}: the link's icon (lib/icon_find.js, as on navplace.com) found before, or null
+
+        // {type, base64, source}: the link's icon (lib/icon_find.js, as on navplace.com) found before, or null
         let kept = null;
         try {
             kept = JSON.parse(await fs_read_utf8(file));
         }
         catch {
         }
-        if (kept && await file_is_younger(file, day_ms)) {
+
+        // `own` is decided by the source: an icon kept before its source was is looked up again for it
+        if (kept && (kept.source || !is_own_asked) && await file_is_younger(file, day_ms)) {
             return make_icon_response(kept);
         }
         let found = null;
@@ -342,7 +353,7 @@ async function main()
         catch {
         }
         if (found) {
-            const icon = {type: found.type, base64: Buffer.from(found.bytes).toString('base64')};
+            const icon = {type: found.type, base64: Buffer.from(found.bytes).toString('base64'), source: found.source};
             await fs_write(file, JSON.stringify(icon));
             return make_icon_response(icon);
         }
@@ -351,6 +362,9 @@ async function main()
         // again once the network is back
         const is_network_up = await is_online();
         if (kept) {
+            // An icon with no source, and no way to learn it now: an icon still, though no page's own.
+            // Said in the file, so the next summon within the day asks nothing
+            kept.source = kept.source ?? 'unknown';
             if (is_network_up) {
                 await fs_write(file, JSON.stringify(kept));
             }
@@ -362,6 +376,9 @@ async function main()
         return make_tile_response();
 
         function make_icon_response(icon) {
+            if (!is_icon_accepted({own, source: icon.source, path})) {
+                return make_empty_response();
+            }
             return new Response(Buffer.from(icon.base64, 'base64'), {
                 headers: {
                     'Content-Type': icon.type,
@@ -370,8 +387,22 @@ async function main()
             });
         }
 
+        // No icon of the kind `own` asks for: an empty picture, 1 by 1, as on navplace.com, kept as long as
+        // the tile it stands for. A 404 would be an error in the console for each of a page's links with no icon
+        function make_empty_response() {
+            return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>', {
+                headers: {
+                    'Content-Type': 'image/svg+xml',
+                    'Cache-Control': 'max-age=3600',
+                },
+            });
+        }
+
         // The link's letter on a tile: what a site with no icon gets
         function make_tile_response() {
+            if (is_own_asked) {
+                return make_empty_response();
+            }
             return new Response(letter_tile_svg(url.searchParams.get('letter'), domain), {
                 headers: {
                     'Content-Type': 'image/svg+xml',

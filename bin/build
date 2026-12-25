@@ -29,6 +29,8 @@ rm build/www/lib/*.cli.js
 rm build/www/lib/*.test.js
 # No page loads it: the Worker and the desktop app do, and lib/parse.js keeps its own copy
 rm build/www/lib/is_public_domain.js
+# No page loads it either: the Worker and the desktop app decide by it
+rm build/www/lib/is_icon_accepted.js
 
 # The playground lists the designs from here, each with the files of its folder: a folder in it, the
 # pictures of its sample links, is no file to edit
