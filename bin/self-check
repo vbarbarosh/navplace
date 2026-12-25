@@ -181,6 +181,12 @@ for (const name of names) {
     }
     const sample = `designs/${name}/links.txt`;
     const sample_lines = fs.existsSync(sample) ? fs.readFileSync(sample, "utf8").split("\n").map(spaces_join) : [];
+    // The sample is what everyone sees of a design first: it shows all the design can do
+    for (const what of read.filter(v => !is_own_picture(v, name))) {
+        if (!is_in_sample(what, sample_lines)) {
+            faults.push(`${name}: its code reads ${what}, ${sample} has no line with it`);
+        }
+    }
     for (const line of lines.map(spaces_join)) {
         if (!sample_lines.some(v => line.endsWith("…") ? v.startsWith(line.slice(0, -1)) : (v === line))) {
             faults.push(`${name}: "${line}" is no line of ${sample}`);
@@ -233,6 +239,25 @@ function is_shown(what, section, lines)
         return section.includes("docs.html#name-images");
     }
     return section.includes(what);
+}
+
+function is_in_sample(what, lines)
+{
+    switch (what) {
+    case "# Heading":
+        return lines.some(v => v.startsWith("# "));
+    case "@picture":
+        return lines.some(v => /(^| )@[\w-]+ \S+$/.test(v));
+    }
+    return lines.some(v => what.startsWith("%") ? v.startsWith(what) : v.split(" ").includes(what));
+}
+
+// A picture the design brings itself, `var(--picture-background, url(…))`: with no line for it there is one already
+function is_own_picture(what, name)
+{
+    const css = fs.existsSync(`designs/${name}/theme.css`) ? fs.readFileSync(`designs/${name}/theme.css`, "utf8") : "";
+    const picture = what.match(/^% picture ([\w-]+):$/)?.[1];
+    return !!picture && new RegExp(`var\\(--picture-${picture}, *url\\(`).test(css);
 }
 
 function spaces_join(line)

@@ -370,7 +370,8 @@ function render(items) {
    ```
    A design kept on a site of your own, never in `designs/`, is given by its address: `data-design="https://your.app/my-design.html"`. It loads the runtime by its full address, `https://navplace.com/lib/navplace.js`, which brings its helpers from beside itself.
 5. Verify: typing in the input filters; Up and Down move the current link; clicking a link opens it; typing `gh mail` (or similar) and hitting Enter opens two items.
-6. For a design in this repo, say how to use it in `src/www/designs.html`: a row of the table, and a part of its own like the others. Each `<li>` there holds lines of the design's `links.txt` and, in `data-at`, the selector of the place they make in the design. Everything the design reads is there: its `meta` keys, `# Heading` when it uses `namespaces`, `@picture` when it uses `image_url`, its tags, its `% picture …:` names. `bin/self-check` fails the build otherwise.
+6. For a design in this repo, write its `links.txt` so that it shows the design at its best: links of the kind it is made for (places on a departures board, books on a shelf, headlines in a newspaper), each with a clear icon or a picture, enough of them to fill a window of 960 × 600 with no hole in a row, and a line for everything the design reads. It is what the Playground, the home page and the docs show of the design.
+7. Say how to use it in `src/www/designs.html`: a row of the table, and a part of its own like the others. Each `<li>` there holds lines of the design's `links.txt` and, in `data-at`, the selector of the place they make in the design. Everything the design reads is there: its `meta` keys, `# Heading` when it uses `namespaces`, `@picture` when it uses `image_url`, its tags, its `% picture …:` names. `bin/self-check` fails the build otherwise, and when the sample leaves out something the design reads.
 
 ## Briefing format for AI-generated designs
 

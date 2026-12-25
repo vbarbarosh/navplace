@@ -1,17 +1,19 @@
 % design: palette
-% title: My links
+% title: What would you like to do?
 
-# Daily
-Gmail              https://mail.google.com/
-Google Calendar    https://calendar.google.com/
-GitHub             https://github.com/
-ChatGPT            https://chatgpt.com/
+# Write
+Write an email      https://mail.google.com/mail/?view=cm&fs=1
+New document        https://docs.google.com/document/create
+New spreadsheet     https://sheets.google.com/create
 
-# Docs
-MDN Web Docs       https://developer.mozilla.org/
-Node.js            https://nodejs.org/en/docs
-Electron           https://www.electronjs.org/docs/latest/
+# Plan
+New event           https://calendar.google.com/calendar/r/eventedit
+Start a meeting     https://meet.google.com/new
 
-# Fun
-YouTube            https://www.youtube.com/
-Wikipedia          https://en.wikipedia.org/
+# Make
+New repository      https://github.com/new
+New drawing         https://excalidraw.com/
+
+# Ask
+Ask ChatGPT         https://chatgpt.com/
+Translate a text    https://translate.google.com/

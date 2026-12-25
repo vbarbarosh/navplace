@@ -4,11 +4,19 @@
 % subtitle: Favourites
 
 # Work
-GitHub       https://github.com/
-Gmail        https://mail.google.com/
-Calendar     https://calendar.google.com/
+GitHub        https://github.com/
+Gmail         https://mail.google.com/
+Calendar      https://calendar.google.com/
+Figma         https://www.figma.com/
 
 # Reading
-Hacker News  https://news.ycombinator.com/
-MDN          https://developer.mozilla.org/
-             https://en.wikipedia.org/
+Hacker News   https://news.ycombinator.com/
+MDN           https://developer.mozilla.org/
+Ars Technica  https://arstechnica.com/
+              https://en.wikipedia.org/
+
+# Evening
+YouTube       https://www.youtube.com/
+Spotify       https://open.spotify.com/
+Netflix       https://www.netflix.com/
+Komoot        https://www.komoot.com/

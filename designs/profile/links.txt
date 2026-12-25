@@ -8,7 +8,7 @@
 ripgrep        #pin     https://github.com/BurntSushi/ripgrep
 jq             #pin     https://jqlang.org/
 fzf            #pin     https://github.com/junegunn/fzf
-bat                     https://github.com/sharkdp/bat
+bat            #pin     https://github.com/sharkdp/bat
 fd                      https://github.com/sharkdp/fd
 hyperfine               https://github.com/sharkdp/hyperfine
 curl                    https://curl.se/
@@ -17,10 +17,14 @@ htop                    https://htop.dev/
 zoxide                  https://github.com/ajeetdsouza/zoxide
 
 # Notes
+My blog        @blog    https://example.com/
 The Art of Command Line https://github.com/jlevy/the-art-of-command-line
 Julia Evans             https://jvns.ca/
+CLI Guidelines          https://clig.dev/
 
 # Elsewhere
 GitHub         #social  https://github.com/
 Mastodon       #social  https://mastodon.social/
 LinkedIn       #social  https://www.linkedin.com/
+
+% picture blog: https://navplace.com/designs/profile/pictures/blog.svg

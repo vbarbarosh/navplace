@@ -2,17 +2,22 @@
 % title: The Morning Links
 
 # World
-Reuters         https://www.reuters.com/
-BBC News        https://www.bbc.com/news
-The Guardian    https://www.theguardian.com/
-AP News         https://apnews.com/
+How the Potato Changed the World                      https://www.smithsonianmag.com/history/how-the-potato-changed-the-world-108470605/
+The Island That Switches Countries Every Six Months   https://www.bbc.com/news/stories-42817859
+How to Harvest a Library in Just 100 Years            https://www.atlasobscura.com/articles/how-to-harvest-a-library-in-just-100-years
+The Great British Tea Heist                           https://www.smithsonianmag.com/history/the-great-british-tea-heist-9866709/
+Gobekli Tepe: The World's First Temple?               https://www.smithsonianmag.com/history/gobekli-tepe-the-worlds-first-temple-83613665/
+
+# Science
+Do Trees Talk to Each Other?                          https://www.smithsonianmag.com/science-nature/the-whispering-trees-180968084/
+Where Are Voyager 1 and 2 Now?                        https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/
+What Is a Particle?                                   https://www.quantamagazine.org/what-is-a-particle-20201112/
+Decoding the Antikythera Mechanism, the First Computer https://www.smithsonianmag.com/history/decoding-antikythera-mechanism-first-computer-180953979/
+The Map of Mathematics                                https://www.quantamagazine.org/the-map-of-mathematics-20200213/
 
 # Technology
-Hacker News     https://news.ycombinator.com/
-Ars Technica    https://arstechnica.com/
-The Verge       https://www.theverge.com/
-
-# Long reads
-Longreads       https://longreads.com/
-Aeon            https://aeon.co/
-The Atlantic    https://www.theatlantic.com/
+The Friendship That Made Google Huge                  https://www.newyorker.com/magazine/2018/12/10/the-friendship-that-made-google-huge
+The Lost History of the Transistor                    https://spectrum.ieee.org/the-lost-history-of-the-transistor
+Who Killed Google Reader?                             https://www.theverge.com/23778253/google-reader-death-2013-rss-social
+Mother Earth Mother Board                             https://www.wired.com/1996/12/ffglass/
+The Law of Leaky Abstractions                         https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/

@@ -99,8 +99,9 @@
         <div class="use-view" inert><iframe title="The github design" tabindex="-1" data-design="github"></iframe></div>
         <div>
             <ol class="use-lines">
-                <li data-at="#rows tr:first-child" data-side="left"><code data-lang="links">Node.js  https://github.com/nodejs/node</code><p>A row: icon, name, address.</p></li>
+                <li data-at="#rows tr:first-child" data-side="left"><code data-lang="links">Node.js  https://nodejs.org/docs/latest/api/</code><p>A row: icon, name, address.</p></li>
                 <li data-at="#rows tr:nth-child(-n+3) td:nth-child(3)"><code data-lang="links"># Runtimes</code><p>The Section column.</p></li>
+                <li data-at="#rows tr:nth-child(7) td:nth-child(3)"><code data-lang="links"># Tools | Build</code><p>A heading in a heading: both, with a slash.</p></li>
             </ol>
         </div>
     </div>
@@ -113,8 +114,8 @@
         <div class="use-view" inert><iframe title="The palette design" tabindex="-1" data-design="palette"></iframe></div>
         <div>
             <ol class="use-lines">
-                <li data-at="#title"><code data-lang="links">% title: My links</code><p>The words over the panel.</p></li>
-                <li data-at=".rows &gt; :first-child" data-side="corner"><code data-lang="links">Gmail  https://mail.google.com/</code><p>A row: icon, name, site.</p></li>
+                <li data-at="#title"><code data-lang="links">% title: What would you like to do?</code><p>The words over the panel.</p></li>
+                <li data-at=".rows &gt; :nth-child(6)" data-side="corner"><code data-lang="links">New repository  https://github.com/new</code><p>A row: icon, name, site.</p></li>
             </ol>
             <p class="use-more">Headings are not shown. Type two words, and a line under the search says which links Enter opens.</p>
         </div>
@@ -146,8 +147,10 @@
         <div class="use-view" inert><iframe title="The google-chrome design" tabindex="-1" data-design="google-chrome"></iframe></div>
         <div>
             <ol class="use-lines">
-                <li data-at=".logo"><code data-lang="links">% title: New Tab</code><p>The big word.</p></li>
-                <li data-at=".shortcuts a:first-child" data-side="corner"><code data-lang="links">YouTube  https://www.youtube.com/</code><p>A shortcut with the site's icon. A <a href="docs.html#name-images">picture</a> of yours fills the circle in its place.</p></li>
+                <li data-at=".logo"><code data-lang="links">% title: Hello, Jane</code><p>The big words.</p></li>
+                <li data-at=".shortcuts a:first-child" data-side="corner"><code data-lang="links">YouTube  https://www.youtube.com/</code><p>A shortcut with the site's icon.</p></li>
+                <li data-at=".shortcuts a:nth-child(9)" data-side="corner"><code data-lang="links">Earth today  @earth  https://epic.gsfc.nasa.gov/
+% picture earth: https://…</code><p>Your <a href="docs.html#name-images">picture</a> fills the circle in place of the icon.</p></li>
             </ol>
             <p class="use-more">Headings are not shown.</p>
         </div>
@@ -162,8 +165,9 @@
         <div>
             <ol class="use-lines">
                 <li data-at=".where" data-side="below"><code data-lang="links">% title: ~/links</code><p>The words before the <code>$</code>.</p></li>
-                <li data-at=".row:nth-child(n+4):nth-child(-n+7) .dir"><code data-lang="links"># docs</code><p>The folder in front of its links.</p></li>
-                <li data-at=".row:nth-child(4) .name"><code data-lang="links">MDN Web Docs  https://developer.mozilla.org/</code><p>A line: folder, name, address.</p></li>
+                <li data-at=".row:nth-child(n+2):nth-child(-n+4) .dir"><code data-lang="links"># code</code><p>The folder in front of its links.</p></li>
+                <li data-at=".row:nth-child(n+5):nth-child(-n+7) .dir" data-side="left"><code data-lang="links"># code | packages</code><p>A folder in a folder.</p></li>
+                <li data-at=".row:nth-child(8) .name"><code data-lang="links">MDN Web Docs  https://developer.mozilla.org/</code><p>A line: folder, name, address.</p></li>
             </ol>
             <p class="use-more">No icons here.</p>
         </div>
@@ -178,8 +182,8 @@
         <div>
             <ol class="use-lines">
                 <li data-at="h1"><code data-lang="links">% title: Departures</code><p>The word on the board.</p></li>
-                <li data-at=".row:nth-child(3) .to" data-side="corner"><code data-lang="links">Skyscanner  https://www.skyscanner.net/</code><p>A row: the name is the destination, the site is the way there.</p></li>
-                <li data-at=".row:nth-child(n+3):nth-child(-n+4) .gate" data-side="corner"><code data-lang="links"># Fly</code><p>The gate of its links. A short word fits best.</p></li>
+                <li data-at=".row:nth-child(3) .to" data-side="corner"><code data-lang="links">Vienna  https://www.wien.info/</code><p>A row: the name is the destination, the site is the way there.</p></li>
+                <li data-at=".row:nth-child(n+4):nth-child(-n+5) .gate" data-side="corner"><code data-lang="links"># B2</code><p>The gate of its links. A short word fits best.</p></li>
             </ol>
             <p class="use-more">No icons here.</p>
         </div>
@@ -216,9 +220,10 @@
                 <li data-at="#social .link:first-child" data-side="left"><code data-lang="links">GitHub  #social  https://github.com/</code><p>Beside the name, not among the other links.</p></li>
                 <li data-at="main h2:first-of-type"><code data-lang="links"># Work</code><p>A group: its name, and how many links it has.</p></li>
                 <li data-at="main h2:first-of-type + .grid .link:nth-child(1)"><code data-lang="links">Node.js  https://nodejs.org/</code><p>A tile with the link's own icon.</p></li>
-                <li data-at="main h2:first-of-type + .grid .link:nth-child(5)"><code data-lang="links">vue-router  https://github.com/vuejs/router</code><p>No icon of its own: letters on a colour. Names with a word in common share the colour.</p></li>
+                <li data-at="main h2:first-of-type + .grid .link:nth-child(8)"><code data-lang="links">vue-router  https://github.com/vuejs/router</code><p>No icon of its own: letters on a colour. Names with a word in common share the colour.</p></li>
+                <li data-at="main h2:nth-of-type(2) + .grid .link:nth-child(2)"><code data-lang="links">Sky of the day  @apod  https://science.nasa.gov/apod/
+% picture apod: https://…</code><p>Your <a href="docs.html#name-images">picture</a> in place of the icon.</p></li>
             </ol>
-            <p class="use-more">A <a href="docs.html#name-images">picture</a> of yours stands in place of the icon.</p>
         </div>
     </div>
 </section>
@@ -237,8 +242,9 @@
                 <li data-at="#social .link:first-child .name"><code data-lang="links">GitHub  #social  https://github.com/</code><p>Where else you are: at the side, not in the lists.</p></li>
                 <li data-at=".cards .link:nth-child(2)" data-side="corner"><code data-lang="links">jq  #pin  https://jqlang.org/</code><p>A card on top, under Pinned.</p></li>
                 <li data-at="main h2:nth-of-type(2)"><code data-lang="links"># Tools</code><p>A list: its name, and how many links it has, the pinned ones too.</p></li>
+                <li data-at="main h2:nth-of-type(3) + * .link:first-child"><code data-lang="links">My blog  @blog  https://example.com/
+% picture blog: https://…</code><p>Your <a href="docs.html#name-images">picture</a> in place of the link's icon.</p></li>
             </ol>
-            <p class="use-more">A <a href="docs.html#name-images">picture</a> of yours stands in place of a link's icon.</p>
         </div>
     </div>
 </section>
@@ -250,10 +256,10 @@
         <div class="use-view" inert><iframe title="The cards design" tabindex="-1" data-design="cards"></iframe></div>
         <div>
             <ol class="use-lines">
-                <li data-at="#title"><code data-lang="links">% title: Link Collection</code><p>The words on top.</p></li>
-                <li data-at="#subtitle"><code data-lang="links">% subtitle: Tools and references for every day</code><p>A line under them.</p></li>
-                <li data-at=".chips button:nth-child(3), .grid li:nth-child(n+5):nth-child(-n+6) a" data-side="corner"><code data-lang="links"># Design</code><p>A button that shows only its links, and the colour of their cards.</p></li>
-                <li data-at=".grid li:first-child a" data-side="corner"><code data-lang="links">GitHub  https://github.com/</code><p>A card: icon, name, site, heading.</p></li>
+                <li data-at="#title"><code data-lang="links">% title: The Design Drawer</code><p>The words on top.</p></li>
+                <li data-at="#subtitle"><code data-lang="links">% subtitle: Colours, type, icons and photos for a new page</code><p>A line under them.</p></li>
+                <li data-at=".chips button:nth-child(3), .grid li:nth-child(n+4):nth-child(-n+5) a" data-side="corner"><code data-lang="links"># Type</code><p>A button that shows only its links, and the colour of their cards.</p></li>
+                <li data-at=".grid li:first-child a" data-side="corner"><code data-lang="links">Coolors  https://coolors.co/</code><p>A card: icon, name, site, heading.</p></li>
             </ol>
         </div>
     </div>
@@ -283,7 +289,7 @@
         <div>
             <ol class="use-lines">
                 <li data-at="h1"><code data-lang="links">% title: The Recipe Box</code><p>The words on top.</p></li>
-                <li data-at="#tabs button:nth-child(3), #cards a:nth-child(n+4):nth-child(-n+6) .from" data-side="corner"><code data-lang="links"># Baking</code><p>A tab that shows only its links, and the word under their names.</p></li>
+                <li data-at="#tabs button:nth-child(3), #cards a:nth-child(n+5):nth-child(-n+8) .from" data-side="corner"><code data-lang="links"># Baking</code><p>A tab that shows only its links, and the word under their names.</p></li>
                 <li data-at="#cards a:first-child" data-side="corner"><code data-lang="links">Butter Chicken  @butter-chicken  https://www.recipetineats.com/butter-chicken/
 % picture butter-chicken: https://…</code><p>A card with your <a href="docs.html#name-images">picture</a> on top. With none, the site's icon.</p></li>
             </ol>
@@ -300,7 +306,7 @@
             <ol class="use-lines">
                 <li data-at="h1"><code data-lang="links">% title: The Morning Links</code><p>The name of the paper.</p></li>
                 <li data-at=".column:first-child h2"><code data-lang="links"># World</code><p>A column.</p></li>
-                <li data-at=".column:first-child .lead" data-side="corner"><code data-lang="links">Reuters  https://www.reuters.com/</code><p>The first link of a column is its big headline. The others follow in smaller ones.</p></li>
+                <li data-at=".column:first-child .lead" data-side="corner"><code data-lang="links">How the Potato Changed the World  https://www.smithsonianmag.com/history/how-the-potato-changed-the-world-108470605/</code><p>The first link of a column is its big headline. The others follow in smaller ones.</p></li>
             </ol>
             <p class="use-more">No icons here.</p>
         </div>
@@ -315,8 +321,8 @@
         <div>
             <ol class="use-lines">
                 <li data-at="h1"><code data-lang="links">% title: The Reading Room</code><p>The words on top.</p></li>
-                <li data-at="#shelves &gt; :first-child" data-side="corner"><code data-lang="links"># Reference</code><p>A shelf, with its plate.</p></li>
-                <li data-at=".shelf:nth-child(2) .book:first-child" data-side="top"><code data-lang="links">MDN Web Docs  https://developer.mozilla.org/</code><p>A book: the name on its spine, the icon at its foot.</p></li>
+                <li data-at="#shelves &gt; :first-child" data-side="corner"><code data-lang="links"># Novels</code><p>A shelf, with its plate.</p></li>
+                <li data-at=".shelf:nth-child(2) .book:first-child" data-side="top"><code data-lang="links">Frankenstein  https://www.gutenberg.org/ebooks/84</code><p>A book: the name on its spine, the icon at its foot.</p></li>
             </ol>
         </div>
     </div>

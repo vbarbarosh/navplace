@@ -8,6 +8,9 @@ Node.js                 https://nodejs.org/
 Vite                    https://vite.dev/
 Playwright              https://playwright.dev/
 SQLite                  https://sqlite.org/
+PostgreSQL              https://www.postgresql.org/
+Docker Hub              https://hub.docker.com/
+Figma                   https://www.figma.com/
 vue-router              https://github.com/vuejs/router
 vue-devtools            https://github.com/vuejs/devtools
 vue-test-utils          https://github.com/vuejs/test-utils
@@ -16,11 +19,17 @@ node-cron               https://github.com/node-cron/node-cron
 
 # Reading
 Hacker News             https://news.ycombinator.com/
-Lobsters                https://lobste.rs/
+Sky of the day  @apod   https://science.nasa.gov/apod/
 MDN                     https://developer.mozilla.org/
 Quanta                  https://www.quantamagazine.org/
+Ars Technica            https://arstechnica.com/
+Nautilus                https://nautil.us/
+Julia Evans             https://jvns.ca/
+Lobsters                https://lobste.rs/
 
 # Elsewhere
 GitHub         #social  https://github.com/
 CodePen        #social  https://codepen.io/
 StackOverflow  #social  https://stackoverflow.com/
+
+% picture apod: https://navplace.com/designs/tiles/pictures/apod.webp

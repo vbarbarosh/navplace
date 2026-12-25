@@ -1,18 +1,20 @@
 % design: cards
-% title: Link Collection
-% subtitle: Tools and references for every day
+% title: The Design Drawer
+% subtitle: Colours, type, icons and photos for a new page
 
-# Development
-GitHub             https://github.com/
-MDN Web Docs       https://developer.mozilla.org/
-Stack Overflow     https://stackoverflow.com/
-CodePen            https://codepen.io/
+# Colour
+Coolors            https://coolors.co/
+Happy Hues         https://www.happyhues.co/
+Realtime Colors    https://www.realtimecolors.com/
 
-# Design
-Figma              https://www.figma.com/
-Dribbble           https://dribbble.com/
+# Type
+Google Fonts       https://fonts.google.com/
+Fontshare          https://www.fontshare.com/
 
-# Productivity
-Notion             https://www.notion.so/
-Trello             https://trello.com/
-Google Calendar    https://calendar.google.com/
+# Icons
+Lucide             https://lucide.dev/
+Phosphor           https://phosphoricons.com/
+
+# Photos
+Unsplash           https://unsplash.com/
+Pexels             https://www.pexels.com/

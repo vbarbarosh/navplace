@@ -1,20 +1,36 @@
 % design: bookshelf
 % title: The Reading Room
 
-# Reference
-MDN Web Docs       https://developer.mozilla.org/
-Wikipedia          https://en.wikipedia.org/
-Wiktionary         https://en.wiktionary.org/
-DevDocs            https://devdocs.io/
-Stack Overflow     https://stackoverflow.com/
-Can I use          https://caniuse.com/
-Regex101           https://regex101.com/
-Explain shell      https://explainshell.com/
+# Novels
+Frankenstein        https://www.gutenberg.org/ebooks/84
+Treasure Island     https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island
+Emma                https://standardebooks.org/ebooks/jane-austen/emma
+The Great Gatsby    https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby
+Middlemarch         https://www.gutenberg.org/ebooks/145
+Anna Karenina       https://standardebooks.org/ebooks/leo-tolstoy/anna-karenina/constance-garnett
+Dracula             https://standardebooks.org/ebooks/bram-stoker/dracula
+Robinson Crusoe     https://standardebooks.org/ebooks/daniel-defoe/the-life-and-adventures-of-robinson-crusoe
+Moby Dick           https://www.gutenberg.org/ebooks/2701
+War and Peace       https://standardebooks.org/ebooks/leo-tolstoy/war-and-peace/louise-maude_aylmer-maude
+Kim                 https://standardebooks.org/ebooks/rudyard-kipling/kim
+Little Women        https://standardebooks.org/ebooks/louisa-may-alcott/little-women
+Don Quixote         https://www.gutenberg.org/ebooks/996
+The Moonstone       https://standardebooks.org/ebooks/wilkie-collins/the-moonstone
+Candide             https://standardebooks.org/ebooks/voltaire/candide/the-modern-library
 
-# Books
-Project Gutenberg  https://www.gutenberg.org/
-Open Library       https://openlibrary.org/
-Standard Ebooks    https://standardebooks.org/
-Goodreads          https://www.goodreads.com/
-Internet Archive   https://archive.org/
-LibriVox           https://librivox.org/
+# Code
+HTML for People     https://htmlforpeople.com/
+Pro Git             https://git-scm.com/book
+The Rust Book       https://doc.rust-lang.org/book/
+Shape Up            https://basecamp.com/shapeup
+A Byte of Python    https://python.swaroopch.com/
+Every Layout        https://every-layout.dev/
+Go by Example       https://gobyexample.com/
+OSTEP               https://pages.cs.wisc.edu/~remzi/OSTEP/
+Dive Into HTML5     https://diveinto.html5doctor.com/
+The SRE Book        https://sre.google/books/
+Nature of Code      https://natureofcode.com/
+Getting Real        https://basecamp.com/gettingreal
+Eloquent JS         https://eloquentjavascript.net/
+Beej's Guides       https://beej.us/guide/
+Algorithms          https://algs4.cs.princeton.edu/home/

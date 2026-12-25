@@ -3,16 +3,18 @@
 
 # Watch
 Panda Cam         @panda-cam https://nationalzoo.si.edu/webcams/panda-cam
-Jelly Cam         @jelly-cam https://www.montereybayaquarium.org/animals/live-cams/jelly-cam
+Jelly Cam         @jelly-cam https://www.montereybayaquarium.org/cams-videos/live-cams/jelly-cam
 Bear Cam          @bear-cam https://explore.org/livecams/brown-bears/brown-bear-salmon-cam-brooks-falls
+Otter Cam         @otter-cam https://www.montereybayaquarium.org/cams-videos/live-cams/sea-otter-cam
 
 # Play
 Song Maker        @song-maker https://musiclab.chromeexperiments.com/Song-Maker/
 Quick, Draw!      @quick-draw https://quickdraw.withgoogle.com/
 AutoDraw          @autodraw https://www.autodraw.com/
+Blob Opera        @blob-opera https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw
 
 # Learn
-Spot the Station  @spot-the-station https://spotthestation.nasa.gov/
+Spot the Station  @spot-the-station https://www.nasa.gov/spot-the-station/
 NASA Kids' Club   @nasa-kids-club https://www.nasa.gov/learning-resources/nasa-kids-club/
 Elephants         @elephants https://kids.nationalgeographic.com/animals/mammals/facts/african-elephant
 Dino Directory    @dino-directory https://www.nhm.ac.uk/discover/dino-directory.html
@@ -20,9 +22,11 @@ Dino Directory    @dino-directory https://www.nhm.ac.uk/discover/dino-directory.
 % picture panda-cam: https://navplace.com/designs/kids/pictures/panda-cam.webp
 % picture jelly-cam: https://navplace.com/designs/kids/pictures/jelly-cam.webp
 % picture bear-cam: https://navplace.com/designs/kids/pictures/bear-cam.webp
+% picture otter-cam: https://navplace.com/designs/kids/pictures/otter-cam.webp
 % picture song-maker: https://navplace.com/designs/kids/pictures/song-maker.webp
 % picture quick-draw: https://navplace.com/designs/kids/pictures/quick-draw.webp
 % picture autodraw: https://navplace.com/designs/kids/pictures/autodraw.webp
+% picture blob-opera: https://navplace.com/designs/kids/pictures/blob-opera.webp
 % picture spot-the-station: https://navplace.com/designs/kids/pictures/spot-the-station.webp
 % picture nasa-kids-club: https://navplace.com/designs/kids/pictures/nasa-kids-club.webp
 % picture elephants: https://navplace.com/designs/kids/pictures/elephants.webp

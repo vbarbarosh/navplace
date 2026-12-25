@@ -1,10 +1,17 @@
 % design: terminal
 % title: ~/links
 
+Hacker News     https://news.ycombinator.com/
+
 # code
 GitHub          https://github.com/
 GitLab          https://gitlab.com/
 Codeberg        https://codeberg.org/
+
+# code | packages
+npm             https://www.npmjs.com/
+crates.io       https://crates.io/
+PyPI            https://pypi.org/
 
 # docs
 MDN Web Docs    https://developer.mozilla.org/
@@ -16,3 +23,4 @@ Git book        https://git-scm.com/book
 Grafana         https://grafana.com/
 Sentry          https://sentry.io/
 Docker Hub      https://hub.docker.com/
+Cloudflare      https://dash.cloudflare.com/

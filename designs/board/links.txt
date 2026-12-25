@@ -1,20 +1,20 @@
 % design: board
 % title: Departures
 
-# Stay
-Booking            https://www.booking.com/
-Airbnb             https://www.airbnb.com/
+# A1
+Lisbon        https://www.visitlisboa.com/
+Copenhagen    https://www.visitcopenhagen.com/
+Vienna        https://www.wien.info/
 
-# Fly
-Skyscanner         https://www.skyscanner.net/
-Google Flights     https://www.google.com/travel/flights
+# B2
+New York      https://www.nyctourism.com/
+Montreal      https://www.mtl.org/
 
-# Rail
-Seat 61            https://www.seat61.com/
-Rome2Rio           https://www.rome2rio.com/
+# C3
+Tokyo         https://www.gotokyo.org/
+Seoul         https://english.visitseoul.net/
+Singapore     https://www.visitsingapore.com/
 
-# Maps
-OpenStreetMap      https://www.openstreetmap.org/
-
-# Guide
-Wikivoyage         https://www.wikivoyage.org/
+# D4
+Cape Town     https://www.capetown.travel/
+Sydney        https://www.sydney.com/

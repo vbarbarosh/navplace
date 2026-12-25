@@ -1,18 +1,19 @@
 % design: github
 
 # Runtimes
-Node.js      https://github.com/nodejs/node
-Deno         https://github.com/denoland/deno
-Bun          https://github.com/oven-sh/bun
+Node.js      https://nodejs.org/docs/latest/api/
+Deno         https://docs.deno.com/
+Bun          https://bun.sh/docs
 
 # Frameworks
-Vue          https://github.com/vuejs/core
-React        https://github.com/facebook/react
-Svelte       https://github.com/sveltejs/svelte
-Express      https://github.com/expressjs/express
+Vue          https://vuejs.org/guide/
+React        https://react.dev/reference/react
+Svelte       https://svelte.dev/docs
 
-# Tools
-Vite         https://github.com/vitejs/vite
-ESLint       https://github.com/eslint/eslint
+# Tools | Build
+Vite         https://vite.dev/config/
+ESLint       https://eslint.org/docs/latest/
+
+# Tools | Test
+Playwright   https://playwright.dev/docs/intro
 Puppeteer    https://github.com/puppeteer/puppeteer
-FFmpeg       https://github.com/FFmpeg/FFmpeg

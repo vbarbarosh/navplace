@@ -1,5 +1,5 @@
 % design: google-chrome
-% title: New Tab
+% title: Hello, Jane
 
 YouTube      https://www.youtube.com/
 Gmail        https://mail.google.com/
@@ -9,3 +9,8 @@ Calendar     https://calendar.google.com/
 Photos       https://photos.google.com/
 Translate    https://translate.google.com/
 News         https://news.google.com/
+Earth today  @earth https://epic.gsfc.nasa.gov/
+Moon today   @moon https://science.nasa.gov/moon/daily-moon-guide/
+
+% picture earth: https://navplace.com/designs/google-chrome/pictures/earth.webp
+% picture moon: https://navplace.com/designs/google-chrome/pictures/moon.webp

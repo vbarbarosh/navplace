@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="A page with a pencil">
+    <rect width="32" height="32" rx="7" fill="#2F6B5E"/>
+    <path d="M8 10h11M8 16h7M8 22h5" stroke="#CFE4EA" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="m16.5 24.5.8-3.8 7.4-7.4a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7l-7.4 7.4z" fill="#F6C9A4"/>
+</svg>
