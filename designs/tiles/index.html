@@ -61,10 +61,12 @@ function main()
         update: (v, {item = null} = {}) => refresh(v, item),
     });
 
-    // The link under the mouse is the one Enter opens: one mark on the page, not two
+    // The link under the mouse is the one Enter opens: one mark on the page, not two. Only a mouse that
+    // moved picks: when the page scrolls under a resting one, Safari sends a move of no distance
     document.addEventListener('pointermove', function (event) {
         const link = event.target.closest('.link');
-        if (link && (event.pointerType === 'mouse')) {
+        const is_moved = (event.movementX !== 0) || (event.movementY !== 0);
+        if (link && is_moved && (event.pointerType === 'mouse')) {
             navplace.current_set?.(links.indexOf(link));
         }
     });
