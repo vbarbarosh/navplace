@@ -5,6 +5,8 @@ change is in `git log`.
 
 ## Unreleased
 
+* After Tab, the arrow keys go on from the link that has the focus, and Enter
+  opens the link they chose. Before, it opened the link Tab had stopped at.
 * The arrow keys, ← and → too, go to the link on their side in every design.
   Before, ↓ went to the next link of the list, which often stood to the right.
 * A new design, `profile`: your picture, `% picture avatar:`, and `#social`
