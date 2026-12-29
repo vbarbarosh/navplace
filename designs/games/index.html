@@ -12,12 +12,26 @@
 <div class="page">
 
     <header>
-        <h1>Games</h1>
-        <input id="search" type="search" placeholder="Find a game…" autocomplete="off" spellcheck="false" aria-label="Search">
+        <div class="brand">
+            <img src="background/gamepad.webp" alt="">
+            <h1>Games</h1>
+        </div>
+        <label class="find">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7"></circle>
+                <path d="M16 16l5 5"></path>
+            </svg>
+            <input id="search" type="search" placeholder="Find a game…" autocomplete="off" spellcheck="false" aria-label="Find a game">
+        </label>
         <span data-theme-switch></span>
     </header>
 
     <main id="main"></main>
+
+    <footer>
+        <span><kbd>↑</kbd><kbd>↓</kbd> Choose</span>
+        <span><kbd>Enter</kbd> Play</span>
+    </footer>
 </div>
 
 <script src="/lib/navplace.js"></script>
@@ -28,6 +42,8 @@ function main()
 {
     const input = document.getElementById('search');
     const main_element = document.getElementById('main');
+    const header = document.querySelector('header');
+    const title = document.querySelector('h1');
 
     // The card of each game, by what its line says: a search, or the file read again, puts the same
     // cards back, their pictures loaded
@@ -43,6 +59,13 @@ function main()
         update: (items, {item = null} = {}) => refresh(items, item),
     });
 
+    // Keep the search and theme controls legible when the covers pass under them
+    window.addEventListener('scroll', refresh_header);
+    refresh_header();
+
+    // A new search selects the first match, even halfway down a long wall
+    input.addEventListener('input', () => window.scrollTo(0, 0));
+
     // The game under the mouse is the one Enter opens: one mark on the page, not two. Only a mouse that
     // moved picks: when the page scrolls under a resting one, Safari sends a move of no distance
     document.addEventListener('pointermove', function (event) {
@@ -53,11 +76,15 @@ function main()
         }
     });
 
+    function refresh_header() {
+        header.classList.toggle('is-scrolled', window.scrollY > 0);
+    }
+
     // `item`: the game ↑ and ↓ chose (lib/navplace.js), the one Enter opens
     function refresh(items, item) {
         const is_search = !!input.value.trim();
 
-        // A search shows all it finds in one wall, the game Enter opens the biggest
+        // A search brings the matches together, with the first one ready to play
         const groups = is_search ? [['', items]] : Array.from(items_group_by_section(items));
         const walked = groups.flatMap(v => v[1]);
 
@@ -68,6 +95,7 @@ function main()
             return;
         }
 
+        title.title = title.textContent;
         cards = cards_from_items(walked, is_search);
         const card_by_item = new Map(walked.map((v, i) => [v, cards[i]]));
         main_element.replaceChildren(...groups.flatMap((v, i) => make_group(v[0], v[1].map(vv => card_by_item.get(vv)), i > 0)));
@@ -83,8 +111,15 @@ function main()
     }
 
     function refresh_mark(item) {
+        const card = cards[drawn.indexOf(item)];
         document.querySelector('.np-current')?.classList.remove('np-current');
-        cards[drawn.indexOf(item)]?.classList.add('np-current');
+        card?.classList.add('np-current');
+
+        // After Tab the browser gives Enter to the focused link or button. Keep it on the
+        // chosen game when the arrows move the mark, leaving a typing cursor in the search.
+        if (document.activeElement?.matches('.game, .np-theme-switch')) {
+            card?.focus({preventScroll: true});
+        }
     }
 
     function items_group_by_section(items) {
@@ -135,8 +170,15 @@ function main()
         out.title = item.label;
         const words = document.createElement('span');
         words.className = 'words';
-        words.append(make_text('span', 'name', item.label), make_text('span', 'from', item.namespaces.join(' · ')));
+
+        // The entire cover is one link, including the Play button
+        const play = document.createElement('span');
+        play.className = 'play';
+        play.setAttribute('aria-hidden', 'true');
+        play.append(make_text('span', '', 'Play'));
+        words.append(make_text('span', 'name', item.label), make_text('span', 'from', item.namespaces.join(' · ')), play);
         out.append(make_picture(item), words);
+        out.addEventListener('focus', () => navplace.current_set?.(cards.indexOf(out)));
         out.addEventListener('click', function (event) {
             navplace.navigate(drawn[cards.indexOf(out)], event);
         });
