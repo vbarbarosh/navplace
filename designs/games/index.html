@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- A wall of games: a picture for each, the first the biggest, and a row of small ones for each group after the first -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Games | NavPlace</title>
+    <script src="/lib/theme_switch.js"></script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+    <header>
+        <h1>Games</h1>
+        <input id="search" type="search" placeholder="Find a game…" autocomplete="off" spellcheck="false" aria-label="Search">
+        <span data-theme-switch></span>
+    </header>
+
+    <main id="main"></main>
+</div>
+
+<script src="/lib/navplace.js"></script>
+<script>
+main();
+
+function main()
+{
+    const input = document.getElementById('search');
+    const main_element = document.getElementById('main');
+
+    // The card of each game, by what its line says: a search, or the file read again, puts the same
+    // cards back, their pictures loaded
+    const card_by_line = new Map();
+
+    // The games on the page in the order ↑ and ↓ walk them, and the card of each
+    let drawn = [];
+    let cards = [];
+
+    navplace({
+        input: input,
+        meta: {title: 'h1'},
+        update: (items, {item = null} = {}) => refresh(items, item),
+    });
+
+    // The game under the mouse is the one Enter opens: one mark on the page, not two. Only a mouse that
+    // moved picks: when the page scrolls under a resting one, Safari sends a move of no distance
+    document.addEventListener('pointermove', function (event) {
+        const card = event.target.closest('.game');
+        const is_moved = (event.movementX !== 0) || (event.movementY !== 0);
+        if (card && is_moved && (event.pointerType === 'mouse')) {
+            navplace.current_set?.(cards.indexOf(card));
+        }
+    });
+
+    // `item`: the game ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    function refresh(items, item) {
+        const is_search = !!input.value.trim();
+
+        // A search shows all it finds in one wall, the game Enter opens the biggest
+        const groups = is_search ? [['', items]] : Array.from(items_group_by_section(items));
+        const walked = groups.flatMap(v => v[1]);
+
+        // The same games as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        const is_drawn = (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i]);
+        if (walked.length && is_drawn && (is_search === main_element.classList.contains('is-search'))) {
+            refresh_mark(item);
+            return;
+        }
+
+        cards = cards_from_items(walked, is_search);
+        const card_by_item = new Map(walked.map((v, i) => [v, cards[i]]));
+        main_element.replaceChildren(...groups.flatMap((v, i) => make_group(v[0], v[1].map(vv => card_by_item.get(vv)), i > 0)));
+        main_element.classList.toggle('is-search', is_search);
+        if (!items.length) {
+            main_element.replaceChildren(make_text('p', 'empty', is_search ? 'Nothing found' : 'No links yet'));
+        }
+        drawn = walked;
+        refresh_mark(item);
+
+        // ↑ ↓ and Enter walk the games in the order they stand on the page
+        navplace.order_set?.(walked);
+    }
+
+    function refresh_mark(item) {
+        document.querySelector('.np-current')?.classList.remove('np-current');
+        cards[drawn.indexOf(item)]?.classList.add('np-current');
+    }
+
+    function items_group_by_section(items) {
+        const out = new Map();
+        for (const item of items) {
+            const section = item.namespaces.join(' · ');
+            out.set(section, [...(out.get(section) ?? []), item]);
+        }
+        return out;
+    }
+
+    function cards_from_items(items, is_search) {
+        const out = new Set();
+        for (const item of items) {
+            const line = JSON.stringify([item.label, item.href, item.image_url, item.icon_url, item.namespaces]);
+            // The same line twice in the file is two cards
+            if (!card_by_line.has(line) || out.has(card_by_line.get(line))) {
+                card_by_line.set(line, make_card(item));
+            }
+            out.add(card_by_line.get(line));
+        }
+        // With nothing typed these are all the games: a card of a line the file no longer has is let go
+        if (!is_search) {
+            for (const [line, card] of card_by_line) {
+                if (!out.has(card)) {
+                    card_by_line.delete(line);
+                }
+            }
+        }
+        return Array.from(out);
+    }
+
+    // The first group is the wall; each one after it a row of small cards under its name
+    function make_group(heading, elements, is_small) {
+        const games = document.createElement('div');
+        games.className = is_small ? 'games is-small' : 'games is-wall';
+        games.append(...elements);
+        return heading ? [make_text('h2', '', heading), games] : [games];
+    }
+
+    // The links file is not trusted: its text enters as text or a set attribute, never as HTML
+    function make_card(item) {
+        const out = document.createElement('a');
+        out.className = 'game';
+        out.href = item.href;
+
+        // A name too long for its card is cut: its full text is in the title
+        out.title = item.label;
+        const words = document.createElement('span');
+        words.className = 'words';
+        words.append(make_text('span', 'name', item.label), make_text('span', 'from', item.namespaces.join(' · ')));
+        out.append(make_picture(item), words);
+        out.addEventListener('click', function (event) {
+            navplace.navigate(drawn[cards.indexOf(out)], event);
+        });
+        return out;
+    }
+
+    // A game's own picture fills its card; without one, or when it does not load, the site's icon
+    // lies in the middle
+    function make_picture(item) {
+        const out = document.createElement('img');
+        out.alt = '';
+        out.className = item.image_url ? 'picture' : 'icon';
+        out.addEventListener('error', function () {
+            if (out.className === 'picture') {
+                out.className = 'icon';
+                out.src = item.icon_url;
+            }
+            else {
+                out.hidden = true;
+            }
+        });
+        out.src = item.image_url ?? item.icon_url;
+        return out;
+    }
+
+    function make_text(tag, name, text) {
+        const out = document.createElement(tag);
+        out.className = name;
+        out.textContent = text;
+        return out;
+    }
+}
+</script>
+</body>
+</html>

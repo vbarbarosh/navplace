@@ -1,0 +1,402 @@
+/* A wall of games over a land of plastic toys: a day in the light theme, a night in the dark one. */
+
+/* -------- COLOURS: light on :root, dark on :root[data-theme="dark"] (/lib/theme_switch.js) -------- */
+:root {
+    color-scheme: light;
+    /* The sky, until its picture is there */
+    --bg: #00b9f6;
+    --text: #10264a;
+    --soft: #2b4a78;
+    --line: rgba(16, 38, 74, .22);
+    /* Under words that stand on the scenery: the search, the name of a group */
+    --field: rgba(255, 255, 255, .86);
+    /* Around the game Enter opens: a line, and a thin one inside it that parts it from the picture */
+    --ring: #ff4f38;
+    --ring-inside: #ffffff;
+    /* A card while its picture loads, and one that has none */
+    --card: #3f6ea8;
+    --land: url(background/day.webp);
+    --clouds: url(background/day-clouds.webp);
+    --moon: none 0 0 / 0;
+    --np-switch-bg: var(--field);
+    --np-switch-fg: var(--soft);
+    --np-switch-border: var(--line);
+    --np-scrollbar-thumb: #2a7d33;
+    --np-scrollbar-track: #b9e8a4;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #3438a1;
+    --text: #ffffff;
+    --soft: #c3c6f2;
+    --line: rgba(255, 255, 255, .26);
+    --field: rgba(18, 17, 58, .80);
+    --ring: #ffd35c;
+    --ring-inside: #17193f;
+    --card: #35327a;
+    --land: url(background/night.webp);
+    --clouds: url(background/night-clouds.webp);
+    /* The moon in its glow, both round one middle */
+    --moon: url(background/moon.webp) calc(50% + 60px) 6px / 84px no-repeat, radial-gradient(closest-side, rgba(255, 238, 196, .36) 22%, rgba(255, 238, 196, .17) 45%, rgba(255, 238, 196, .05) 72%, rgba(255, 238, 196, 0)) calc(50% + 60px) -132px / 360px 360px no-repeat;
+    --np-scrollbar-thumb: #7f7de0;
+    --np-scrollbar-track: #26287a;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+}
+
+/* -------- THE SCENERY: it stands still behind the games, only its clouds move -------- */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+}
+
+/* A window wider than the picture loses more of the sky than of the meadow */
+body::before {
+    inset: 0;
+    background: var(--moon), var(--land) center 62% / cover no-repeat;
+}
+
+/* The strip of clouds twice, side by side: when the first has gone by, the second stands in its place */
+body::after {
+    inset: 0 0 auto -1536px;
+    height: 176px;
+    background: var(--clouds) 0 0 / 1536px 176px repeat-x;
+    animation: drift 240s linear infinite;
+}
+
+@keyframes drift {
+    to { transform: translateX(1536px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
+}
+
+/* -------- THE PAGE -------- */
+.page {
+    --top: 88px;
+    --gap: 16px;
+    --side: 40px;
+    --end: 28px;
+    /* No wider than leaves three rows of the wall whole in the window: four cards of 16:9 in each */
+    max-width: max(1330px, calc((100vh - var(--top) - 2 * var(--gap) - var(--end)) / 3 * 16 / 9 * 4 + 3 * var(--gap) + 2 * var(--side)));
+    margin: 0 auto;
+    padding: 0 var(--side) var(--end);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: var(--top);
+    padding: 16px 0;
+}
+
+h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    /* A long title passes over clouds and the moon */
+    text-shadow: 0 0 4px var(--bg), 0 0 12px var(--bg);
+}
+
+#search {
+    width: 280px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    outline: 0;
+    background: var(--field);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+#search:focus {
+    border-color: var(--soft);
+}
+
+#search::placeholder {
+    color: var(--soft);
+    opacity: 1;
+}
+
+/* The browser's own cross is blue in both themes */
+#search::-webkit-search-cancel-button {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--soft);
+    clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%);
+    cursor: pointer;
+}
+
+.np-theme-switch {
+    width: 40px;
+    height: 40px;
+}
+
+/* -------- THE WALL: the first group of the file, its first game as large as four others -------- */
+.games {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.is-wall .game:first-child {
+    grid-area: span 2 / span 2;
+    /* The two rows and the gap between them are a little higher than 16:9 */
+    align-self: stretch;
+}
+
+/* With three games or fewer the wall has the columns that leave no empty place; what a search finds
+   keeps its size, however few */
+main:not(.is-search) .is-wall:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+main:not(.is-search) .is-wall:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+main:not(.is-search) .is-wall:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+main:not(.is-search) .is-wall .game:first-child:nth-last-child(-n+2) {
+    grid-area: auto;
+}
+
+main:not(.is-search) .is-wall .game:only-child {
+    max-height: calc(100vh - var(--top) - var(--end));
+}
+
+.game {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: var(--card);
+    box-shadow: 0 2px 10px rgba(10, 12, 40, .28);
+    color: #ffffff;
+    text-decoration: none;
+    scroll-margin: 24px;
+}
+
+/* -------- THE GROUPS AFTER THE FIRST: small cards under their name -------- */
+h2 {
+    width: fit-content;
+    margin: 18px 0 10px;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: var(--field);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+.games.is-small {
+    grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+}
+
+/* Two small ones stand under one of the wall */
+@media (min-width: 1480px) {
+    .games.is-small {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+}
+
+/* -------- A GAME -------- */
+
+/* The one ↑ and ↓ chose, or the mouse is on (lib/navplace.js); Enter opens it */
+.game.np-current {
+    outline: 4px solid var(--ring);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--ring-inside);
+}
+
+.game:focus-visible {
+    outline: 4px solid #1299da;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffffff;
+}
+
+.picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* A shade under the words, whatever the picture is there */
+.game::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(rgba(8, 10, 16, 0), rgba(8, 10, 16, .82));
+}
+
+.icon {
+    position: absolute;
+    inset: 0 0 12%;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    margin: auto;
+    padding: 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    /* The plate is light in both themes: an icon with a version for each shows its light one */
+    color-scheme: light;
+    object-fit: contain;
+}
+
+.words {
+    position: absolute;
+    inset: auto 20px 16px 22px;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.name {
+    flex: none;
+    max-width: 100%;
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: clamp(16px, 5.2cqi, 22px);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.is-wall .game:first-child .name {
+    font-size: clamp(19px, 4.1cqi, 34px);
+}
+
+/* At rest a game stands under the name of its group; what a search finds says it on the card */
+.from {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 15px;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.is-search .from {
+    display: block;
+}
+
+/* The section keeps a part of the row beside the longest name */
+.is-search .name {
+    max-width: 72%;
+}
+
+.is-small .words {
+    inset: auto 10px 8px 11px;
+}
+
+.is-small .name {
+    font-size: 15px;
+    font-weight: 600;
+    -webkit-line-clamp: 1;
+}
+
+.is-small .icon {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.empty {
+    width: fit-content;
+    margin: 12px 0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--field);
+    font-size: 16px;
+}
+
+/* -------- A NARROWER WINDOW: three in a row -------- */
+@media (max-width: 1179px) {
+    .games {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* -------- A PHONE: the first game across, the others two in a row -------- */
+@media (max-width: 640px) {
+    .page {
+        --gap: 12px;
+        --side: 16px;
+        --end: 20px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        padding: 14px 0;
+    }
+
+    #search {
+        order: 1;
+        width: 100%;
+    }
+
+    .games,
+    .games.is-small,
+    main:not(.is-search) .is-wall:has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main:not(.is-search) .is-wall:has(> :nth-child(2):last-child) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .is-wall .game:first-child {
+        grid-area: auto / span 2;
+    }
+
+    .words {
+        inset: auto 12px 10px 13px;
+    }
+}

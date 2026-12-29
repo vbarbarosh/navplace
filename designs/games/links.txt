@@ -1,0 +1,28 @@
+% design: games
+% title: The Arcade
+
+Slow Roads   @slow-roads https://slowroads.io/
+Lander       @lander https://ehmorris.com/lander/
+Townscaper   @townscaper https://oskarstalberg.com/Townscaper/
+
+# Classics
+Chess        @chess https://lichess.org/
+Tetris       @tetris https://play.tetris.com/
+Billiards    @billiards https://tailuge.github.io/billiards/
+Pinball      @pinball https://pinball.alula.me/
+Snake        @snake https://playsnake.org/
+Breakout     @breakout https://elgoog.im/breakout/
+Asteroids    @asteroids https://freeasteroids.org/
+A Dark Room  @a-dark-room https://adarkroom.doublespeakgames.com/
+
+% picture slow-roads: https://navplace.com/designs/games/pictures/slow-roads.webp
+% picture lander: https://navplace.com/designs/games/pictures/lander.webp
+% picture townscaper: https://navplace.com/designs/games/pictures/townscaper.webp
+% picture chess: https://navplace.com/designs/games/pictures/chess.webp
+% picture tetris: https://navplace.com/designs/games/pictures/tetris.webp
+% picture billiards: https://navplace.com/designs/games/pictures/billiards.webp
+% picture pinball: https://navplace.com/designs/games/pictures/pinball.webp
+% picture snake: https://navplace.com/designs/games/pictures/snake.webp
+% picture breakout: https://navplace.com/designs/games/pictures/breakout.webp
+% picture asteroids: https://navplace.com/designs/games/pictures/asteroids.webp
+% picture a-dark-room: https://navplace.com/designs/games/pictures/a-dark-room.webp

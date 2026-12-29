@@ -340,7 +340,7 @@ How to use each one, the lines of the file it reads and the place on the design 
 | Kind | Designs |
 |---|---|
 | Launchers: a search box on top, a dense list below; best in the desktop app | `github` (the desktop default), `palette` (a command palette for the hotkey), `classic` (the embed default: the very first page, from a CodePen, with its own links), `google-chrome`, `terminal` (a command line), `board` (a departures board) |
-| Presentation: themed pages, content first | `showcase`, `tiles` (letters and a colour for each link), `profile` (a developer's profile, with pinned links), `cards` (sections as categories), `kids` (big stickers for children's sites), `recipes` (picture cards), `newspaper` (a front page), `bookshelf` (books on shelves) |
+| Presentation: themed pages, content first | `showcase`, `tiles` (letters and a colour for each link), `profile` (a developer's profile, with pinned links), `cards` (sections as categories), `kids` (big stickers for children's sites), `recipes` (picture cards), `games` (a wall of big pictures), `newspaper` (a front page), `bookshelf` (books on shelves) |
 
 ### Writing a design
 
