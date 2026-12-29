@@ -43,7 +43,7 @@ function main()
         update: (v, {item = null} = {}) => refresh_links(v, item),
     });
 
-    // `current_item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    // `current_item`: the link the arrow keys chose (lib/navplace.js), the one Enter opens
     function refresh_links(items, current_item) {
         // The links of one heading stand together under it, the headings in the order their first
         // link came: a search puts its best matches first, which would cut a heading in two
@@ -56,7 +56,8 @@ function main()
             items_by_heading.get(heading).push(item);
         }
         const shown = [...items_by_heading.values()].flat();
-        // The same links as are drawn, ↑ or ↓ moved the mark: the stickers stay as they are,
+
+        // The same links as are drawn, an arrow key moved the mark: the stickers stay as they are,
         // pictures and all, and only the mark moves
         if (shown.length && (shown.length === drawn.length) && shown.every((v, i) => v === drawn[i])) {
             for (const [i, sticker] of stickers.entries()) {
@@ -87,6 +88,7 @@ function main()
         // No link to show: a search that finds nothing is told apart from a file with no links by the search box
         empty.hidden = (shown.length > 0);
         empty.textContent = input.value.trim() ? 'Nothing found' : 'No links yet';
+
         // The arrow keys and Enter go by the links as they stand on the page
         navplace.order_set?.(shown);
     }

@@ -57,7 +57,7 @@ function main()
             </div>
         `,
         data: function () {
-            // current: the link ↑ ↓ moved to, kept by the runtime; Enter opens it
+            // current: the link the arrow keys moved to, kept by the runtime; Enter opens it
             // empty_text: what the page says when it has no link to show
             // failed_icons: true under the address of an icon that could not be loaded
             // failed_pictures: the same for a link's own picture; its icon then takes the circle
@@ -89,7 +89,7 @@ function main()
                 }
                 return (String(item.label).match(/[\p{L}\p{N}]/u)?.[0] ?? '?').toUpperCase();
             },
-            // The runtime's links, each time they change: after a search and after ↑ ↓
+            // The runtime's links, each time they change: after a search and after an arrow key
             refresh_items: function (items, {current} = {}) {
                 this.items.splice(0, this.items.length, ...items);
                 this.current = current ?? 0;

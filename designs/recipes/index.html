@@ -45,7 +45,8 @@ function main()
     // The number each link got when it was first drawn, one after another: the colour behind its
     // picture comes from it, so neighbours differ and a link keeps its colour wherever a search puts it
     const number_by_item = new Map();
-    // The runtime's current link: ↑ ↓ and Enter are its own
+
+    // The runtime's current link: the arrow keys and Enter are its own
     let current_item = null;
 
     navplace({
@@ -67,7 +68,8 @@ function main()
             matches.forEach((v, i) => number_by_item.set(v, i));
         }
         const shown = section ? matches.filter(v => v.namespaces.includes(section)) : matches.slice();
-        // The same links as are drawn, ↑ or ↓ moved the mark: the cards stay as they are, pictures
+
+        // The same links as are drawn, an arrow key moved the mark: the cards stay as they are, pictures
         // and all, and only the mark moves
         if (shown.length && (shown.length === drawn.length) && shown.every((v, i) => v === drawn[i])) {
             for (const [i, card] of drawn_cards.entries()) {
@@ -81,7 +83,8 @@ function main()
         // No link to show: a search that finds nothing is told apart from a file with no links by the search box
         empty.hidden = (shown.length > 0);
         empty.textContent = input.value.trim() ? 'Nothing found' : 'No links yet';
-        // ↑ ↓ and Enter walk the cards of the section picked, not the hidden ones
+
+        // The arrow keys and Enter go by the cards of the section picked, not the hidden ones
         navplace.order_set?.(shown);
     }
 

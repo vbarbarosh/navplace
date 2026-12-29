@@ -44,7 +44,7 @@ function main()
         update: (v, {item = null} = {}) => refresh_columns(v, item),
     });
 
-    // `current_item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    // `current_item`: the link the arrow keys chose (lib/navplace.js), the one Enter opens
     function refresh_columns(items, current_item) {
         // A column for each section of the file, in the order their first link came; the links
         // with no section share a column of their own, with no heading
@@ -57,7 +57,8 @@ function main()
             items_by_heading.get(heading).push(item);
         }
         const shown = [...items_by_heading.values()].flat();
-        // The same links as are drawn, ↑ or ↓ moved the mark: the page stays as it is and only
+
+        // The same links as are drawn, an arrow key moved the mark: the page stays as it is and only
         // the mark moves
         if (shown.length && (shown.length === drawn.length) && shown.every((v, i) => v === drawn[i])) {
             for (const [i, story] of stories.entries()) {
@@ -89,6 +90,7 @@ function main()
         // No link to show: a search that finds nothing is told apart from a file with no links by the search box
         empty.hidden = (shown.length > 0);
         empty.textContent = input.value.trim() ? 'Nothing found' : 'No links yet';
+
         // The arrow keys and Enter go by the stories as they stand, column by column
         navplace.order_set?.(shown);
     }

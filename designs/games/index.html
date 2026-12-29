@@ -80,7 +80,7 @@ function main()
         header.classList.toggle('is-scrolled', window.scrollY > 0);
     }
 
-    // `item`: the game ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    // `item`: the game the arrow keys chose (lib/navplace.js), the one Enter opens
     function refresh(items, item) {
         const is_search = !!input.value.trim();
 
@@ -88,7 +88,7 @@ function main()
         const groups = is_search ? [['', items]] : Array.from(items_group_by_section(items));
         const walked = groups.flatMap(v => v[1]);
 
-        // The same games as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        // The same games as are drawn, an arrow key moved the mark: only the mark moves
         const is_drawn = (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i]);
         if (walked.length && is_drawn && (is_search === main_element.classList.contains('is-search'))) {
             refresh_mark(item);

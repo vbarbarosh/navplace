@@ -84,7 +84,7 @@ function main()
         avatar.textContent = title.textContent.trim().split(/\s+/).slice(0, 2).map(v => Array.from(v)[0] ?? '').join('').toUpperCase();
     }
 
-    // `item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    // `item`: the link the arrow keys chose (lib/navplace.js), the one Enter opens
     function refresh(items, item) {
         const is_search = !!input.value.trim();
 
@@ -96,7 +96,7 @@ function main()
         const groups = Array.from(Map.groupBy(listed, heading_from_item));
         const walked = [...pinned, ...groups.flatMap(v => v[1]), ...beside];
 
-        // The same links as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        // The same links as are drawn, an arrow key moved the mark: only the mark moves
         if (walked.length && (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i])) {
             refresh_mark(item);
             return;

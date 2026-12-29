@@ -71,7 +71,7 @@ function main()
         }
     });
 
-    // `item`: the link ↑ and ↓ chose (lib/navplace.js), the one Enter opens
+    // `item`: the link the arrow keys chose (lib/navplace.js), the one Enter opens
     function refresh(items, item) {
         const is_search = !!input.value.trim();
         const groups = Array.from(Map.groupBy(is_search ? items : items.filter(v => !is_social(v)), heading_from_item));
@@ -81,7 +81,7 @@ function main()
         // them with the rest it finds
         const walked = is_search ? shown : [...shown, ...items.filter(is_social)];
 
-        // The same links as are drawn, ↑ or ↓ moved the mark: only the mark moves
+        // The same links as are drawn, an arrow key moved the mark: only the mark moves
         if (walked.length && (walked.length === drawn.length) && walked.every((v, i) => v === drawn[i])) {
             refresh_mark(item);
             return;
