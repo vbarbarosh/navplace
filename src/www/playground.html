@@ -1740,7 +1740,7 @@ async function main()
     // A draft may be a sample nobody has touched, a design picked and left: the design's sample is
     // loaded anew, the site's own may have changed since
     const is_draft_sample = (draft !== null) && text_is_sample(draft);
-    const sample_first = ((draft === null) || is_draft_sample) ? await sample_load(is_draft_sample ? (parse(draft).meta.design || 'classic') : 'showcase') : null;
+    const sample_first = ((draft === null) || is_draft_sample) ? await sample_load(is_draft_sample ? design_from_text(draft) : 'showcase') : null;
     editor.value = sample_first ?? draft ?? '';
     if (sample_first) {
         sample_keep(sample_first);
@@ -1750,16 +1750,20 @@ async function main()
     }
     refresh_tab();
     await designs_loaded;
-    refresh_text();
     // A link here with ?design=<name>, the home page's designs: the tab shows the draft in that
     // design, picked as the list picks it but not saved, and keeps it: several such tabs, opened
     // side by side, each show their own. The address keeps the name while the tab keeps the
     // design, so a reload shows the same; it loses it once the visitor chooses another design here
     const design_asked = new URLSearchParams(location.search).get('design');
+    // Picked before the preview is drawn the first time: with two pages asked for one right after the
+    // other, Safari can stay on the first
+    if (designs?.includes(design_asked) && (design_from_text(editor.value) !== design_asked)) {
+        await design_pick(design_asked, false);
+    }
+    else {
+        refresh_text();
+    }
     if (design_asked !== null) {
-        if (designs?.includes(design_asked) && (text_design !== design_asked)) {
-            await design_pick(design_asked, false);
-        }
         if (text_design === design_asked) {
             design_pinned = design_asked;
             draft_seen = draft_load();
@@ -3944,6 +3948,17 @@ function sizes_save(sizes)
         localStorage.removeItem('navplace.playground.split');
     }
     catch {
+    }
+}
+
+// The design the text names, `classic` when it names none; null when the text does not parse
+function design_from_text(text)
+{
+    try {
+        return parse(text).meta.design || 'classic';
+    }
+    catch {
+        return null;
     }
 }
 
