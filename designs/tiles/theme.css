@@ -276,6 +276,8 @@ h2 {
     padding: 5px;
     border-radius: 9px;
     background: var(--plate);
+    /* The plate is light in both themes: an icon with a version for each shows its light one */
+    color-scheme: light;
     object-fit: contain;
     opacity: 0;
 }

@@ -236,6 +236,8 @@ h1 {
     display: block;
     width: 30px;
     height: 30px;
+    /* The plate is light in both themes: an icon with a version for each shows its light one */
+    color-scheme: light;
     object-fit: contain;
 }
 

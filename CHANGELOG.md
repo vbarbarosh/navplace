@@ -13,6 +13,8 @@ change is in `git log`.
   and what to do.
 * A link to a page shows that page's own icon, and its site's when the page has
   none.
+* In the dark theme `bookshelf`, `kids` and `recipes` show every icon. Before,
+  one that turns white in the dark was white on a white plate.
 * A site's new icon shows the next day. Before, the first icon found was kept
   for good.
 * A new design, `tiles`: letters and a colour for each link, its own icon when
