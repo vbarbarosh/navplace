@@ -112,8 +112,12 @@ function main()
 
     function refresh_mark(item) {
         const card = cards[drawn.indexOf(item)];
-        document.querySelector('.np-current')?.classList.remove('np-current');
-        card?.classList.add('np-current');
+
+        // Every card and not only the marked one: one that had the mark when a search took it off the
+        // page comes back with it
+        for (const v of cards) {
+            v.classList.toggle('np-current', v === card);
+        }
 
         // After Tab the browser gives Enter to the focused link or button. Keep it on the
         // chosen game when the arrows move the mark, leaving a typing cursor in the search.
