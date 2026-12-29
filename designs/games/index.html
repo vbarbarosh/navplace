@@ -29,7 +29,7 @@
     <main id="main"></main>
 
     <footer>
-        <span><kbd>↑</kbd><kbd>↓</kbd> Choose</span>
+        <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Choose</span>
         <span><kbd>Enter</kbd> Play</span>
     </footer>
 </div>
@@ -49,7 +49,7 @@ function main()
     // cards back, their pictures loaded
     const card_by_line = new Map();
 
-    // The games on the page in the order ↑ and ↓ walk them, and the card of each
+    // The games in the order they stand on the page, and the card of each
     let drawn = [];
     let cards = [];
 
@@ -106,7 +106,7 @@ function main()
         drawn = walked;
         refresh_mark(item);
 
-        // ↑ ↓ and Enter walk the games in the order they stand on the page
+        // The arrow keys and Enter go by the games as they stand on the page
         navplace.order_set?.(walked);
     }
 

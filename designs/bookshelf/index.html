@@ -94,7 +94,7 @@ function main()
         // No link to show: a search that finds nothing is told apart from a file with no links by the search box
         empty.hidden = (shown.length > 0);
         empty.textContent = input.value.trim() ? 'Nothing found' : 'No links yet';
-        // ↑ ↓ and Enter walk the books along each shelf, then on to the next
+        // The arrow keys and Enter go by the books as they stand, shelf by shelf
         navplace.order_set?.(shown);
     }
 

@@ -50,7 +50,7 @@ function main()
     let count_by_host = new Map();
     let count_by_word = new Map();
 
-    // The links drawn now, in the order ↑ and ↓ walk them, the element of each, and those beside the name
+    // The links drawn now, in the order the runtime has them, the element of each, and those beside the name
     let drawn = [];
     let links = [];
     let social_links = [];
@@ -77,7 +77,8 @@ function main()
         const groups = Array.from(Map.groupBy(is_search ? items : items.filter(v => !is_social(v)), heading_from_item));
         const shown = groups.flatMap(v => v[1]);
 
-        // At rest the links beside the name come last for ↑ and ↓. A search shows them with the rest it finds
+        // At rest the links beside the name come last: Enter opens the first of the others. A search shows
+        // them with the rest it finds
         const walked = is_search ? shown : [...shown, ...items.filter(is_social)];
 
         // The same links as are drawn, ↑ or ↓ moved the mark: only the mark moves
@@ -103,7 +104,7 @@ function main()
         links = Array.from(link_by_item.values()).concat(is_search ? [] : social_links);
         refresh_mark(item);
 
-        // ↑ ↓ and Enter walk the links in the order they stand on the page
+        // The arrow keys and Enter go by the links as they stand on the page
         navplace.order_set?.(walked);
     }
 

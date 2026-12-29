@@ -126,7 +126,7 @@ function main()
         if (shown.length) {
             section_title.hidden = (section_title.textContent === section_title_own) && !!shown[0].namespaces?.[0];
         }
-        // ↑ ↓ and Enter walk the links in the order they stand on the page
+        // The arrow keys and Enter go by the links as they stand on the page
         navplace.order_set?.(shown);
         // No link to show: a search that finds nothing is told apart from a file with no links by the search box
         const empty = document.getElementById('empty');

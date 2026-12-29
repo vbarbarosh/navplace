@@ -55,7 +55,7 @@ function main()
     // How many links of the whole file are on a site, whatever is searched
     let count_by_host = new Map();
 
-    // The links drawn now, in the order ↑ and ↓ walk them, the element of each, and those beside the name
+    // The links drawn now, in the order the runtime has them, the element of each, and those beside the name
     let drawn = [];
     let links = [];
     let social_links = [];
@@ -126,7 +126,7 @@ function main()
         links = Array.from(link_by_item.values()).concat(is_search ? [] : social_links);
         refresh_mark(item);
 
-        // ↑ ↓ and Enter walk the links in the order they stand on the page
+        // The arrow keys and Enter go by the links as they stand on the page
         navplace.order_set?.(walked);
     }
 
