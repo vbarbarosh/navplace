@@ -60,6 +60,12 @@ function main()
 
     function refresh_cards() {
         refresh_tabs();
+        // Links read again after a change of the file are new ones: they are counted from the first
+        // again, those of the other sections too, and each card keeps the colour its place gives it
+        if (matches.length && !matches.some(v => number_by_item.has(v))) {
+            number_by_item.clear();
+            matches.forEach((v, i) => number_by_item.set(v, i));
+        }
         const shown = section ? matches.filter(v => v.namespaces.includes(section)) : matches.slice();
         // The same links as are drawn, ↑ or ↓ moved the mark: the cards stay as they are, pictures
         // and all, and only the mark moves

@@ -17,3 +17,5 @@ change is in `git log`.
   for good.
 * A new design, `tiles`: letters and a colour for each link, its own icon when
   it has one. Links tagged `#social` stand beside the title.
+* `bookshelf`, `kids` and `recipes` keep each link's colour when the links file
+  changes. Before, every save gave the links other ones.

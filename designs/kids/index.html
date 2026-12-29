@@ -64,6 +64,11 @@ function main()
             }
             return;
         }
+        // Links read again after a change of the file are new ones: they are counted from the first
+        // again, and each sticker keeps the colour and the tilt its place gives it
+        if (shown.length && !shown.some(v => number_by_item.has(v))) {
+            number_by_item.clear();
+        }
         drawn = shown;
         stickers = shown.map(v => make_sticker(v, v === current_item));
         // A heading of the links file is drawn once, over its links

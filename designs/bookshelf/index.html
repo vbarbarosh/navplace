@@ -66,6 +66,11 @@ function main()
             }
             return;
         }
+        // Links read again after a change of the file are new ones: they are counted from the first
+        // again, and each book keeps the look its place gives it
+        if (shown.length && !shown.some(v => number_by_item.has(v))) {
+            number_by_item.clear();
+        }
         drawn = shown;
         books = [];
         const parts = [];
