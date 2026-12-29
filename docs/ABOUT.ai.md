@@ -16,7 +16,7 @@ NavPlace renders a plain-text list of links via three surfaces, all driven by th
 | Playground | `src/www/playground.html` on navplace.com | Its own text, kept in the browser's localStorage, sent to the design by `postMessage` |
 | Embed widget | `<script src=".../lib/embed.js" data-links="…">` | Inline `data-links` attribute on the host page |
 
-The shared parser is `lib/parse.js`. The shared filter compiler is `lib/filter1_from_spec.js`. The shared search over the links is `lib/items_search.js`. The shared runtime that wires input → filter → navigation is `lib/navplace.js`.
+The shared parser is `lib/parse.js`. The shared filter compiler is `lib/filter1_from_spec.js`. The shared search over the links is `lib/items_search.js`. The link an arrow key goes to is `lib/index_from_arrow.js`'s answer. The shared runtime that wires input → filter → navigation is `lib/navplace.js`.
 
 ## Source format (DSL)
 
@@ -167,6 +167,7 @@ lib/                   shared frontend code (parser, filter, runtime, embed)
   parse.test.js        mocha tests for the parser
   filter1_from_spec.js filter compiler (^ $ ! /)
   items_search.js      what the typed text finds among the links
+  index_from_arrow.js  the link an arrow key goes to
   navplace.js          input → filter → navigate runtime
   theme_switch.js      the light/dark switch every design loads
   embed.js             third-party embed script

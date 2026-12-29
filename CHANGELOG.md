@@ -5,10 +5,13 @@ change is in `git log`.
 
 ## Unreleased
 
+* The arrow keys, ← and → too, go to the link on their side in every design.
+  Before, ↓ went to the next link of the list, which often stood to the right.
 * A new design, `profile`: your picture, `% picture avatar:`, and `#social`
   links at the side, links tagged `#pin` as cards on top.
 * The new `games` design shows big covers in a land of toys by day and night.
-  Pick a game with ↑ and ↓ and press Enter to play the one marked in gold.
+  Pick a game with the arrow keys and press Enter to play the one marked in
+  gold.
 * A new version started while 1.4.2 ran on GNOME closed without a word. It takes
   the old one's place now.
 * When the running version does not close for the new one, the new one says so,

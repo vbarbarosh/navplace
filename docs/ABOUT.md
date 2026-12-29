@@ -185,6 +185,7 @@ Yes — MIT licensed, on GitHub.
 - **`lib/parse.js`** — the shared parser; the single source of truth for what a NavPlace document means.
 - **`lib/filter1_from_spec.js`** — the filter compiler (`^`, `$`, `!`, `/`).
 - **`lib/items_search.js`** — what the typed text finds among the links: each word an expression, each `/`-part tried on the label, the tags and the URL.
+- **`lib/index_from_arrow.js`** — where an arrow key goes: the nearest link on its side, by the places of the links on the page.
 - **`lib/navplace.js`** — runtime that wires the input box to the filter, manages selection, and dispatches `navigate`.
 - **`lib/embed.js`** — third-party embed; loads the chosen design in an iframe and forwards `data-links` via `postMessage`.
 - **`src/desktop-electron/`** — `main.js` (window, socket server, single-instance lock, favicon cache, `private://`, `app://` and `navplace://` protocol handlers), `launcher.js` (the fast Unix-socket ping), `renderer.js` (preload bridge), `settings/` (the settings window).
