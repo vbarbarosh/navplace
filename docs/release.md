@@ -5,6 +5,8 @@ and the Cloudflare Worker need none: a push to `master` that changes one of them
 tests and deploys them all by itself, in about a minute
 ([its runs](https://github.com/vbarbarosh/navplace/actions/workflows/deploy-www.yml)).
 
+![A push to master puts the site, the library, the designs and the Cloudflare Worker online by itself, tested and deployed in about a minute, with nothing else to do; bin/release minor, run by you, makes a release of the desktop app, the only one with versions, on GitHub with its AppImage](../img/what-needs-a-release.svg)
+
 One command on `master` makes a release, and GitHub builds the AppImage. First
 take the newest `master`, at the root of the checkout:
 

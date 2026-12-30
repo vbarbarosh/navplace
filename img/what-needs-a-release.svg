@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="372" viewBox="0 0 1000 372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<style>
+    :root { --bg: #fffefb; --ink: #191a17; --ink-2: #686a61; --line: #a19f93; --card: #efece2; --blue: #2743b8; --blue-soft: #e2e7fb; --green: #1a7443; --green-soft: #dcefe3; }
+    @media (prefers-color-scheme: dark) {
+        :root { --bg: #1e1d21; --ink: #e8e6dc; --ink-2: #bab8ab; --line: #5e5c4e; --card: #302f26; --blue: #6cb8f0; --blue-soft: #16364d; --green: #6fd892; --green-soft: #1e3a26; }
+    }
+    .head { fill: var(--ink); font-size: 19px; font-weight: 700; }
+    .note { fill: var(--ink-2); font-size: 16px; }
+    .mono { font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace; font-size: 17px; }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .push { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 2; }
+    .release { fill: var(--green-soft); stroke: var(--green); stroke-width: 2; }
+    .blue { fill: var(--blue); }
+    .green { fill: var(--green); }
+    .flow { stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<rect x="0.75" y="0.75" width="998.5" height="370.5" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+
+<!-- A push to master: the site, the library, the designs and the Worker go online by themselves -->
+<rect class="push" x="28" y="68" width="222" height="88" rx="10"/>
+<text class="head" x="46" y="106">A push to master</text>
+<text class="note" x="46" y="132">nothing else to do</text>
+<path class="flow" stroke="var(--blue)" d="M264 112 h30 m-10 -8 l10 8 l-10 8"/>
+<rect class="card" x="308" y="28" width="176" height="78" rx="8"/>
+<text class="head" x="324" y="61">The site</text>
+<text class="note" x="324" y="86">navplace.com</text>
+<rect class="card" x="494" y="28" width="210" height="78" rx="8"/>
+<text class="head" x="510" y="61">The library</text>
+<text class="note" x="510" y="86">lib/, embed.js too</text>
+<rect class="card" x="308" y="116" width="176" height="78" rx="8"/>
+<text class="head" x="324" y="149">The designs</text>
+<text class="note" x="324" y="174">all of them</text>
+<rect class="card" x="494" y="116" width="210" height="78" rx="8"/>
+<text class="head" x="510" y="149">Cloudflare Worker</text>
+<text class="note" x="510" y="174">it serves all of these</text>
+<path class="flow" stroke="var(--blue)" d="M718 112 h30 m-10 -8 l10 8 l-10 8"/>
+<text class="head blue" x="764" y="94">Online by itself</text>
+<text class="note" x="764" y="120">tested and deployed</text>
+<text class="note" x="764" y="142">in about a minute</text>
+
+<path d="M28 222 H972" stroke="var(--line)" stroke-width="1.5"/>
+
+<!-- The command: the desktop app alone gets a release -->
+<rect class="release" x="28" y="252" width="222" height="88" rx="10"/>
+<text class="head mono" x="46" y="290">bin/release minor</text>
+<text class="note" x="46" y="316">run by you</text>
+<path class="flow" stroke="var(--green)" d="M264 296 h30 m-10 -8 l10 8 l-10 8"/>
+<rect class="card" x="308" y="257" width="396" height="78" rx="8"/>
+<text class="head" x="324" y="290">The desktop app</text>
+<text class="note" x="324" y="315">the only one with versions</text>
+<path class="flow" stroke="var(--green)" d="M718 296 h30 m-10 -8 l10 8 l-10 8"/>
+<text class="head green" x="764" y="290">A release on GitHub</text>
+<text class="note" x="764" y="316">with its AppImage</text>
+</svg>
