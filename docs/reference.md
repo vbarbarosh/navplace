@@ -442,12 +442,14 @@ The links go to that page's origin and to no other. The rest of what a design ca
 
 | Message | Direction | When |
 |---|---|---|
-| `{type: 'navplace:ready'}` | design → page | The design's runtime has loaded. |
+| `{type: 'navplace:ready'}` | design → page | The design's runtime has loaded. In a sandbox a `MessagePort` comes with it, for the messages after it. |
 | `{type: 'navplace:items-text', text}` | page → design | The answer to ready: the `data-links` text. |
 | `{type: 'navplace:focus', key}` | page → design | A character typed on the host page while nothing there has the focus: the design focuses its search box and types the character. A field, a button or a link of the host page keeps its keys; so do Space and the shortcuts with Ctrl, Alt or Cmd. |
-| `{type: 'navplace:navigate', href}` | design → page | Several links open at once: the page goes to the last one itself, an `http://` or `https://` address, after the others have opened in new tabs. Firefox does not let a frame lead it there then. |
+| `{type: 'navplace:navigate', href}` | design → page | A link opens: the page goes there itself, to an `http://` or `https://` address; of several links, to the last one, after the others have opened in new tabs. A frame may not lead it there in a sandboxed tab, nor in Firefox once it has opened other tabs. |
 
 The links text goes to the design's own origin only, and the design hears only the page around it. Links open in the top window. The widget shows only its own `data-links`: `% include:` does nothing here.
+
+A tab opened from a sandboxed page, one in an `<iframe sandbox>` or sent with `Content-Security-Policy: sandbox`, stays in the sandbox unless that page has `allow-popups-to-escape-sandbox`. The widget works there as anywhere else, only a theme picked there is not kept. No page there has an origin to be known by: the design is the first page of the frame to speak, the links go over the port it sent, and a page that a link loads in the frame later gets none. On a page in a sandboxed frame a link opens in a new tab.
 
 <a id="libraries"></a>
 ## Libraries

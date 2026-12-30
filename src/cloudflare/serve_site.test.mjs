@@ -98,8 +98,10 @@ describe('serve_site', function () {
     // Cloudflare sends _headers with the files and the Worker sets its own: one site, the same headers
     it('sets what src/www/_headers sends with the files', async function () {
         const headers_by_path = headers_read(fs.readFileSync(new URL('../www/_headers', import.meta.url), 'utf8'));
-        assert.deepStrictEqual(Object.keys(headers_by_path), ['/*', '/index.html', '/docs.html', '/designs.html', '/playground.html']);
+        assert.deepStrictEqual(Object.keys(headers_by_path), ['/*', '/designs/*', '/index.html', '/docs.html', '/designs.html', '/playground.html']);
         assert.deepStrictEqual(headers_by_path['/*'], SITE_HEADERS);
+        // A design's files alone, its font for one: none of them is an answer of the Worker
+        assert.deepStrictEqual(headers_by_path['/designs/*'], {'access-control-allow-origin': '*'});
         for (const pathname of ['/index.html', '/docs.html', '/designs.html', '/playground.html']) {
             assert.deepStrictEqual(headers_by_path[pathname], PAGE_HEADERS, pathname);
         }

@@ -141,10 +141,10 @@ File: `lib/embed.js`. Behavior:
 1. Reads the host `<script>` element's `data-links` attribute.
 2. Parses `% design:` lines from `data-links` to decide which design to load (override: `data-design` attribute on the script, a name or, with a `/` or `:` in it, the address of a page of your own; default `classic`).
 3. Creates an `<iframe>` pointing at `<script-src>/../designs/<name>/index.html`, or at the address `data-design` gave (override: `data-src`), with `width:100%; height:100%; border:0`.
-4. Listens for `postMessage({type:'navplace:ready'})` from the iframe and replies with `postMessage({type:'navplace:items-text', text: <data-links>})`, sent to the iframe's own origin only.
+4. Listens for `postMessage({type:'navplace:ready'})` from the iframe and replies with `postMessage({type:'navplace:items-text', text: <data-links>})`, sent to the iframe's own origin only. In a sandbox every origin is `null`: there the iframe's first ready brings a `MessagePort`, and all the rest goes over it, both ways.
 5. Forwards a character typed while nothing on the host page has the focus to the iframe as `postMessage({type:'navplace:focus', key})`: the design focuses its search input and types the character. Space and keys with Ctrl, Alt or Cmd stay with the host page.
 6. Gives the iframe the focus once it is ready, on a page with nothing to scroll and nothing focused: Safari lets the design take none by itself, and the arrow keys and Enter would wait for a click.
-7. Goes to the last of several links opened at once when the iframe asks with `postMessage({type:'navplace:navigate', href})`, sent by the iframe's own origin, an `http(s)` address only: Firefox does not let the iframe lead the page there after it opened other tabs.
+7. Goes to a link when the iframe asks with `postMessage({type:'navplace:navigate', href})`, sent by the iframe's own origin, an `http(s)` address only: the iframe may not lead the page there in a sandboxed tab, nor in Firefox after it opened other tabs. On a page that stands in a sandboxed frame itself the link opens in a new tab.
 
 Designs respond to the same two message types via `lib/navplace.js`, and only when they come from the page around the iframe.
 

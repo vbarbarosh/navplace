@@ -6,6 +6,11 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
 
+# A font goes to its own site alone unless this lets it out, and in a tab opened from a sandboxed page a
+# design is of no site: it gets its own font as a stranger does
+/designs/*
+  Access-Control-Allow-Origin: *
+
 # The pages: no other site shows one in a frame. Not /designs/ and not /lib/: a design is made to
 # be framed, the libraries to be loaded
 /index.html
