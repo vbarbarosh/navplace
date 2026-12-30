@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- A wall of games: a picture for each, the first the biggest, and a row of small ones for each group after the first -->
+<!-- A wall of games: a picture for each, the first the biggest, and rows of four for each group after the first -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -156,10 +156,14 @@ function main()
         return Array.from(out);
     }
 
-    // The first group is the wall; each one after it a row of small cards under its name
+    // The first group is the wall; each one after it rows of smaller cards under its name
     function make_group(heading, elements, is_small) {
         const games = document.createElement('div');
         games.className = is_small ? 'games is-small' : 'games is-wall';
+
+        // The wall is laid out by this number. When the styles count the games themselves, with :has(), Safari
+        // can keep the count from before a search
+        games.dataset.count = elements.length;
         games.append(...elements);
         return heading ? [make_text('h2', '', heading), games] : [games];
     }

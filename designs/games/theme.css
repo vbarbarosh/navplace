@@ -260,7 +260,7 @@ main {
 
 /* Use one tall stack beside the first game when exactly three others need a place. */
 @media (min-width: 641px) {
-    .is-wall:has(> :nth-child(4):last-child) {
+    .is-wall[data-count="4"] {
         grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
     }
 
@@ -269,12 +269,12 @@ main {
     }
 }
 
-.is-wall:has(> :nth-child(6):last-child),
-.is-wall:has(> :nth-child(3):last-child) {
+.is-wall[data-count="6"],
+.is-wall[data-count="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.is-wall:has(> :nth-child(2):last-child) {
+.is-wall[data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -282,7 +282,7 @@ main {
     grid-area: auto;
 }
 
-.is-wall:has(> :only-child) {
+.is-wall[data-count="1"] {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
 }
@@ -327,38 +327,47 @@ h2::after {
     transform: scaleX(-1);
 }
 
+/* The same cover in every group, however many games it has: four in a row at most, or the pictures get
+   too small to tell the games by. A row that is not full stands in the middle */
 .games.is-small {
-    --columns: 4;
+    --columns: 2;
+    --step: calc((100% + var(--gap)) / var(--columns));
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
 }
 
-.games.is-small:has(> :nth-child(5)) {
-    --gap: 14px;
-    gap: 18px var(--gap);
-}
-
 .is-small .game {
-    width: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+    width: calc(var(--step) - var(--gap));
 }
 
-/* Fit the smaller covers to the wall's width, which depends on the window's height too. */
-@container (min-width: 840px) {
-    .games.is-small:has(> :nth-child(5)) {
-        --columns: 5;
+/* By the wall's width, which depends on the window's height too. No game stands alone in the last row: it
+   gets one more from the row above, where half a cover of room on each side takes that one's place */
+@container (620px <= width < 860px) {
+    .games.is-small {
+        --columns: 3;
     }
 
-    .games.is-small:has(> :nth-child(6)) {
-        --columns: 6;
+    .is-small .game:nth-child(3n + 1):nth-last-child(4) {
+        margin-left: calc(var(--step) / 2);
     }
 
-    .games.is-small:has(> :nth-child(7)) {
-        --columns: 7;
+    .is-small .game:nth-child(3n + 2):nth-last-child(3) {
+        margin-right: calc(var(--step) / 2);
+    }
+}
+
+@container (width >= 860px) {
+    .games.is-small {
+        --columns: 4;
     }
 
-    .games.is-small:has(> :nth-child(8)) {
-        --columns: 8;
+    .is-small .game:nth-child(4n + 1):nth-last-child(5) {
+        margin-left: calc(var(--step) / 2);
+    }
+
+    .is-small .game:nth-child(4n + 3):nth-last-child(3) {
+        margin-right: calc(var(--step) / 2);
     }
 }
 
@@ -631,12 +640,6 @@ footer {
     }
 }
 
-@media (max-width: 800px) {
-    .games.is-small {
-        --columns: 3;
-    }
-}
-
 @media (max-height: 680px) {
     h2 {
         margin: 24px auto 14px;
@@ -648,12 +651,12 @@ footer {
         --top: 12vh;
     }
 
-    .is-wall:has(> :nth-child(2):last-child) {
+    .is-wall[data-count="2"] {
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
     }
 
-    .is-wall:has(> :nth-child(2):last-child) .game {
+    .is-wall[data-count="2"] .game {
         max-width: 49vh;
     }
 }
@@ -702,17 +705,13 @@ footer {
         width: 40px;
     }
 
-    .games.is-small {
-        --columns: 2;
-    }
-
     .games,
-    .is-wall:has(> :nth-child(6):last-child),
-    .is-wall:has(> :nth-child(3):last-child) {
+    .is-wall[data-count="6"],
+    .is-wall[data-count="3"] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .is-wall:has(> :nth-child(2):last-child) {
+    .is-wall[data-count="2"] {
         grid-template-columns: minmax(0, 1fr);
     }
 

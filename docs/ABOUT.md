@@ -153,7 +153,7 @@ A design is an HTML folder under `designs/<name>/` that consumes the parsed item
 - `cards` — index cards with square corners, a colour for each section.
 - `kids` — big bright stickers under a sky, for children's sites.
 - `recipes` — a recipe box: a card with a picture for each link, tabs for the sections.
-- `games` — a wall of games: a big picture for each, the first the biggest, a row of small ones for each section after it.
+- `games` — a wall of games: a big picture for each, the first the biggest, rows of four for each section after it.
 - `newspaper` — a front page: the title as the masthead, a column for each section.
 - `bookshelf` — a book's spine for each link, a shelf for each section.
 - `terminal` — a command line: a prompt, the links as a listing, a section as a folder.
