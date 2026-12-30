@@ -124,8 +124,9 @@ text, and a click that keeps the page.
 - [x] The rules linter finds 15 faults outside the filter copy
 - [x] Leftovers: a helper nothing requires, two dependencies nothing
   uses, ignore lines for folders nothing writes
-- [ ] No test for the runtime and the embed: they need a browser in CI. The search has
-  its tests since `lib/items_search.test.js`
+- [ ] No test for the runtime's arrow keys, focus and clicks on a real page: they need a
+  browser in CI. The search has its tests since `lib/items_search.test.js`, the embed since
+  `lib/embed.test.js`
 
 ## Sound
 
