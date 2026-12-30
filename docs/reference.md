@@ -392,7 +392,7 @@ Gmail   https://mail.google.com/
 </div>
 ```
 
-The script puts an iframe right after itself, 100% wide and tall: give its parent the size the widget should have.
+The script puts an iframe right after itself, 100% wide and tall: give its parent the size the widget should have. On a page with nothing to scroll the design has the keys from the start, in Safari too: the arrow keys and Enter need no click.
 
 | Attribute | Effect |
 |---|---|
