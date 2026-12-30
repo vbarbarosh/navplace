@@ -483,7 +483,7 @@ In the desktop app, `window.ElectronApp` (from `src/desktop-electron/renderer.js
 | `src/desktop-electron/` | The desktop app. |
 | `src/cloudflare/` | The Worker on navplace.com: the site's files from `build/www/` and `/icon/`; anything else is a 404. |
 | `src/www/` | The site: the home page, the docs, how to use each design, the Playground. |
-| `docs/` | The documentation in markdown: the product brief, the guide for writing designs, the desktop app, instant launch, Chrome on Wayland. |
+| `docs/` | The documentation in markdown: the product brief, the guide for writing designs, the desktop app, instant launch, Chrome on Wayland, making a release. |
 | `notes/` | Working notes: the prompts for new designs, similar projects, findings. |
 | `demos/` | Standalone pages that embed a design. |
 | `bin/` | Scripts: `configure`, `build`, `self-check`, `deploy-www`, `test`. |
@@ -521,6 +521,8 @@ src/desktop-electron/bin/run      # run it
 src/desktop-electron/bin/test     # the helpers' tests
 src/desktop-electron/bin/build    # the AppImage, into src/desktop-electron/build/
 ```
+
+A new version of the desktop app goes out with `src/desktop-electron/bin/release`, run on `master`: [Making a release](release.md).
 
 ## FAQ
 

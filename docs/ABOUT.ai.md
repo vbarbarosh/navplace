@@ -184,7 +184,7 @@ designs/               one folder per design, each with index.html
 src/www/               the site: index, docs, designs, playground
 demos/                 standalone HTML demos of two designs
 bin/                   scripts (configure, build, self-check, deploy-www, test, cover)
-docs/                  the product brief, the design guide, the desktop app, the full reference
+docs/                  the product brief, the design guide, the desktop app, making a release, the full reference
 notes/                 working notes: design prompts, similar projects, findings
 img/                   the cover and the GNOME install's icon
 package.json           name: "navplace"; the desktop app has its own in src/desktop-electron/
@@ -201,6 +201,8 @@ From `src/desktop-electron/package.json`, run inside `src/desktop-electron`:
 - `npm start` — launches Electron (`electron .`).
 - `npm test` — runs `node --test 'helpers/**/*.test.js'`.
 - `npm run build` — `electron-builder` (AppImage on Linux, appId `com.navplace`, productName `NavPlace`).
+
+A release of the desktop app: `src/desktop-electron/bin/release major|minor|patch`, as [release.md](release.md) says. It commits, tags and pushes to GitHub, and people are offered what it built: run it only when a release is asked for, never to try it.
 
 Setup: `./NavPlace-*.AppImage --configure-gnome` — registers the GNOME hotkey, installs `navplace.desktop` and the login entry. Run once. For an AppImage built from source, `src/desktop-electron/bin/configure-gnome` registers the hotkey and installs `navplace.desktop`.
 

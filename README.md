@@ -30,6 +30,7 @@ Full documentation: **[navplace.com/docs.html](https://navplace.com/docs.html)**
 * [Writing a design](docs/DESIGN.ai.md) — the guide for a new design
 * [Demos](demos/) — two pages that put a design on a page of their own, the way any site can
 * [Changelog](CHANGELOG.md) — what is new in each version of the desktop app
+* [Making a release](docs/release.md) — how the next version of the desktop app goes out, step by step
 
 ## License
 

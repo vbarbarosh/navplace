@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<style>
+    :root { --bg: #fffefb; --ink: #191a17; --ink-2: #686a61; --line: #a19f93; --card: #efece2; --blue: #2743b8; --blue-soft: #e2e7fb; --green: #1a7443; --green-soft: #dcefe3; --term: #26261f; --term-ink: #f1efe4; }
+    @media (prefers-color-scheme: dark) {
+        :root { --bg: #1e1d21; --ink: #e8e6dc; --ink-2: #bab8ab; --line: #5e5c4e; --card: #302f26; --blue: #6cb8f0; --blue-soft: #16364d; --green: #6fd892; --green-soft: #1e3a26; --term: #0f0f0d; --term-ink: #f1efe4; }
+    }
+    .head { fill: var(--ink); font-size: 21px; font-weight: 700; }
+    .note { fill: var(--ink-2); font-size: 17px; }
+    .text { fill: var(--ink); font-size: 18px; }
+    .mono { font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace; }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .bar { fill: var(--line); }
+    .blue { fill: var(--blue); }
+    .green { fill: var(--green); }
+    .track { stroke: var(--line); stroke-width: 4; fill: none; }
+    .flow { stroke: var(--blue); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .tick { stroke: var(--bg); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tick-green { stroke: var(--green); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path class="blue" d="M2 2.5 L11 6 L2 9.5 L4 6 z"/></marker>
+</defs>
+<rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+
+<!-- Every change: the site goes online; one that users notice brings a line to the changelog -->
+<text class="head" x="36" y="46">Every change</text>
+<rect class="card" x="36" y="74" width="244" height="50" rx="8"/>
+<circle class="bar" cx="54" cy="99" r="4"/><circle class="bar" cx="68" cy="99" r="4"/><circle class="bar" cx="82" cy="99" r="4"/>
+<text class="text" x="100" y="105">navplace.com</text>
+<path class="track" d="M36 210 H700"/>
+<g>
+    <path class="flow" d="M76 192 V132" marker-end="url(#arrow)"/>
+    <path class="flow" d="M158 192 V132" marker-end="url(#arrow)"/>
+    <path class="flow" d="M240 192 V132" marker-end="url(#arrow)"/>
+    <circle class="blue" cx="76" cy="210" r="11"/><circle class="blue" cx="158" cy="210" r="11"/><circle class="blue" cx="240" cy="210" r="11"/>
+    <circle class="blue" cx="50" cy="248" r="3"/><rect class="bar" x="60" y="245" width="42" height="6" rx="3"/>
+    <circle class="blue" cx="214" cy="248" r="3"/><rect class="bar" x="224" y="245" width="42" height="6" rx="3"/>
+</g>
+<text class="note" x="36" y="288">a push puts the site online,</text>
+<text class="note" x="36" y="311">what users notice gets a line</text>
+
+<!-- Before: the build is green, and it was tried -->
+<text class="head" x="318" y="46">Before</text>
+<circle cx="352" cy="210" r="20" fill="var(--green)"/>
+<path class="tick" d="M343 210 L350 217 L362 203"/>
+<text class="note" x="318" y="288">its build is</text>
+<text class="note" x="318" y="311">green and tried</text>
+
+<!-- The command: the release commit, its tag, the version over the lines -->
+<text class="head" x="430" y="46">The command</text>
+<rect x="430" y="184" width="206" height="52" rx="8" fill="var(--term)" stroke="var(--line)" stroke-width="1.5"/>
+<text class="mono" x="533" y="216" text-anchor="middle" font-size="17" fill="var(--term-ink)">bin/release minor</text>
+<circle class="green" cx="700" cy="210" r="17"/>
+<path d="M614 122 h172 a6 6 0 0 1 6 6 v28 a6 6 0 0 1 -6 6 h-76 l-10 14 l-10 -14 h-76 a6 6 0 0 1 -6 -6 v-28 a6 6 0 0 1 6 -6 z" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+<text class="mono text" x="700" y="148" text-anchor="middle" font-size="17">electron-v1.5.0</text>
+<rect class="card" x="622" y="250" width="156" height="112" rx="8"/>
+<text class="mono text" x="638" y="279" font-size="17">## 1.5.0</text>
+<g>
+    <circle class="blue" cx="643" cy="300" r="3"/><rect class="bar" x="653" y="297" width="104" height="6" rx="3"/>
+    <circle class="blue" cx="643" cy="321" r="3"/><rect class="bar" x="653" y="318" width="82" height="6" rx="3"/>
+    <circle class="blue" cx="643" cy="342" r="3"/><rect class="bar" x="653" y="339" width="94" height="6" rx="3"/>
+</g>
+
+<!-- GitHub: the tests, the AppImage, the release -->
+<text class="head" x="836" y="46">GitHub</text>
+<path class="flow" d="M724 210 H824" marker-end="url(#arrow)"/>
+<rect class="card" x="836" y="140" width="154" height="140" rx="8"/>
+<g>
+    <path class="tick-green" d="M854 175 l6 6 l11 -13"/><text class="text" x="882" y="181">tests</text>
+    <path class="tick-green" d="M854 210 l6 6 l11 -13"/><text class="text" x="882" y="216">AppImage</text>
+    <path class="tick-green" d="M854 245 l6 6 l11 -13"/><text class="text" x="882" y="251">release</text>
+</g>
+<text class="note" x="836" y="311">a minute or two</text>
+
+<!-- After: Download gives it, the app says so -->
+<text class="head" x="1030" y="46">After</text>
+<path class="flow" d="M996 210 H1022" marker-end="url(#arrow)"/>
+<rect x="1030" y="140" width="134" height="52" rx="8" fill="var(--blue)"/>
+<path d="M1052 156 v14 m-6 -6 l6 6 l6 -6 M1044 177 h16" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1074" y="172" font-size="18" font-weight="600" fill="var(--bg)">v1.5.0</text>
+<rect class="card" x="1030" y="210" width="134" height="70" rx="8"/>
+<path d="M1030 230 h134" stroke="var(--line)" stroke-width="1.5"/>
+<circle class="bar" cx="1043" cy="220" r="3"/><circle class="bar" cx="1054" cy="220" r="3"/><circle class="bar" cx="1065" cy="220" r="3"/>
+<text class="text" x="1097" y="261" text-anchor="middle" font-size="16">v1.5.0 is out</text>
+<text class="note" x="1030" y="311">people get it</text>
+</svg>
